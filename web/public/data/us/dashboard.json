@@ -1,17 +1,18 @@
 {
   "advisor_summary": [
     {
-      "detail": "SPY \u4f4e\u4e8e MA200\uff0c\u89c4\u5219\u7cfb\u7edf\u503e\u5411\u63d0\u9ad8\u73b0\u91d1\u6216\u51cf\u5c11\u9ad8\u98ce\u9669\u4ed3\u4f4d\u3002",
+      "detail": "SPY \u9ad8\u4e8e MA200\uff0c\u4f46\u4ecd\u9700\u6309\u4ed3\u4f4d\u4e0a\u9650\u548c\u4f30\u503c\u6781\u503c\u89c4\u5219\u4fee\u526a\u8fc7\u5ea6\u96c6\u4e2d\u3002",
       "rank": 1,
       "rule_ids": [
         "TREND_200DMA",
-        "CASH_BUFFER"
+        "POSITION_CAP",
+        "SECTOR_CAP"
       ],
-      "severity": "high",
-      "title": "\u5148\u964d\u4f4e\u98ce\u9669\u655e\u53e3"
+      "severity": "medium",
+      "title": "\u8d8b\u52bf\u4ecd\u652f\u6301\u6301\u6709\u98ce\u9669\u8d44\u4ea7"
     },
     {
-      "detail": "HOLD CASH +30.64%\uff1araise or maintain cash buffer",
+      "detail": "HOLD CASH +26.14%\uff1araise or maintain cash buffer",
       "rank": 2,
       "rule_ids": [
         "CASH_BUFFER"
@@ -20,73 +21,50 @@
       "title": "\u5efa\u8bae\u63d0\u9ad8\u73b0\u91d1\u7f13\u51b2"
     },
     {
-      "detail": "TRIM AAPL -6.55%\uff1abenchmark trend bearish (SPY below MA200); exceeds max single-name cap; over target weight; sector exceeds max cap",
+      "detail": "TRIM AAPL -6.55%\uff1aexceeds max single-name cap; over target weight; sector exceeds max cap",
       "rank": 3,
       "rule_ids": [
         "OVER_TARGET",
         "SECTOR_CAP",
-        "SINGLE_CAP",
-        "TREND_FILTER"
+        "SINGLE_CAP"
       ],
       "severity": "high",
       "title": "\u4f18\u5148\u4fee\u526a AAPL"
     },
     {
-      "detail": "TRIM MSFT -5.45%\uff1abenchmark trend bearish (SPY below MA200); over target weight; sector exceeds max cap",
+      "detail": "TRIM MSFT -5.45%\uff1aover target weight; sector exceeds max cap; trailing-stop triggered",
       "rank": 4,
       "rule_ids": [
         "OVER_TARGET",
         "SECTOR_CAP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "severity": "high",
       "title": "\u4f18\u5148\u4fee\u526a MSFT"
     },
     {
-      "detail": "TRIM NVDA -5.00%\uff1abenchmark trend bearish (SPY below MA200); over target weight; sector exceeds max cap; trailing-stop triggered",
+      "detail": "TRIM NVDA -5.00%\uff1aover target weight; sector exceeds max cap; trailing-stop triggered",
       "rank": 5,
       "rule_ids": [
         "OVER_TARGET",
         "SECTOR_CAP",
-        "TRAILING_STOP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "severity": "medium",
       "title": "\u4f18\u5148\u4fee\u526a NVDA"
     },
     {
-      "detail": "TRIM AVGO -3.64%\uff1abenchmark trend bearish (SPY below MA200); sector exceeds max cap; trailing-stop triggered",
+      "detail": "TRIM AVGO -3.64%\uff1asector exceeds max cap; trailing-stop triggered",
       "rank": 6,
       "rule_ids": [
         "SECTOR_CAP",
-        "TRAILING_STOP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "severity": "medium",
       "title": "\u4f18\u5148\u4fee\u526a AVGO"
     }
   ],
   "benchmark_series": [
-    {
-      "date": "2025-11-14",
-      "value": 664.7581176757812
-    },
-    {
-      "date": "2025-11-17",
-      "value": 658.5648803710938
-    },
-    {
-      "date": "2025-11-18",
-      "value": 653.0345458984375
-    },
-    {
-      "date": "2025-11-19",
-      "value": 655.5574340820312
-    },
-    {
-      "date": "2025-11-20",
-      "value": 645.5652465820312
-    },
     {
       "date": "2025-11-21",
       "value": 651.995849609375
@@ -1106,6 +1084,26 @@
     {
       "date": "2026-11-27",
       "value": 728.3200073242188
+    },
+    {
+      "date": "2026-11-30",
+      "value": 732.9199829101562
+    },
+    {
+      "date": "2026-12-01",
+      "value": 739.0499877929688
+    },
+    {
+      "date": "2026-12-02",
+      "value": 738.8599853515625
+    },
+    {
+      "date": "2026-12-03",
+      "value": 739.1799926757812
+    },
+    {
+      "date": "2026-12-04",
+      "value": 732.5999755859375
     }
   ],
   "execution_results": [
@@ -1113,9 +1111,9 @@
       "message": "sandbox only; no brokerage order was placed",
       "side": "cash",
       "status": "simulated",
-      "target_weight_delta": 0.3063636363636364,
+      "target_weight_delta": 0.2613636363636363,
       "ticker": "CASH",
-      "timestamp": "2026-11-28T18:19:33"
+      "timestamp": "2026-12-04T16:58:29"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1123,7 +1121,7 @@
       "status": "simulated",
       "target_weight_delta": -0.06545454545454543,
       "ticker": "AAPL",
-      "timestamp": "2026-11-28T18:19:33"
+      "timestamp": "2026-12-04T16:58:29"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1131,7 +1129,7 @@
       "status": "simulated",
       "target_weight_delta": -0.05454545454545453,
       "ticker": "MSFT",
-      "timestamp": "2026-11-28T18:19:33"
+      "timestamp": "2026-12-04T16:58:29"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1139,7 +1137,7 @@
       "status": "simulated",
       "target_weight_delta": -0.04999999999999999,
       "ticker": "NVDA",
-      "timestamp": "2026-11-28T18:19:33"
+      "timestamp": "2026-12-04T16:58:29"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1147,7 +1145,7 @@
       "status": "simulated",
       "target_weight_delta": -0.036363636363636355,
       "ticker": "AVGO",
-      "timestamp": "2026-11-28T18:19:33"
+      "timestamp": "2026-12-04T16:58:29"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1155,7 +1153,7 @@
       "status": "simulated",
       "target_weight_delta": -0.035,
       "ticker": "UNH",
-      "timestamp": "2026-11-28T18:19:33"
+      "timestamp": "2026-12-04T16:58:29"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1163,61 +1161,29 @@
       "status": "simulated",
       "target_weight_delta": -0.02,
       "ticker": "JNJ",
-      "timestamp": "2026-11-28T18:19:33"
-    },
-    {
-      "message": "sandbox only; no brokerage order was placed",
-      "side": "sell",
-      "status": "simulated",
-      "target_weight_delta": -0.012,
-      "ticker": "JPM",
-      "timestamp": "2026-11-28T18:19:33"
-    },
-    {
-      "message": "sandbox only; no brokerage order was placed",
-      "side": "sell",
-      "status": "simulated",
-      "target_weight_delta": -0.012,
-      "ticker": "XOM",
-      "timestamp": "2026-11-28T18:19:33"
-    },
-    {
-      "message": "sandbox only; no brokerage order was placed",
-      "side": "sell",
-      "status": "simulated",
-      "target_weight_delta": -0.0105,
-      "ticker": "COST",
-      "timestamp": "2026-11-28T18:19:33"
-    },
-    {
-      "message": "sandbox only; no brokerage order was placed",
-      "side": "sell",
-      "status": "simulated",
-      "target_weight_delta": -0.0105,
-      "ticker": "V",
-      "timestamp": "2026-11-28T18:19:33"
+      "timestamp": "2026-12-04T16:58:29"
     }
   ],
   "lookback_days": 900,
   "market_regime": {
     "benchmark": "SPY",
-    "drawdown": -0.06516579314481263,
-    "momentum": -0.032347775626681785,
-    "price": 728.3200073242188,
-    "realized_vol": 0.3082595852504452,
-    "trend_ma": 730.9807385253906,
-    "trend_state": "bearish",
-    "z": -1.6002748102829318
+    "drawdown": -0.05967224539784255,
+    "momentum": -0.0016795984267633512,
+    "price": 732.5999755859375,
+    "realized_vol": 0.3006605959110477,
+    "trend_ma": 732.442985534668,
+    "trend_state": "bullish",
+    "z": -1.1961687479426446
   },
   "market_timing": {
-    "as_of": "2026-11-27",
+    "as_of": "2026-12-04",
     "benchmark": "SPY",
     "breadth": {
-      "above_200dma_pct": 0.6364,
-      "above_50dma_pct": 0.6364,
+      "above_200dma_pct": 0.7273,
+      "above_50dma_pct": 0.8182,
       "available_count": 11,
       "label": "Sector ETF breadth",
-      "ma50_above_ma200_pct": 0.4545,
+      "ma50_above_ma200_pct": 0.6364,
       "note": "Breadth uses configured sector ETFs, not every listed stock.",
       "tickers": [
         "XLK",
@@ -1242,150 +1208,150 @@
     },
     "rows": [
       {
-        "as_of": "2026-11-27",
+        "as_of": "2026-12-04",
         "bearish_confirmation_count": 1,
         "cross": {
           "date": null,
           "event": "none",
           "label": "No recent cross",
-          "sessions_ago": 357
+          "sessions_ago": 362
         },
         "dca_action": "continue_core_dca",
-        "distance_ma200_pct": -0.36,
-        "distance_ma50_pct": -3.81,
+        "distance_ma200_pct": 0.02,
+        "distance_ma50_pct": -2.84,
         "evidence": [
-          "Price is below the 50-day average and below the 200-day average.",
-          "50-day slope over 20 sessions: -1.3%; 200-day slope: +0.7%.",
-          "RSI(14): 45.1; weekly MACD is below its signal line.",
-          "Sector ETF breadth: 64% above 50-day and 64% above 200-day averages."
+          "Price is below the 50-day average and above the 200-day average.",
+          "50-day slope over 20 sessions: -1.5%; 200-day slope: +0.7%.",
+          "RSI(14): 46.6; weekly MACD is below its signal line.",
+          "Sector ETF breadth: 82% above 50-day and 73% above 200-day averages."
         ],
-        "headline": "200-day support is broken, but confirmation is incomplete",
-        "ma200": 730.9807,
-        "ma200_slope_20d_pct": 0.74,
-        "ma50": 757.2032,
-        "ma50_slope_20d_pct": -1.26,
-        "price": 728.32,
-        "recent_50dma_touch": true,
-        "regime": "defensive_watch",
-        "rsi14": 45.1,
-        "tactical_action": "wait_for_confirmation",
+        "headline": "Long trend remains intact; wait for short-trend confirmation",
+        "ma200": 732.443,
+        "ma200_slope_20d_pct": 0.7,
+        "ma50": 753.9842,
+        "ma50_slope_20d_pct": -1.55,
+        "price": 732.6,
+        "recent_50dma_touch": false,
+        "regime": "caution",
+        "rsi14": 46.6,
+        "tactical_action": "wait_for_50dma_reclaim",
         "ticker": "SPY",
-        "weekly_macd": 2.0334,
+        "weekly_macd": 0.9832,
         "weekly_macd_positive": false,
-        "weekly_macd_signal": 10.6181
+        "weekly_macd_signal": 8.6909
       },
       {
-        "as_of": "2026-11-27",
+        "as_of": "2026-12-04",
         "bearish_confirmation_count": 1,
         "cross": {
           "date": null,
           "event": "none",
           "label": "No recent cross",
-          "sessions_ago": 361
+          "sessions_ago": 366
         },
         "dca_action": "continue_core_dca",
-        "distance_ma200_pct": -4.65,
-        "distance_ma50_pct": -7.75,
+        "distance_ma200_pct": -3.52,
+        "distance_ma50_pct": -5.46,
         "evidence": [
           "Price is below the 50-day average and below the 200-day average.",
-          "50-day slope over 20 sessions: -2.7%; 200-day slope: +0.7%.",
-          "RSI(14): 44.0; weekly MACD is below its signal line.",
-          "Sector ETF breadth: 64% above 50-day and 64% above 200-day averages."
+          "50-day slope over 20 sessions: -3.3%; 200-day slope: +0.7%.",
+          "RSI(14): 46.8; weekly MACD is below its signal line.",
+          "Sector ETF breadth: 82% above 50-day and 73% above 200-day averages."
         ],
         "headline": "200-day support is broken, but confirmation is incomplete",
-        "ma200": 682.7437,
+        "ma200": 684.3635,
         "ma200_slope_20d_pct": 0.7,
-        "ma50": 705.716,
-        "ma50_slope_20d_pct": -2.67,
-        "price": 650.99,
+        "ma50": 698.4141,
+        "ma50_slope_20d_pct": -3.27,
+        "price": 660.265,
         "recent_50dma_touch": false,
         "regime": "defensive_watch",
-        "rsi14": 44.0,
+        "rsi14": 46.8,
         "tactical_action": "wait_for_confirmation",
         "ticker": "QQQ",
-        "weekly_macd": -5.7652,
+        "weekly_macd": -7.1076,
         "weekly_macd_positive": false,
-        "weekly_macd_signal": 7.7832
+        "weekly_macd_signal": 4.805
       },
       {
-        "as_of": "2026-11-27",
+        "as_of": "2026-12-04",
         "bearish_confirmation_count": 1,
         "cross": {
           "date": null,
           "event": "none",
           "label": "No recent cross",
-          "sessions_ago": 355
+          "sessions_ago": 360
         },
         "dca_action": "continue_core_dca",
-        "distance_ma200_pct": -0.21,
-        "distance_ma50_pct": -3.41,
+        "distance_ma200_pct": 0.33,
+        "distance_ma50_pct": -2.31,
         "evidence": [
-          "Price is below the 50-day average and below the 200-day average.",
-          "50-day slope over 20 sessions: -1.3%; 200-day slope: +0.7%.",
-          "RSI(14): 45.8; weekly MACD is below its signal line.",
-          "Sector ETF breadth: 64% above 50-day and 64% above 200-day averages."
+          "Price is below the 50-day average and above the 200-day average.",
+          "50-day slope over 20 sessions: -1.5%; 200-day slope: +0.7%.",
+          "RSI(14): 47.9; weekly MACD is below its signal line.",
+          "Sector ETF breadth: 82% above 50-day and 73% above 200-day averages."
         ],
-        "headline": "200-day support is broken, but confirmation is incomplete",
-        "ma200": 360.1554,
-        "ma200_slope_20d_pct": 0.72,
-        "ma50": 372.0779,
-        "ma50_slope_20d_pct": -1.32,
-        "price": 359.4,
-        "recent_50dma_touch": true,
-        "regime": "defensive_watch",
-        "rsi14": 45.8,
-        "tactical_action": "wait_for_confirmation",
+        "headline": "Long trend remains intact; wait for short-trend confirmation",
+        "ma200": 360.8779,
+        "ma200_slope_20d_pct": 0.69,
+        "ma50": 370.6301,
+        "ma50_slope_20d_pct": -1.53,
+        "price": 362.07,
+        "recent_50dma_touch": false,
+        "regime": "caution",
+        "rsi14": 47.9,
+        "tactical_action": "wait_for_50dma_reclaim",
         "ticker": "VTI",
-        "weekly_macd": 0.8515,
+        "weekly_macd": 0.4641,
         "weekly_macd_positive": false,
-        "weekly_macd_signal": 4.9725
+        "weekly_macd_signal": 4.0707
       },
       {
-        "as_of": "2026-11-27",
-        "bearish_confirmation_count": 2,
+        "as_of": "2026-12-04",
+        "bearish_confirmation_count": 3,
         "cross": {
           "date": "2026-11-27",
           "event": "death_cross",
           "label": "Death cross",
-          "sessions_ago": 0
+          "sessions_ago": 5
         },
         "dca_action": "continue_core_dca",
-        "distance_ma200_pct": -4.4,
-        "distance_ma50_pct": -4.29,
+        "distance_ma200_pct": -2.76,
+        "distance_ma50_pct": -2.01,
         "evidence": [
           "Price is below the 50-day average and below the 200-day average.",
-          "50-day slope over 20 sessions: -2.9%; 200-day slope: +0.2%.",
-          "RSI(14): 44.6; weekly MACD is below its signal line.",
+          "50-day slope over 20 sessions: -3.0%; 200-day slope: -0.0%.",
+          "RSI(14): 49.7; weekly MACD is below its signal line.",
           "Most recent death cross occurred on 2026-11-27.",
-          "Sector ETF breadth: 64% above 50-day and 64% above 200-day averages."
+          "Sector ETF breadth: 82% above 50-day and 73% above 200-day averages."
         ],
-        "headline": "200-day support is broken, but confirmation is incomplete",
-        "ma200": 83.184,
-        "ma200_slope_20d_pct": 0.15,
-        "ma50": 83.0824,
-        "ma50_slope_20d_pct": -2.93,
-        "price": 79.52,
+        "headline": "Reduce tactical risk; keep long-term contributions tied to the written plan",
+        "ma200": 83.1611,
+        "ma200_slope_20d_pct": -0.01,
+        "ma50": 82.5229,
+        "ma50_slope_20d_pct": -3.01,
+        "price": 80.865,
         "recent_50dma_touch": false,
-        "regime": "defensive_watch",
-        "rsi14": 44.6,
-        "tactical_action": "wait_for_confirmation",
+        "regime": "risk_off",
+        "rsi14": 49.7,
+        "tactical_action": "reduce_tactical",
         "ticker": "VXUS",
-        "weekly_macd": -0.7427,
+        "weekly_macd": -0.783,
         "weekly_macd_positive": false,
-        "weekly_macd_signal": 0.3961
+        "weekly_macd_signal": 0.1603
       }
     ],
     "status": "available",
     "summary": {
       "dca_action": "continue_core_dca",
-      "headline": "200-day support is broken, but confirmation is incomplete",
-      "regime": "defensive_watch",
-      "tactical_action": "wait_for_confirmation"
+      "headline": "Long trend remains intact; wait for short-trend confirmation",
+      "regime": "caution",
+      "tactical_action": "wait_for_50dma_reclaim"
     }
   },
   "mode": "real",
   "optimization": {
-    "data_as_of": "2026-11-27",
+    "data_as_of": "2026-12-04",
     "lookback_days": 756,
     "methodology": "Long-only constrained research portfolios built with skfolio. Metrics are trailing-sample diagnostics, not promised future returns.",
     "methodology_zh": "\u4f7f\u7528 skfolio \u6784\u5efa\u7684\u53ea\u505a\u591a\u7ea6\u675f\u7814\u7a76\u7ec4\u5408\u3002\u6307\u6807\u662f\u5386\u53f2\u6837\u672c\u8bca\u65ad\uff0c\u4e0d\u662f\u672a\u6765\u6536\u76ca\u627f\u8bfa\u3002",
@@ -1408,18 +1374,18 @@
         "evidence": {
           "basis_en": "Trailing in-sample daily returns; review with walk-forward validation.",
           "basis_zh": "\u57fa\u4e8e\u5386\u53f2\u6837\u672c\u5185\u65e5\u6536\u76ca\uff1b\u8fd8\u9700\u7ed3\u5408\u6eda\u52a8\u6837\u672c\u5916\u9a8c\u8bc1\u3002",
-          "end_date": "2026-11-27",
-          "observations": 618,
-          "start_date": "2024-06-12"
+          "end_date": "2026-12-04",
+          "observations": 619,
+          "start_date": "2024-06-18"
         },
         "fallback_reason": null,
         "id": "defensive",
         "metrics": {
-          "annualized_return": 0.05876755356804153,
-          "annualized_volatility": 0.03435109813247606,
+          "annualized_return": 0.0580767905880451,
+          "annualized_volatility": 0.034300969952479686,
           "estimated_transaction_cost": 0.0008,
-          "max_drawdown": -0.03088873179543694,
-          "sharpe_ratio": 1.7107911176930257,
+          "max_drawdown": -0.030888792102157003,
+          "sharpe_ratio": 1.693153011955763,
           "turnover": 1.0
         },
         "missing_assets": [],
@@ -1434,7 +1400,7 @@
             "action": "ADD",
             "asset_type": "bond",
             "current_weight": 0.0,
-            "delta_weight": 0.5949999997123177,
+            "delta_weight": 0.594999999838026,
             "group": "FixedIncome",
             "priority": 1,
             "reason_en": "Increase toward the constrained Defensive solution; minimize expected tail loss (cvar).",
@@ -1445,7 +1411,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.5949999997123177,
+            "target_weight": 0.594999999838026,
             "ticker": "SGOV"
           },
           {
@@ -1524,7 +1490,7 @@
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.1091938871098116,
+            "delta_weight": 0.10919293148778822,
             "group": "International",
             "priority": 6,
             "reason_en": "Increase toward the constrained Defensive solution; minimize expected tail loss (cvar).",
@@ -1535,14 +1501,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.1091938871098116,
+            "target_weight": 0.10919293148778822,
             "ticker": "VXUS"
           },
           {
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.10330611291910069,
+            "delta_weight": 0.10330706854031318,
             "group": "USBroad",
             "priority": 7,
             "reason_en": "Increase toward the constrained Defensive solution; minimize expected tail loss (cvar).",
@@ -1553,7 +1519,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.10330611291910069,
+            "target_weight": 0.10330706854031318,
             "ticker": "VTI"
           },
           {
@@ -1686,7 +1652,7 @@
             "action": "ADD",
             "asset_type": "bond",
             "current_weight": 0.0,
-            "delta_weight": 0.04250000025876997,
+            "delta_weight": 0.04250000013387252,
             "group": "FixedIncome",
             "priority": 15,
             "reason_en": "Increase toward the constrained Defensive solution; minimize expected tail loss (cvar).",
@@ -1697,7 +1663,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.04250000025876997,
+            "target_weight": 0.04250000013387252,
             "ticker": "BND"
           }
         ],
@@ -1725,19 +1691,19 @@
         "evidence": {
           "basis_en": "Trailing in-sample daily returns; review with walk-forward validation.",
           "basis_zh": "\u57fa\u4e8e\u5386\u53f2\u6837\u672c\u5185\u65e5\u6536\u76ca\uff1b\u8fd8\u9700\u7ed3\u5408\u6eda\u52a8\u6837\u672c\u5916\u9a8c\u8bc1\u3002",
-          "end_date": "2026-11-27",
-          "observations": 618,
-          "start_date": "2024-06-12"
+          "end_date": "2026-12-04",
+          "observations": 619,
+          "start_date": "2024-06-18"
         },
         "fallback_reason": null,
         "id": "balanced",
         "metrics": {
-          "annualized_return": 0.12864807050956395,
-          "annualized_volatility": 0.07221749274340727,
-          "estimated_transaction_cost": 0.00045005661951670524,
-          "max_drawdown": -0.07637196650797884,
-          "sharpe_ratio": 1.7813976312727668,
-          "turnover": 0.5625707743958815
+          "annualized_return": 0.12260324780697242,
+          "annualized_volatility": 0.07227058687519806,
+          "estimated_transaction_cost": 0.00044991147311585687,
+          "max_drawdown": -0.07650475449440775,
+          "sharpe_ratio": 1.6964473807123268,
+          "turnover": 0.5623893413948211
         },
         "missing_assets": [],
         "name_en": "Balanced",
@@ -1751,7 +1717,7 @@
             "action": "ADD",
             "asset_type": "bond",
             "current_weight": 0.0,
-            "delta_weight": 0.2218739574909644,
+            "delta_weight": 0.2217965840185467,
             "group": "FixedIncome",
             "priority": 1,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1762,14 +1728,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.2218739574909644,
+            "target_weight": 0.2217965840185467,
             "ticker": "SGOV"
           },
           {
             "action": "ADD",
             "asset_type": "bond",
             "current_weight": 0.0,
-            "delta_weight": 0.15812604075915895,
+            "delta_weight": 0.15820341550395964,
             "group": "FixedIncome",
             "priority": 2,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1780,14 +1746,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.15812604075915895,
+            "target_weight": 0.15820341550395964,
             "ticker": "BND"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.18,
-            "delta_weight": -0.14873810225881673,
+            "delta_weight": -0.14867717919466827,
             "group": "Technology",
             "priority": 3,
             "reason_en": "Reduce concentration so the Technology exposure fits the Balanced risk budget.",
@@ -1798,14 +1764,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.03126189774118327,
+            "target_weight": 0.031322820805331705,
             "ticker": "AAPL"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.15,
-            "delta_weight": -0.11084026615288217,
+            "delta_weight": -0.11107689849275346,
             "group": "Technology",
             "priority": 4,
             "reason_en": "Reduce concentration so the Technology exposure fits the Balanced risk budget.",
@@ -1816,14 +1782,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.03915973384711782,
+            "target_weight": 0.038923101507246545,
             "ticker": "MSFT"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.12,
-            "delta_weight": -0.10046817471738037,
+            "delta_weight": -0.10042593922520976,
             "group": "Technology",
             "priority": 5,
             "reason_en": "Reduce concentration so the Technology exposure fits the Balanced risk budget.",
@@ -1834,14 +1800,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.019531825282619618,
+            "target_weight": 0.01957406077479023,
             "ticker": "NVDA"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.1,
-            "delta_weight": -0.07964055748061717,
+            "delta_weight": -0.0793682171476815,
             "group": "Technology",
             "priority": 6,
             "reason_en": "Reduce concentration so the Technology exposure fits the Balanced risk budget.",
@@ -1852,7 +1818,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.02035944251938283,
+            "target_weight": 0.020631782852318505,
             "ticker": "AVGO"
           },
           {
@@ -1877,7 +1843,7 @@
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.047524342340106045,
+            "delta_weight": 0.047540851160715346,
             "group": "International",
             "priority": 8,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1888,14 +1854,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.047524342340106045,
+            "target_weight": 0.047540851160715346,
             "ticker": "VXUS"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": -0.04451098136073867,
+            "delta_weight": -0.04447553430028848,
             "group": "Financials",
             "priority": 9,
             "reason_en": "Reduce concentration so the Financials exposure fits the Balanced risk budget.",
@@ -1906,14 +1872,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.03548901863926133,
+            "target_weight": 0.03552446569971152,
             "ticker": "JPM"
           },
           {
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.03714126025978522,
+            "delta_weight": 0.03723627189237061,
             "group": "USBroad",
             "priority": 10,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1924,14 +1890,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.03714126025978522,
+            "target_weight": 0.03723627189237061,
             "ticker": "VTI"
           },
           {
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.031496868190568135,
+            "delta_weight": 0.03163888526435927,
             "group": "Technology",
             "priority": 11,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1942,14 +1908,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.031496868190568135,
+            "target_weight": 0.03163888526435927,
             "ticker": "QQQ"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.07,
-            "delta_weight": -0.030994506914604224,
+            "delta_weight": -0.030957184466218916,
             "group": "Healthcare",
             "priority": 12,
             "reason_en": "Reduce concentration so the Healthcare exposure fits the Balanced risk budget.",
@@ -1960,14 +1926,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.03900549308539578,
+            "target_weight": 0.03904281553378109,
             "ticker": "UNH"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.07,
-            "delta_weight": -0.028647275083585805,
+            "delta_weight": -0.02873476812507441,
             "group": "Financials",
             "priority": 13,
             "reason_en": "Reduce concentration so the Financials exposure fits the Balanced risk budget.",
@@ -1978,14 +1944,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.0413527249164142,
+            "target_weight": 0.0412652318749256,
             "ticker": "V"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.016408305355298775,
+            "delta_weight": 0.015973333554869518,
             "group": "Healthcare",
             "priority": 14,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1996,14 +1962,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.09640830535529878,
+            "target_weight": 0.09597333355486952,
             "ticker": "JNJ"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.07,
-            "delta_weight": -0.010565352089154698,
+            "delta_weight": -0.0103861478327952,
             "group": "ConsumerStaples",
             "priority": 15,
             "reason_en": "Reduce concentration so the ConsumerStaples exposure fits the Balanced risk budget.",
@@ -2014,14 +1980,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.05943464791084531,
+            "target_weight": 0.05961385216720481,
             "ticker": "COST"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": -0.008165558338101689,
+            "delta_weight": -0.00828747261013113,
             "group": "Energy",
             "priority": 16,
             "reason_en": "Reduce concentration so the Energy exposure fits the Balanced risk budget.",
@@ -2032,7 +1998,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.07183444166189831,
+            "target_weight": 0.07171252738986887,
             "ticker": "XOM"
           }
         ],
@@ -2057,18 +2023,18 @@
         "evidence": {
           "basis_en": "Trailing in-sample daily returns; review with walk-forward validation.",
           "basis_zh": "\u57fa\u4e8e\u5386\u53f2\u6837\u672c\u5185\u65e5\u6536\u76ca\uff1b\u8fd8\u9700\u7ed3\u5408\u6eda\u52a8\u6837\u672c\u5916\u9a8c\u8bc1\u3002",
-          "end_date": "2026-11-27",
-          "observations": 618,
-          "start_date": "2024-06-12"
+          "end_date": "2026-12-04",
+          "observations": 619,
+          "start_date": "2024-06-18"
         },
         "fallback_reason": null,
         "id": "global_china",
         "metrics": {
-          "annualized_return": 0.08319051753606163,
-          "annualized_volatility": 0.0952885451127753,
+          "annualized_return": 0.07918130187714145,
+          "annualized_volatility": 0.09519115596822406,
           "estimated_transaction_cost": 0.0008,
-          "max_drawdown": -0.08991029725442135,
-          "sharpe_ratio": 0.8730379652413048,
+          "max_drawdown": -0.08989149431937848,
+          "sharpe_ratio": 0.8318136393214209,
           "turnover": 1.0
         },
         "missing_assets": [],
@@ -2083,7 +2049,7 @@
             "action": "ADD",
             "asset_type": "bond",
             "current_weight": 0.0,
-            "delta_weight": 0.2347668418464118,
+            "delta_weight": 0.23455304568584878,
             "group": "FixedIncome",
             "priority": 1,
             "reason_en": "Increase toward the constrained Global + China Tilt solution; spread risk contributions across assets.",
@@ -2094,14 +2060,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.2347668418464118,
+            "target_weight": 0.23455304568584878,
             "ticker": "SGOV"
           },
           {
             "action": "ADD",
             "asset_type": "bond",
             "current_weight": 0.0,
-            "delta_weight": 0.19273315736833765,
+            "delta_weight": 0.1929469534308502,
             "group": "FixedIncome",
             "priority": 2,
             "reason_en": "Increase toward the constrained Global + China Tilt solution; spread risk contributions across assets.",
@@ -2112,7 +2078,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.19273315736833765,
+            "target_weight": 0.1929469534308502,
             "ticker": "BND"
           },
           {
@@ -2155,7 +2121,7 @@
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.127029968945615,
+            "delta_weight": 0.12709713225986194,
             "group": "USBroad",
             "priority": 5,
             "reason_en": "Increase toward the constrained Global + China Tilt solution; spread risk contributions across assets.",
@@ -2166,7 +2132,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.127029968945615,
+            "target_weight": 0.12709713225986194,
             "ticker": "VTI"
           },
           {
@@ -2191,7 +2157,7 @@
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.11128255196517377,
+            "delta_weight": 0.11138883989196263,
             "group": "International",
             "priority": 7,
             "reason_en": "Increase toward the constrained Global + China Tilt solution; spread risk contributions across assets.",
@@ -2202,7 +2168,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.11128255196517377,
+            "target_weight": 0.11138883989196263,
             "ticker": "VXUS"
           },
           {
@@ -2227,7 +2193,7 @@
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.08568080392301865,
+            "delta_weight": 0.0856292317979034,
             "group": "Technology",
             "priority": 9,
             "reason_en": "Increase toward the constrained Global + China Tilt solution; spread risk contributions across assets.",
@@ -2238,7 +2204,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.08568080392301865,
+            "target_weight": 0.0856292317979034,
             "ticker": "QQQ"
           },
           {
@@ -2299,7 +2265,7 @@
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.07957194465198704,
+            "delta_weight": 0.07948736450140051,
             "group": "ChinaEquity",
             "priority": 13,
             "reason_en": "Increase toward the constrained Global + China Tilt solution; spread risk contributions across assets.",
@@ -2310,7 +2276,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.07957194465198704,
+            "target_weight": 0.07948736450140051,
             "ticker": "CNYA"
           },
           {
@@ -2371,7 +2337,7 @@
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.06623992760915709,
+            "delta_weight": 0.0662149266180107,
             "group": "ChinaEquity",
             "priority": 17,
             "reason_en": "Increase toward the constrained Global + China Tilt solution; spread risk contributions across assets.",
@@ -2382,14 +2348,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.06623992760915709,
+            "target_weight": 0.0662149266180107,
             "ticker": "MCHI"
           },
           {
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.05269480369029905,
+            "delta_weight": 0.05268250581416183,
             "group": "ChinaEquity",
             "priority": 18,
             "reason_en": "Increase toward the constrained Global + China Tilt solution; spread risk contributions across assets.",
@@ -2400,7 +2366,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.05269480369029905,
+            "target_weight": 0.05268250581416183,
             "ticker": "KWEB"
           },
           {
@@ -2444,19 +2410,19 @@
         "evidence": {
           "basis_en": "Trailing in-sample daily returns; review with walk-forward validation.",
           "basis_zh": "\u57fa\u4e8e\u5386\u53f2\u6837\u672c\u5185\u65e5\u6536\u76ca\uff1b\u8fd8\u9700\u7ed3\u5408\u6eda\u52a8\u6837\u672c\u5916\u9a8c\u8bc1\u3002",
-          "end_date": "2026-11-27",
-          "observations": 618,
-          "start_date": "2024-06-12"
+          "end_date": "2026-12-04",
+          "observations": 619,
+          "start_date": "2024-06-18"
         },
         "fallback_reason": null,
         "id": "aggressive",
         "metrics": {
-          "annualized_return": 0.23739893147448957,
-          "annualized_volatility": 0.1325290945987227,
-          "estimated_transaction_cost": 0.0003353452430027179,
-          "max_drawdown": -0.15806227217025703,
-          "sharpe_ratio": 1.7912967125693893,
-          "turnover": 0.4191815537533974
+          "annualized_return": 0.21770172832059778,
+          "annualized_volatility": 0.127818344313458,
+          "estimated_transaction_cost": 0.00038594243433951635,
+          "max_drawdown": -0.15073974171180005,
+          "sharpe_ratio": 1.7032119254080804,
+          "turnover": 0.48242804292439545
         },
         "missing_assets": [],
         "name_en": "Aggressive",
@@ -2470,7 +2436,7 @@
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.15,
-            "delta_weight": -0.12538052046696108,
+            "delta_weight": -0.14667116514745754,
             "group": "Technology",
             "priority": 1,
             "reason_en": "Reduce concentration so the Technology exposure fits the Aggressive risk budget.",
@@ -2481,14 +2447,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.024619479533038932,
+            "target_weight": 0.0033288348525424526,
             "ticker": "MSFT"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.12,
-            "delta_weight": -0.11999996955587759,
+            "delta_weight": -0.11999998543577754,
             "group": "Technology",
             "priority": 2,
             "reason_en": "Reduce concentration so the Technology exposure fits the Aggressive risk budget.",
@@ -2499,14 +2465,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 3.044412239755819e-08,
+            "target_weight": 1.4564222447552792e-08,
             "ticker": "NVDA"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.18,
-            "delta_weight": -0.09003202937648425,
+            "delta_weight": -0.11700955507229377,
             "group": "Technology",
             "priority": 3,
             "reason_en": "Reduce concentration so the Technology exposure fits the Aggressive risk budget.",
@@ -2517,15 +2483,15 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.08996797062351575,
+            "target_weight": 0.06299044492770622,
             "ticker": "AAPL"
           },
           {
             "action": "ADD",
-            "asset_type": "stock",
-            "current_weight": 0.07,
-            "delta_weight": 0.07699993066482338,
-            "group": "ConsumerStaples",
+            "asset_type": "fund",
+            "current_weight": 0.0,
+            "delta_weight": 0.11218534534778297,
+            "group": "USBroad",
             "priority": 4,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
             "reason_zh": "\u63d0\u9ad8\u81f3\u53d7\u7ea6\u675f\u7684\u8fdb\u53d6\u578b\u76ee\u6807\uff1b\u6700\u5927\u5316\u6bcf\u5355\u4f4d\u6ce2\u52a8\u7387\u7684\u4f30\u8ba1\u6536\u76ca\u3002",
@@ -2535,15 +2501,15 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.1469999306648234,
-            "ticker": "COST"
+            "target_weight": 0.11218534534778297,
+            "ticker": "VTI"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.07,
-            "delta_weight": 0.07699982791492488,
-            "group": "Financials",
+            "delta_weight": 0.07699995995968573,
+            "group": "ConsumerStaples",
             "priority": 5,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
             "reason_zh": "\u63d0\u9ad8\u81f3\u53d7\u7ea6\u675f\u7684\u8fdb\u53d6\u578b\u76ee\u6807\uff1b\u6700\u5927\u5316\u6bcf\u5355\u4f4d\u6ce2\u52a8\u7387\u7684\u4f30\u8ba1\u6536\u76ca\u3002",
@@ -2553,32 +2519,32 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.14699982791492489,
-            "ticker": "V"
+            "target_weight": 0.14699995995968573,
+            "ticker": "COST"
           },
           {
-            "action": "TRIM",
+            "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.07,
-            "delta_weight": -0.06869386910612844,
-            "group": "Healthcare",
+            "delta_weight": 0.07699994939775776,
+            "group": "Financials",
             "priority": 6,
-            "reason_en": "Reduce concentration so the Healthcare exposure fits the Aggressive risk budget.",
-            "reason_zh": "\u964d\u4f4e\u96c6\u4e2d\u5ea6\uff0c\u4f7f Healthcare \u655e\u53e3\u7b26\u5408\u8fdb\u53d6\u578b\u7684\u98ce\u9669\u9884\u7b97\u3002",
+            "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
+            "reason_zh": "\u63d0\u9ad8\u81f3\u53d7\u7ea6\u675f\u7684\u8fdb\u53d6\u578b\u76ee\u6807\uff1b\u6700\u5927\u5316\u6bcf\u5355\u4f4d\u6ce2\u52a8\u7387\u7684\u4f30\u8ba1\u6536\u76ca\u3002",
             "rule_ids": [
               "OPT_MAX_SHARPE",
               "LONG_ONLY",
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.001306130893871562,
-            "ticker": "UNH"
+            "target_weight": 0.14699994939775776,
+            "ticker": "V"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.06699999268486552,
+            "delta_weight": 0.0669999936474671,
             "group": "Healthcare",
             "priority": 7,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
@@ -2589,14 +2555,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.14699999268486552,
+            "target_weight": 0.1469999936474671,
             "ticker": "JNJ"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.06699997970216535,
+            "delta_weight": 0.06699998741706446,
             "group": "Energy",
             "priority": 8,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
@@ -2607,33 +2573,33 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.14699997970216536,
+            "target_weight": 0.14699998741706446,
             "ticker": "XOM"
           },
           {
-            "action": "ADD",
+            "action": "TRIM",
             "asset_type": "stock",
-            "current_weight": 0.08,
-            "delta_weight": 0.05883309743597308,
-            "group": "Financials",
+            "current_weight": 0.07,
+            "delta_weight": -0.058473380119813984,
+            "group": "Healthcare",
             "priority": 9,
-            "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
-            "reason_zh": "\u63d0\u9ad8\u81f3\u53d7\u7ea6\u675f\u7684\u8fdb\u53d6\u578b\u76ee\u6807\uff1b\u6700\u5927\u5316\u6bcf\u5355\u4f4d\u6ce2\u52a8\u7387\u7684\u4f30\u8ba1\u6536\u76ca\u3002",
+            "reason_en": "Reduce concentration so the Healthcare exposure fits the Aggressive risk budget.",
+            "reason_zh": "\u964d\u4f4e\u96c6\u4e2d\u5ea6\uff0c\u4f7f Healthcare \u655e\u53e3\u7b26\u5408\u8fdb\u53d6\u578b\u7684\u98ce\u9669\u9884\u7b97\u3002",
             "rule_ids": [
               "OPT_MAX_SHARPE",
               "LONG_ONLY",
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.13883309743597308,
-            "ticker": "JPM"
+            "target_weight": 0.011526619880186027,
+            "ticker": "UNH"
           },
           {
             "action": "ADD",
-            "asset_type": "fund",
-            "current_weight": 0.0,
-            "delta_weight": 0.05234857768530898,
-            "group": "USBroad",
+            "asset_type": "stock",
+            "current_weight": 0.08,
+            "delta_weight": 0.04459803095542671,
+            "group": "Financials",
             "priority": 10,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
             "reason_zh": "\u63d0\u9ad8\u81f3\u53d7\u7ea6\u675f\u7684\u8fdb\u53d6\u578b\u76ee\u6807\uff1b\u6700\u5927\u5316\u6bcf\u5355\u4f4d\u6ce2\u52a8\u7387\u7684\u4f30\u8ba1\u6536\u76ca\u3002",
@@ -2643,8 +2609,26 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.05234857768530898,
-            "ticker": "VTI"
+            "target_weight": 0.12459803095542671,
+            "ticker": "JPM"
+          },
+          {
+            "action": "TRIM",
+            "asset_type": "stock",
+            "current_weight": 0.1,
+            "delta_weight": -0.04027395714905266,
+            "group": "Technology",
+            "priority": 11,
+            "reason_en": "Reduce concentration so the Technology exposure fits the Aggressive risk budget.",
+            "reason_zh": "\u964d\u4f4e\u96c6\u4e2d\u5ea6\uff0c\u4f7f Technology \u655e\u53e3\u7b26\u5408\u8fdb\u53d6\u578b\u7684\u98ce\u9669\u9884\u7b97\u3002",
+            "rule_ids": [
+              "OPT_MAX_SHARPE",
+              "LONG_ONLY",
+              "POSITION_CAP",
+              "TRANSACTION_COST_REVIEW"
+            ],
+            "target_weight": 0.05972604285094735,
+            "ticker": "AVGO"
           },
           {
             "action": "ADD",
@@ -2652,7 +2636,7 @@
             "current_weight": 0.0,
             "delta_weight": 0.02,
             "group": "Cash",
-            "priority": 11,
+            "priority": 12,
             "reason_en": "Keep the configured 2% liquidity and drawdown buffer.",
             "reason_zh": "\u4fdd\u7559\u914d\u7f6e\u4e2d\u7684 2% \u6d41\u52a8\u6027\u548c\u56de\u64a4\u7f13\u51b2\u3002",
             "rule_ids": [
@@ -2665,39 +2649,21 @@
             "ticker": "CASH"
           },
           {
-            "action": "TRIM",
-            "asset_type": "stock",
-            "current_weight": 0.1,
-            "delta_weight": -0.01507516524794604,
-            "group": "Technology",
-            "priority": 12,
-            "reason_en": "Reduce concentration so the Technology exposure fits the Aggressive risk budget.",
-            "reason_zh": "\u964d\u4f4e\u96c6\u4e2d\u5ea6\uff0c\u4f7f Technology \u655e\u53e3\u7b26\u5408\u8fdb\u53d6\u578b\u7684\u98ce\u9669\u9884\u7b97\u3002",
-            "rule_ids": [
-              "OPT_MAX_SHARPE",
-              "LONG_ONLY",
-              "POSITION_CAP",
-              "TRANSACTION_COST_REVIEW"
-            ],
-            "target_weight": 0.08492483475205397,
-            "ticker": "AVGO"
-          },
-          {
-            "action": "HOLD",
+            "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 1.4766533618441508e-07,
+            "delta_weight": 0.017644776199210687,
             "group": "Technology",
             "priority": 13,
-            "reason_en": "Current weight is already close to the constrained target.",
-            "reason_zh": "\u5f53\u524d\u6743\u91cd\u5df2\u63a5\u8fd1\u53d7\u7ea6\u675f\u7684\u76ee\u6807\u3002",
+            "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
+            "reason_zh": "\u63d0\u9ad8\u81f3\u53d7\u7ea6\u675f\u7684\u8fdb\u53d6\u578b\u76ee\u6807\uff1b\u6700\u5927\u5316\u6bcf\u5355\u4f4d\u6ce2\u52a8\u7387\u7684\u4f30\u8ba1\u6536\u76ca\u3002",
             "rule_ids": [
               "OPT_MAX_SHARPE",
               "LONG_ONLY",
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 1.4766533618441508e-07,
+            "target_weight": 0.017644776199210687,
             "ticker": "QQQ"
           }
         ],
@@ -2719,15 +2685,15 @@
     "V": 0.07,
     "XOM": 0.08
   },
-  "price_as_of": "2026-11-27",
+  "price_as_of": "2026-12-04",
   "recommended_distribution": [
     {
       "action": "raise_cash",
       "current_weight": 0.0,
-      "delta_weight": 0.3063636363636364,
-      "priority": 0.3563636363636364,
+      "delta_weight": 0.2613636363636363,
+      "priority": 0.3113636363636363,
       "reason": "raise or maintain cash buffer",
-      "recommended_weight": 0.3063636363636364,
+      "recommended_weight": 0.2613636363636363,
       "rule_ids": [
         "CASH_BUFFER"
       ],
@@ -2740,13 +2706,12 @@
       "current_weight": 0.18,
       "delta_weight": -0.06545454545454543,
       "priority": 0.11545454545454543,
-      "reason": "benchmark trend bearish (SPY below MA200); exceeds max single-name cap; over target weight; sector exceeds max cap",
+      "reason": "exceeds max single-name cap; over target weight; sector exceeds max cap",
       "recommended_weight": 0.11454545454545456,
       "rule_ids": [
         "OVER_TARGET",
         "SECTOR_CAP",
-        "SINGLE_CAP",
-        "TREND_FILTER"
+        "SINGLE_CAP"
       ],
       "sector": "Technology",
       "target_weight": 0.12,
@@ -2757,12 +2722,12 @@
       "current_weight": 0.15,
       "delta_weight": -0.054545454545454536,
       "priority": 0.10454545454545454,
-      "reason": "benchmark trend bearish (SPY below MA200); over target weight; sector exceeds max cap",
+      "reason": "over target weight; sector exceeds max cap; trailing-stop triggered",
       "recommended_weight": 0.09545454545454546,
       "rule_ids": [
         "OVER_TARGET",
         "SECTOR_CAP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "sector": "Technology",
       "target_weight": 0.12,
@@ -2773,13 +2738,12 @@
       "current_weight": 0.12,
       "delta_weight": -0.04999999999999999,
       "priority": 0.09999999999999999,
-      "reason": "benchmark trend bearish (SPY below MA200); over target weight; sector exceeds max cap; trailing-stop triggered",
+      "reason": "over target weight; sector exceeds max cap; trailing-stop triggered",
       "recommended_weight": 0.07,
       "rule_ids": [
         "OVER_TARGET",
         "SECTOR_CAP",
-        "TRAILING_STOP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "sector": "Technology",
       "target_weight": 0.07,
@@ -2790,12 +2754,11 @@
       "current_weight": 0.1,
       "delta_weight": -0.03636363636363635,
       "priority": 0.08636363636363635,
-      "reason": "benchmark trend bearish (SPY below MA200); sector exceeds max cap; trailing-stop triggered",
+      "reason": "sector exceeds max cap; trailing-stop triggered",
       "recommended_weight": 0.06363636363636366,
       "rule_ids": [
         "SECTOR_CAP",
-        "TRAILING_STOP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "sector": "Technology",
       "target_weight": 0.12,
@@ -2806,13 +2769,12 @@
       "current_weight": 0.07,
       "delta_weight": -0.035,
       "priority": 0.085,
-      "reason": "benchmark trend bearish (SPY below MA200); sector hyped (z=1.05); stop-loss triggered; trailing-stop triggered",
+      "reason": "sector hyped (z=1.11); stop-loss triggered; trailing-stop triggered",
       "recommended_weight": 0.035,
       "rule_ids": [
         "SECTOR_HYPED",
         "STOP_LOSS",
-        "TRAILING_STOP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "sector": "Healthcare",
       "target_weight": 0.1,
@@ -2823,242 +2785,233 @@
       "current_weight": 0.08,
       "delta_weight": -0.020000000000000004,
       "priority": 0.07,
-      "reason": "benchmark trend bearish (SPY below MA200); sector hyped (z=1.05)",
+      "reason": "sector hyped (z=1.11)",
       "recommended_weight": 0.06,
       "rule_ids": [
-        "SECTOR_HYPED",
-        "TREND_FILTER"
+        "SECTOR_HYPED"
       ],
       "sector": "Healthcare",
       "target_weight": 0.09,
       "ticker": "JNJ"
     },
     {
-      "action": "trim",
-      "current_weight": 0.08,
-      "delta_weight": -0.011999999999999997,
-      "priority": 0.062,
-      "reason": "benchmark trend bearish (SPY below MA200)",
-      "recommended_weight": 0.068,
-      "rule_ids": [
-        "TREND_FILTER"
-      ],
-      "sector": "Financials",
-      "target_weight": 0.1,
-      "ticker": "JPM"
-    },
-    {
-      "action": "trim",
-      "current_weight": 0.08,
-      "delta_weight": -0.011999999999999997,
-      "priority": 0.062,
-      "reason": "benchmark trend bearish (SPY below MA200)",
-      "recommended_weight": 0.068,
-      "rule_ids": [
-        "TREND_FILTER"
-      ],
-      "sector": "Energy",
-      "target_weight": 0.1,
-      "ticker": "XOM"
-    },
-    {
-      "action": "trim",
+      "action": "hold",
       "current_weight": 0.07,
-      "delta_weight": -0.010500000000000002,
-      "priority": 0.060500000000000005,
-      "reason": "benchmark trend bearish (SPY below MA200)",
-      "recommended_weight": 0.059500000000000004,
-      "rule_ids": [
-        "TREND_FILTER"
-      ],
+      "delta_weight": 0.0,
+      "priority": 0.0,
+      "reason": "\u5f53\u524d\u6ca1\u6709\u89c4\u5219\u89e6\u53d1\u660e\u663e\u8c03\u6574\u3002",
+      "recommended_weight": 0.07,
+      "rule_ids": [],
       "sector": "ConsumerStaples",
       "target_weight": 0.08,
       "ticker": "COST"
     },
     {
-      "action": "trim",
+      "action": "hold",
+      "current_weight": 0.08,
+      "delta_weight": 0.0,
+      "priority": 0.0,
+      "reason": "\u5f53\u524d\u6ca1\u6709\u89c4\u5219\u89e6\u53d1\u660e\u663e\u8c03\u6574\u3002",
+      "recommended_weight": 0.08,
+      "rule_ids": [],
+      "sector": "Financials",
+      "target_weight": 0.1,
+      "ticker": "JPM"
+    },
+    {
+      "action": "hold",
       "current_weight": 0.07,
-      "delta_weight": -0.010500000000000002,
-      "priority": 0.060500000000000005,
-      "reason": "benchmark trend bearish (SPY below MA200)",
-      "recommended_weight": 0.059500000000000004,
-      "rule_ids": [
-        "TREND_FILTER"
-      ],
+      "delta_weight": 0.0,
+      "priority": 0.0,
+      "reason": "\u5f53\u524d\u6ca1\u6709\u89c4\u5219\u89e6\u53d1\u660e\u663e\u8c03\u6574\u3002",
+      "recommended_weight": 0.07,
+      "rule_ids": [],
       "sector": "Financials",
       "target_weight": 0.1,
       "ticker": "V"
+    },
+    {
+      "action": "hold",
+      "current_weight": 0.08,
+      "delta_weight": 0.0,
+      "priority": 0.0,
+      "reason": "\u5f53\u524d\u6ca1\u6709\u89c4\u5219\u89e6\u53d1\u660e\u663e\u8c03\u6574\u3002",
+      "recommended_weight": 0.08,
+      "rule_ids": [],
+      "sector": "Energy",
+      "target_weight": 0.1,
+      "ticker": "XOM"
     }
   ],
   "risk_predictions": [
     {
       "features": {
-        "drawdown_252": 0.0,
-        "ma_gap": 0.17794405496324317,
-        "ret_126": 0.1508104652232296,
-        "ret_21": 0.043575153709779935,
-        "ret_252": 0.29901821545081986,
-        "ret_63": 0.12234103326182644,
-        "vol_21": 0.27516190625283066,
-        "vol_63": 0.222327266743562,
-        "z_60": 1.8777161564569733
+        "drawdown_252": -0.029369103944720698,
+        "ma_gap": 0.13499619175571187,
+        "ret_126": 0.13416676289128993,
+        "ret_21": -0.0035351998230696013,
+        "ret_252": 0.22900724691880403,
+        "ret_63": 0.08845969996991454,
+        "vol_21": 0.18659329975650704,
+        "vol_63": 0.212987728649131,
+        "z_60": 0.6482381139742068
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.05969595191337412,
+      "risk_probability": 0.051903210629916624,
       "ticker": "AAPL"
     },
     {
       "features": {
-        "drawdown_252": -0.11154717907020495,
-        "ma_gap": 0.11080269101470908,
-        "ret_126": 0.09881767129328267,
-        "ret_21": -0.07007012546160474,
-        "ret_252": 0.041814006980473106,
-        "ret_63": -0.03841634619254841,
-        "vol_21": 0.370551690302657,
-        "vol_63": 0.27834827979853843,
-        "z_60": -1.286807491465015
+        "drawdown_252": -0.18313174534887944,
+        "ma_gap": 0.016983515019834527,
+        "ret_126": 0.09167943301601822,
+        "ret_21": -0.18313174534887944,
+        "ret_252": -0.04361100114920036,
+        "ret_63": -0.09142413079926082,
+        "vol_21": 0.25743478032094125,
+        "vol_63": 0.28117335023646733,
+        "z_60": -2.905746027461501
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.042084358828414915,
+      "risk_probability": 0.03632711025209018,
       "ticker": "MSFT"
     },
     {
       "features": {
-        "drawdown_252": -0.37096638506194946,
-        "ma_gap": -0.2565643044717614,
-        "ret_126": -0.2856209910171259,
-        "ret_21": -0.3012814463671075,
-        "ret_252": -0.15166709990006677,
-        "ret_63": -0.30747690135696426,
-        "vol_21": 1.3153510651223346,
-        "vol_63": 0.8001090185104176,
-        "z_60": -1.8877868756987584
+        "drawdown_252": -0.4153226811050649,
+        "ma_gap": -0.3059609322959216,
+        "ret_126": -0.31723683390917634,
+        "ret_21": -0.30106330066665443,
+        "ret_252": -0.21925873327951206,
+        "ret_63": -0.392104841047733,
+        "vol_21": 1.3319226716175945,
+        "vol_63": 0.8095872517065933,
+        "z_60": -1.8502061500065106
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.1393203019372517,
+      "risk_probability": 0.17834576930259313,
       "ticker": "NVDA"
     },
     {
       "features": {
-        "drawdown_252": -0.11120210474403902,
-        "ma_gap": -4.013397584667899e-05,
-        "ret_126": 0.08928327337314945,
-        "ret_21": -0.04815796323535626,
-        "ret_252": 0.08640292353199763,
-        "ret_63": -0.09241308063698772,
-        "vol_21": 0.31137348667519316,
-        "vol_63": 0.22328235853953396,
-        "z_60": -1.4022863669843706
+        "drawdown_252": -0.12185247508653863,
+        "ma_gap": -0.013618256955156172,
+        "ret_126": 0.031233960848394027,
+        "ret_21": -0.0937774854090071,
+        "ret_252": 0.04198757261366959,
+        "ret_63": -0.10583895757474382,
+        "vol_21": 0.2580273488315241,
+        "vol_63": 0.22145050930830934,
+        "z_60": -1.6282502918644914
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.03666512963006046,
+      "risk_probability": 0.03722259679252493,
       "ticker": "JPM"
     },
     {
       "features": {
-        "drawdown_252": -0.1391666702201393,
-        "ma_gap": 0.03280598549232083,
-        "ret_126": 0.1168578729202856,
-        "ret_21": -0.1144322851591284,
-        "ret_252": 0.4358976182760923,
-        "ret_63": 0.028594429658087117,
-        "vol_21": 0.3006326985459882,
-        "vol_63": 0.26862812270567554,
-        "z_60": -0.8888152156316985
+        "drawdown_252": -0.12664486146541054,
+        "ma_gap": 0.04517587924193944,
+        "ret_126": 0.09788339334952179,
+        "ret_21": -0.033876381591730786,
+        "ret_252": 0.4160982852391111,
+        "ret_63": 0.025495420381912215,
+        "vol_21": 0.21842700127731302,
+        "vol_63": 0.2581087478566023,
+        "z_60": -0.6015435260913552
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.04614586383032698,
+      "risk_probability": 0.0583154519228967,
       "ticker": "XOM"
     },
     {
       "features": {
-        "drawdown_252": -0.03102738930603588,
-        "ma_gap": 0.1065189812551075,
-        "ret_126": 0.23485332246556978,
-        "ret_21": 0.021561055105880467,
-        "ret_252": 0.3612881639002101,
-        "ret_63": 0.03299470808175209,
-        "vol_21": 0.2556324040043398,
-        "vol_63": 0.24800350688716172,
-        "z_60": 1.0103880942893078
+        "drawdown_252": -0.05838975532237112,
+        "ma_gap": 0.07228982449464794,
+        "ret_126": 0.16162783507516165,
+        "ret_21": -0.02625543230576166,
+        "ret_252": 0.3314804665854896,
+        "ret_63": -0.02239907661991003,
+        "vol_21": 0.22770035833738497,
+        "vol_63": 0.2483115078916915,
+        "z_60": 0.12593527279419411
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.0639472522896688,
+      "risk_probability": 0.05962502639912974,
       "ticker": "JNJ"
     },
     {
       "features": {
-        "drawdown_252": -0.014235706114428148,
-        "ma_gap": 0.22794361750906345,
-        "ret_126": 0.32110144612506275,
-        "ret_21": 0.07427643979553067,
-        "ret_252": 0.29417196909063414,
-        "ret_63": 0.12776498605979603,
-        "vol_21": 0.2880768119643081,
-        "vol_63": 0.22568886737524374,
-        "z_60": 1.5242613991556713
+        "drawdown_252": -0.010449261665392617,
+        "ma_gap": 0.2228622884884357,
+        "ret_126": 0.33761091347615246,
+        "ret_21": -0.010449261665392617,
+        "ret_252": 0.318535109982369,
+        "ret_63": 0.1518068020880392,
+        "vol_21": 0.23380212912201645,
+        "vol_63": 0.22323284406091626,
+        "z_60": 1.338433249261797
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.06774818920573884,
+      "risk_probability": 0.06232317251162373,
       "ticker": "V"
     },
     {
       "features": {
         "drawdown_252": 0.0,
-        "ma_gap": 0.15281164059618924,
-        "ret_126": 0.18382470686442498,
-        "ret_21": 0.15018180097429457,
-        "ret_252": 0.2694495740804326,
-        "ret_63": 0.19550922661044456,
-        "vol_21": 0.2062289178813454,
-        "vol_63": 0.18678361404469984,
-        "z_60": 1.8451975004823202
+        "ma_gap": 0.16210965413629763,
+        "ret_126": 0.17796663462779572,
+        "ret_21": 0.09064415133460568,
+        "ret_252": 0.2448311389733635,
+        "ret_63": 0.24818523326578124,
+        "vol_21": 0.16824400480640622,
+        "vol_63": 0.1874540942575463,
+        "z_60": 1.6832427602825726
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.05951441223975401,
+      "risk_probability": 0.05423617403896641,
       "ticker": "COST"
     },
     {
       "features": {
-        "drawdown_252": -0.18970132109964433,
-        "ma_gap": -0.04328878979876161,
-        "ret_126": -0.06499102383496813,
-        "ret_21": -0.13679685975550104,
-        "ret_252": 0.10569797754785548,
-        "ret_63": -0.1002065656382144,
-        "vol_21": 0.48534665284708434,
-        "vol_63": 0.34876143116050357,
-        "z_60": -1.5639661376638592
+        "drawdown_252": -0.1579034218520784,
+        "ma_gap": -0.01081341418380255,
+        "ret_126": -0.07490544488715922,
+        "ret_21": -0.10791904977306754,
+        "ret_252": 0.10366028494778012,
+        "ret_63": -0.07476246619044313,
+        "vol_21": 0.4941659069187926,
+        "vol_63": 0.35178724460791233,
+        "z_60": -0.7691400028194406
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.0476533007607072,
+      "risk_probability": 0.05889604947317876,
       "ticker": "UNH"
     },
     {
       "features": {
-        "drawdown_252": -0.34920366644532075,
-        "ma_gap": -0.1472926736700101,
-        "ret_126": -0.2985115617772047,
-        "ret_21": -0.11219124383788848,
-        "ret_252": -0.18275892604547261,
-        "ret_63": -0.1515259713828242,
-        "vol_21": 0.8070591373540621,
-        "vol_63": 0.5508675289842736,
-        "z_60": -1.510714457732904
+        "drawdown_252": -0.33548307879820527,
+        "ma_gap": -0.12957929675032642,
+        "ret_126": -0.17037459840640679,
+        "ret_21": -0.020139556876304532,
+        "ret_252": -0.15583854027789346,
+        "ret_63": -0.10727647815074726,
+        "vol_21": 0.8462730253071219,
+        "vol_63": 0.5834213437191726,
+        "z_60": -1.0935039588718445
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.10073087816535033,
+      "risk_probability": 0.13890062164402506,
       "ticker": "AVGO"
     }
   ],
@@ -3072,162 +3025,162 @@
   "signals": [
     {
       "etf": "XLK",
-      "ma": 171.37259048461914,
-      "momentum": -0.1596269193478559,
-      "pct_from_ma": -0.0654865317516572,
-      "price": 160.14999389648438,
-      "realized_vol": 0.5866660545999511,
+      "ma": 171.9932585144043,
+      "momentum": -0.09693024751974666,
+      "pct_from_ma": -0.05554436351467784,
+      "price": 162.44000244140625,
+      "realized_vol": 0.5790648808731073,
       "sector": "Technology",
       "status": "cool",
-      "std": 13.35620467535226,
-      "trend_ma": 171.37259048461914,
+      "std": 14.255013892386287,
+      "trend_ma": 171.9932585144043,
       "trend_state": "bearish",
-      "z": -1.705336087910986
+      "z": -1.3060638676345275
     },
     {
       "etf": "XLE",
-      "ma": 59.383562412261966,
-      "momentum": 0.11003653357629095,
-      "pct_from_ma": 0.03850283923369391,
-      "price": 61.66999816894531,
-      "realized_vol": 0.29728515318799176,
+      "ma": 59.62207088470459,
+      "momentum": 0.10113104376757764,
+      "pct_from_ma": 0.051204668121300534,
+      "price": 62.67499923706055,
+      "realized_vol": 0.22171361919978294,
       "sector": "Energy",
-      "status": "cool",
-      "std": 2.6312923927296294,
-      "trend_ma": 59.383562412261966,
-      "trend_state": "bullish",
-      "z": -1.026949733766725
-    },
-    {
-      "etf": "XLI",
-      "ma": 172.5067050933838,
-      "momentum": -0.038795229969924905,
-      "pct_from_ma": -0.0402692030494094,
-      "price": 165.55999755859375,
-      "realized_vol": 0.30563462295143445,
-      "sector": "Industrials",
       "status": "neutral",
-      "std": 3.2212323856209237,
-      "trend_ma": 172.5067050933838,
-      "trend_state": "bearish",
-      "z": -0.7719455505870519
+      "std": 2.6638605985482746,
+      "trend_ma": 59.62207088470459,
+      "trend_state": "bullish",
+      "z": -0.5913091135825363
     },
     {
       "etf": "XLC",
-      "ma": 111.32681720733643,
-      "momentum": -0.06547875508692014,
-      "pct_from_ma": -0.03455424260659934,
-      "price": 107.4800033569336,
-      "realized_vol": 0.27855260170116336,
+      "ma": 111.22761390686036,
+      "momentum": -0.018325220991864732,
+      "pct_from_ma": -0.02020730707941698,
+      "price": 108.9800033569336,
+      "realized_vol": 0.25533034544656963,
       "sector": "CommunicationServices",
       "status": "neutral",
-      "std": 4.013657301439506,
-      "trend_ma": 111.32681720733643,
+      "std": 3.9388614962621276,
+      "trend_ma": 111.22761390686036,
       "trend_state": "bearish",
-      "z": -0.2955987644120137
+      "z": 0.11808376892659003
     },
     {
       "etf": "XLF",
-      "ma": 53.81610097885132,
-      "momentum": 0.11599913574990195,
-      "pct_from_ma": 0.06213565843194169,
-      "price": 57.15999984741211,
-      "realized_vol": 0.24189035509661516,
+      "ma": 53.95120140075684,
+      "momentum": 0.09052643254158,
+      "pct_from_ma": 0.04974489633401791,
+      "price": 56.6349983215332,
+      "realized_vol": 0.19302121845742876,
       "sector": "Financials",
       "status": "neutral",
-      "std": 1.4707100036204819,
-      "trend_ma": 53.81610097885132,
+      "std": 1.4259467730717867,
+      "trend_ma": 53.95120140075684,
       "trend_state": "bullish",
-      "z": 0.7668645743367704
-    },
-    {
-      "etf": "XLB",
-      "ma": 50.910801029205324,
-      "momentum": 0.0280720744866656,
-      "pct_from_ma": 0.02434062068602505,
-      "price": 52.150001525878906,
-      "realized_vol": 0.27098364558671895,
-      "sector": "Materials",
-      "status": "neutral",
-      "std": 1.3486363220589532,
-      "trend_ma": 50.910801029205324,
-      "trend_state": "bullish",
-      "z": 0.973036187160055
+      "z": 0.4545487569457435
     },
     {
       "etf": "XLV",
-      "ma": 160.58616256713867,
-      "momentum": 0.24252645676916162,
-      "pct_from_ma": 0.1470477530791665,
-      "price": 184.1999969482422,
-      "realized_vol": 0.2392877217039918,
+      "ma": 161.2855425262451,
+      "momentum": 0.2241253366197551,
+      "pct_from_ma": 0.15180816186442514,
+      "price": 185.77000427246094,
+      "realized_vol": 0.2219414295318041,
       "sector": "Healthcare",
       "status": "hyped",
-      "std": 7.8411336023242235,
-      "trend_ma": 160.58616256713867,
+      "std": 7.660255882245477,
+      "trend_ma": 161.2855425262451,
       "trend_state": "bullish",
-      "z": 1.0468349238591625
+      "z": 1.1125491729575674
     },
     {
-      "etf": "XLU",
-      "ma": 43.91270679473877,
-      "momentum": -0.001962285532003172,
-      "pct_from_ma": -0.004160692105737551,
-      "price": 43.72999954223633,
-      "realized_vol": 0.12865828059637346,
-      "sector": "Utilities",
+      "etf": "XLI",
+      "ma": 172.4336727142334,
+      "momentum": -0.009099176666940822,
+      "pct_from_ma": -0.004196778906203069,
+      "price": 171.7100067138672,
+      "realized_vol": 0.3008789173157148,
+      "sector": "Industrials",
       "status": "warm",
-      "std": 1.4040416103919313,
-      "trend_ma": 43.91270679473877,
+      "std": 2.9795094024329867,
+      "trend_ma": 172.4336727142334,
       "trend_state": "bearish",
-      "z": 1.1712812143795708
+      "z": 1.298931623587236
     },
     {
       "etf": "XLRE",
-      "ma": 43.08642808914185,
-      "momentum": 0.0207225168604821,
-      "pct_from_ma": 0.024452509693466462,
-      "price": 44.13999938964844,
-      "realized_vol": 0.19711375347182242,
+      "ma": 43.123685684204105,
+      "momentum": 0.007695835616138735,
+      "pct_from_ma": 0.026813874480963396,
+      "price": 44.279998779296875,
+      "realized_vol": 0.14871921517319878,
       "sector": "RealEstate",
       "status": "warm",
-      "std": 1.1510031943587355,
-      "trend_ma": 43.08642808914185,
+      "std": 1.1784499896300422,
+      "trend_ma": 43.123685684204105,
       "trend_state": "bullish",
-      "z": 1.264067631864447
-    },
-    {
-      "etf": "XLY",
-      "ma": 115.0251874923706,
-      "momentum": -0.0032778032025009285,
-      "pct_from_ma": 0.04298896473140279,
-      "price": 119.97000122070312,
-      "realized_vol": 0.331752475295892,
-      "sector": "ConsumerDiscretionary",
-      "status": "warm",
-      "std": 3.5587948953664417,
-      "trend_ma": 115.0251874923706,
-      "trend_state": "bullish",
-      "z": 1.583930827534748
+      "z": 1.3181517192860774
     },
     {
       "etf": "XLP",
-      "ma": 84.37488780975342,
-      "momentum": 0.1329975744703633,
-      "pct_from_ma": 0.09843109378881243,
-      "price": 92.68000030517578,
-      "realized_vol": 0.19932115479227444,
+      "ma": 84.49289562225341,
+      "momentum": 0.12683349520681508,
+      "pct_from_ma": 0.09790295037795294,
+      "price": 92.76499938964844,
+      "realized_vol": 0.15024644813819554,
       "sector": "ConsumerStaples",
       "status": "warm",
-      "std": 3.9583888531810767,
-      "trend_ma": 84.37488780975342,
+      "std": 4.0855220465076325,
+      "trend_ma": 84.49289562225341,
       "trend_state": "bullish",
-      "z": 1.584772083404337
+      "z": 1.39059912164727
+    },
+    {
+      "etf": "XLY",
+      "ma": 115.15765460968018,
+      "momentum": 0.05508268392461546,
+      "pct_from_ma": 0.04795465585169523,
+      "price": 120.68000030517578,
+      "realized_vol": 0.2861751303640822,
+      "sector": "ConsumerDiscretionary",
+      "status": "warm",
+      "std": 3.957417843450054,
+      "trend_ma": 115.15765460968018,
+      "trend_state": "bullish",
+      "z": 1.4522553714419186
+    },
+    {
+      "etf": "XLB",
+      "ma": 50.905082035064694,
+      "momentum": 0.053368946059422884,
+      "pct_from_ma": 0.038992518531184794,
+      "price": 52.88999938964844,
+      "realized_vol": 0.24420181312742092,
+      "sector": "Materials",
+      "status": "warm",
+      "std": 1.367537831540797,
+      "trend_ma": 50.905082035064694,
+      "trend_state": "bullish",
+      "z": 1.4735611200944043
+    },
+    {
+      "etf": "XLU",
+      "ma": 43.89260488510132,
+      "momentum": 0.017899901604430335,
+      "pct_from_ma": 0.014521669330495923,
+      "price": 44.529998779296875,
+      "realized_vol": 0.12591715912542162,
+      "sector": "Utilities",
+      "status": "warm",
+      "std": 1.5212107658152374,
+      "trend_ma": 43.89260488510132,
+      "trend_state": "bullish",
+      "z": 1.5228233759459975
     }
   ],
   "snapshot": {
     "config_name": "example_config.yaml",
-    "generated_at": "2026-11-28T18:19:33.368942+00:00",
+    "generated_at": "2026-12-04T16:58:29.428402+00:00",
     "is_example_config": true,
     "lookback_days": 900,
     "mode": "real"
@@ -3235,7 +3188,7 @@
   "suggestions": [
     {
       "action": "hold",
-      "delta_weight": 0.3063636363636364,
+      "delta_weight": 0.2613636363636363,
       "metadata": {},
       "reason": "raise or maintain cash buffer",
       "rule_ids": [
@@ -3247,12 +3200,11 @@
       "action": "trim",
       "delta_weight": -0.06545454545454543,
       "metadata": {},
-      "reason": "benchmark trend bearish (SPY below MA200); exceeds max single-name cap; over target weight; sector exceeds max cap",
+      "reason": "exceeds max single-name cap; over target weight; sector exceeds max cap",
       "rule_ids": [
         "OVER_TARGET",
         "SECTOR_CAP",
-        "SINGLE_CAP",
-        "TREND_FILTER"
+        "SINGLE_CAP"
       ],
       "ticker": "AAPL"
     },
@@ -3260,11 +3212,11 @@
       "action": "trim",
       "delta_weight": -0.05454545454545453,
       "metadata": {},
-      "reason": "benchmark trend bearish (SPY below MA200); over target weight; sector exceeds max cap",
+      "reason": "over target weight; sector exceeds max cap; trailing-stop triggered",
       "rule_ids": [
         "OVER_TARGET",
         "SECTOR_CAP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "ticker": "MSFT"
     },
@@ -3272,12 +3224,11 @@
       "action": "trim",
       "delta_weight": -0.04999999999999999,
       "metadata": {},
-      "reason": "benchmark trend bearish (SPY below MA200); over target weight; sector exceeds max cap; trailing-stop triggered",
+      "reason": "over target weight; sector exceeds max cap; trailing-stop triggered",
       "rule_ids": [
         "OVER_TARGET",
         "SECTOR_CAP",
-        "TRAILING_STOP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "ticker": "NVDA"
     },
@@ -3285,11 +3236,10 @@
       "action": "trim",
       "delta_weight": -0.036363636363636355,
       "metadata": {},
-      "reason": "benchmark trend bearish (SPY below MA200); sector exceeds max cap; trailing-stop triggered",
+      "reason": "sector exceeds max cap; trailing-stop triggered",
       "rule_ids": [
         "SECTOR_CAP",
-        "TRAILING_STOP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "ticker": "AVGO"
     },
@@ -3297,12 +3247,11 @@
       "action": "trim",
       "delta_weight": -0.035,
       "metadata": {},
-      "reason": "benchmark trend bearish (SPY below MA200); sector hyped (z=1.05); stop-loss triggered; trailing-stop triggered",
+      "reason": "sector hyped (z=1.11); stop-loss triggered; trailing-stop triggered",
       "rule_ids": [
         "SECTOR_HYPED",
         "STOP_LOSS",
-        "TRAILING_STOP",
-        "TREND_FILTER"
+        "TRAILING_STOP"
       ],
       "ticker": "UNH"
     },
@@ -3310,52 +3259,11 @@
       "action": "trim",
       "delta_weight": -0.02,
       "metadata": {},
-      "reason": "benchmark trend bearish (SPY below MA200); sector hyped (z=1.05)",
+      "reason": "sector hyped (z=1.11)",
       "rule_ids": [
-        "SECTOR_HYPED",
-        "TREND_FILTER"
+        "SECTOR_HYPED"
       ],
       "ticker": "JNJ"
-    },
-    {
-      "action": "trim",
-      "delta_weight": -0.012,
-      "metadata": {},
-      "reason": "benchmark trend bearish (SPY below MA200)",
-      "rule_ids": [
-        "TREND_FILTER"
-      ],
-      "ticker": "JPM"
-    },
-    {
-      "action": "trim",
-      "delta_weight": -0.012,
-      "metadata": {},
-      "reason": "benchmark trend bearish (SPY below MA200)",
-      "rule_ids": [
-        "TREND_FILTER"
-      ],
-      "ticker": "XOM"
-    },
-    {
-      "action": "trim",
-      "delta_weight": -0.0105,
-      "metadata": {},
-      "reason": "benchmark trend bearish (SPY below MA200)",
-      "rule_ids": [
-        "TREND_FILTER"
-      ],
-      "ticker": "COST"
-    },
-    {
-      "action": "trim",
-      "delta_weight": -0.0105,
-      "metadata": {},
-      "reason": "benchmark trend bearish (SPY below MA200)",
-      "rule_ids": [
-        "TREND_FILTER"
-      ],
-      "ticker": "V"
     }
   ],
   "target_weights": {
