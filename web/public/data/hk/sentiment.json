@@ -1,94 +1,51 @@
 {
   "articles": [
     {
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZDdPVFR6WGhtM1UxQzhpQllzWldDNU8tUnRRd0I5SWZaNmRVczktNGhFcFNwOEpkMExSVGNpNm1ibzVkS1JUcWNaTUQtQzJSX1FrTHBZTDNMYWZ0dnRjUGJrTThlTHRIRFFMMkhWbG5yTzVPTmQ0WEROcUhHQVpxU3ZZSjVrc2dMdTNGVlZWS2RrZzhVN3dsOUg3cGEwLTgzblZVYQ?oc=5",
-      "matched_terms": [
-        "falls"
-      ],
-      "published": "2026-12-04T06:06:15+00:00",
-      "sentiment_label": "negative",
-      "sentiment_score": -0.32,
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcEMyM09ESHFjakJ2eFBSTVNWYXBtNWhpTXQzRmtzM3JTMWVKZnQ3NHUtejdQU25DOXhnZUQyQnVnTkhZTmc4VGVmZXFZQmdMOHdwNVBvQWhPT0JZRXNLTHdESUNqSGtzSVh2d0tGYTNVTjNCa2xrNlhBUGMxTmY5M0I5aEk2c2x1ZjhBQmlTZVAySXV6anNPMlg0b01VYjVrbjRF?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-11T04:51:39+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
       "source": "Moomoo",
       "themes": [
         "China / policy"
       ],
       "ticker": "MARKET",
-      "title": "Hong Kong Stock Market Midday Review | Hang Seng Index falls 0.61% in morning session; MiniMax leads large model sector against the trend - Moomoo"
+      "title": "Hong Kong Stock Market Midday Review | Hang Seng Index fell 1.04% in morning trading; domestic large language models rose against the trend - Moomoo"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWUt4R1VOc18xazc1eFBJSGlvU3VFTHFJSlpwRXBtdlpkM0RLUGtVR0lJdGVySWUtWmQ2aTY1VUJXdllTWDFfZUtoM09nNm0tYkVvYlVoaXhUejYzd1Z5a2tBTUl5Z1Vsc2RfTFk1MXhOUGZfbWpaYXk2cnB1eWhTbWZaYVZKa29uaDVjVHU1X0RTV3Uwdnh2LWJWRUdVQ0xVZThLWHRPOURITHdtMHdadHRlSFZRUWU2Sm1v?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQLXdCVnVjWDVCeGVkR2NsTWpwUDRxbjdJWWhlV253OG5oRnp5azlrZlVacTgzc01wMV9tVmh6MXZZVFJsdWlNdW9LN3FHS3VjS2w3WHpxaUtKbFlrdFd3OHl5V0kyWDNOVXRzcmRvVUFpRnFucTM3VUZSdWlSS21DNnFGV0JRY3lvWV9nQVhKYmVRVVZmbVZWd1JKNjZPd3BJUkphNTJIY2I1bkFHdlVuZw?oc=5",
       "matched_terms": [],
-      "published": "2026-12-03T08:35:47+00:00",
+      "published": "2026-12-11T09:14:48+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "themes": [
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "HKEX Takes First Formal Step to Extend Equity Trading Hours - Bloomberg.com"
+      "title": "HKEX Plans to Scrap Scandal-Ridden GEM Market After 27 Years - Bloomberg"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBVV1lEb1FaTWN5ZmgtNVBIc09TUTRqSEs1cWlQaWk4ZUR3RTB4VVM2X0t6d2hGdE5McERWZU0zNXBCeWxZQllEZDRHbkNoQmVlZWlkVG5NVDM?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-04T05:25:35+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "chinadailyhk",
-      "themes": [
-        "China / policy"
-      ],
-      "ticker": "MARKET",
-      "title": "HKEX mulls extending Hong Kong trading hours - chinadailyhk"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9FekV0Z0dHdmI3b1VfZXBLZTNPc2xtUEFIOUpYb2J5TWZCWjd6OG5Ib2RtMnIteVhsWFMxNE42c2ZmSEZweEduYVpSZmJCLWdzZTdZNERPektkRlA5RXFJTVlFWm0tZTNtaWRTWFFHTE9PSHFDZVE?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOZDczMlhxTGo0bUxpa2c1SkpmNzRSUjJSUFZpQVZKSjVwSVlWU25TbjFFcVhHNlJjTjJWcTUwbWRNb0tkS3l1a01SS2t0Y0E5bUllalRJSExEVDFha2VEa19jZlQwdEZibFpTWkZVVmg3elNqQzg5VTlRb3J1MjBpT2Q5VUh5M0xOYjJrLTZnYVNsU3hncm1VTGYtMGhKSnBwNXBoLUU1dHB0dmdybzdGZU9UUDhHc1RWalU4dEhfRk13dl9YOFNhTFcySWNnZEhkUnfSAdIBQVVfeXFMTUVVV1U0ZlRuLW5HY2pvMnJYczVWeWpacWFpQjZNbDlhMTVzX1RkU2Z6d1UwNWZtd1NoUENBOWhoRWVkQ3Q0Y2FDZmRCTFJjalZTcktzVlBnbHJHdzZsUGJ2YmF0NGkxbHd4cDZwMVBHbXhxblRIdFJ2dnR1Yk1uMXJxeGlncFRENXZ0RGhDcDZ5Z3ZWWkFyWVdOWVctSG9WNGJuMGtHRFVIaE5zTncxWUpkQjNsYjBaU3ZINlZ3NGNVRUhVdWQwTVJrVTc0WjQtZHpB?oc=5",
       "matched_terms": [
-        "surge"
+        "ai"
       ],
-      "published": "2026-12-04T12:25:00+00:00",
+      "published": "2026-12-11T02:09:09+00:00",
       "sentiment_label": "positive",
-      "sentiment_score": 0.36,
-      "source": "BigGo Finance",
-      "themes": [
-        "China / policy"
-      ],
-      "ticker": "MARKET",
-      "title": "Shenzhen-Hong Kong Stock Connect Marks 10 Years With 111-Fold Surge in Trading, Eligible Stocks Expand to 2,566 - BigGo Finance"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNRVN1OEM0OXNXeVMyMnpNMG1fZ1FUbXA1U2JHcThkTmw1LXM4T1RpWXR3aUVHalNfMGRkWHhyS0FVU1Z1bEttbFRaZHpRSW84cDNMUkJOYjFRb0RIUDdkWDNDd1pUamNYU1VpSXhkSVNxUTlwSUlwWk1YQlYtRmFxTDgtblVQOHZXcWtTa0NXQ2tpMlBJd1Y2TFpHZ050LXJEWkRBd1JHVXp0anZpR211V0x2aTV0eDdYMEttUmV4YVlLVG5CaC05UWRJeVhIeUVHVVZYaGNROGxMcS1BaTFVT1FqYVBmZjA0SUtPRWJOTTViXzBLRnpJSGpaOXc?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-04T04:46:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "TradingView",
-      "themes": [
-        "China / policy"
-      ],
-      "ticker": "MARKET",
-      "title": "Changzhou Microintelligence Co., Ltd Lists on the Main Board of Hong Kong Stock Exchange Today - TradingView"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNaG03RWl2TGJpa3FWNkFCT2MtM1JTNnNjMkJqWHEzandOSjZuVmJTX1lnWkdOT2ozcTFhdFczMTZPNHhzZm0wcTBpZjl4YU1RelhsYzkwM0w4Q0NxeGx5bXhha3U1cTFCUHVxOVBNdXNidWZOYkdEMGdPdUJ0SHVCOHZaVC1DWG4yM2NIMlhwVU1DS0Z6Zjh5N2R3ZWhMR2Z3VjZFNHpxemJYU3hHTmhaVTk5V2RZWGdkMlVFYmxUdzFtbWVMN0lVQlVJMjZPNE9WWkx6ejZ4alpVbThKaXNSOdIB4AFBVV95cUxQV1hVMXU3bXVBakJXYWh0SjJCcVVOc1F1NFlnejREV19XVU5FQU5Dbkh2Nk5oN1EwUGQzU0dUMmFLRFpVRmpQaFhlMjFOSy1YTzh0X0NEek85V3FRMmtoWXR6VThrZVRrdDFBYjVqUGREdFM1YUtMOHAwTW5VSnBxZVY5OGZjb1lMR0d0TmZZYmNzdk5PU1g1Z3NxVGRUd0FnUmlJcEhhSzFENi1MdG52TzNGNEpSY1Q0aDI3bXp5TGF6d1UtUURlZDhrb0tNc3lMRXZ0YlJ2OTRoaTdKTmV1eQ?oc=5",
-      "matched_terms": [
-        "rally",
-        "sell-off"
-      ],
-      "published": "2026-12-04T05:34:04+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": -0.039999999999999994,
+      "sentiment_score": 0.16,
       "source": "South China Morning Post",
       "themes": [
+        "AI / semiconductors",
         "China / policy"
       ],
       "ticker": "MARKET",
-      "title": "Chinese post-quantum cryptography stocks rally amid bitcoin security sell-off - South China Morning Post"
+      "title": "Hong Kong stocks slide as turmoil in US equities underscores AI financing jitters - South China Morning Post"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBXd19GR1EtVzM4MWx6cm9ReGlsUVo0WDB1N3lWVjlmY1RfNk5lTy1ud3ljUEI0NjI1ZnFfN0xVR2FmZjI3TjlCeTVySmZMWk9UeDRKYS04VHNqT2FSQV84SWVMb1A1Z2NsQzZxWTJJWDJFR3JrcG9MQ05iazhVUQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNUVXdzYxR3ZYdm8tb0tHVFlVczNNZWl1S21UamhYblJwTGtXY0phRnVTSEQ2bjRfM21jdldvcktaNGZUZkJfY3RpbFBNaDh1QTF4aVBNZHNvVVZRbnVwYjBoQlVZeEw2cVp0S2dLelFhOEVnaW9sM1NhOW9kU2cyTndyTVlhUGVJQlBuSUJIOTY3Z0VkM3BWUFdWWVRsTmZqQmc?oc=5",
       "matched_terms": [],
-      "published": "2026-12-04T01:19:00+00:00",
+      "published": "2026-12-10T12:10:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "Nasdaq",
@@ -96,46 +53,76 @@
         "China / policy"
       ],
       "ticker": "MARKET",
-      "title": "Hong Kong Shares May Find Traction On Friday - Nasdaq"
+      "title": "Baidu, Inc. Reports Share Repurchases on The Stock Exchange of Hong Kong Limited - Nasdaq"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOaEtUZWZ6YUdjbmx5OUwwY3NQRTh5dTg4cjNyb2ljSVNUZkVvZmU5UEZULWw2LTNVT2dCd0h2ZDJQZnQyNTE0WXQ3aFJCekxDMFFLWDVISUl5eHhrcm5YZUtmV21aQ2VweWNVcFNValR0bVFlTEVOWFdmcGdMZDBvaDBfVk50VFFNaUFiYk1NVlBzbms?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5DR2FORFZIbEwydHU5LVVHNEpBVVh4RDZ0V1ZaRHJfS1pEVHhfTlN1ZTJObzh3WjVIYTJiU0RBdnUxMDR0N0tlVUowLVlid0IwanRF?oc=5",
       "matched_terms": [],
-      "published": "2026-12-04T08:36:10+00:00",
+      "published": "2026-12-11T16:14:33+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "Markets Media",
+      "source": "36Kr",
+      "themes": [
+        "AI / semiconductors",
+        "China / policy"
+      ],
+      "ticker": "MARKET",
+      "title": "ArcherMind Technology Rings HKEX Listing Bell: Hong Kong Stock Exchange Continues to Welcome China's Chip Industry Niche Segment Champions - 36Kr"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE56VEhpNGlrc0xnQjNBeFJHZm4yTmF4QjJJeVZvM1BMUTA5YVUwV2dVNnlqUUVXQkJyQk5GNjdUUHc3Tl9VTlg1SUxEVVN2QVRvTkF1eHNQUkM?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-09T10:45:37+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "chinadailyhk",
       "themes": [
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "HKEX Consults on Feasibility of Early & Late Trading - Markets Media"
+      "title": "Experts: New US trading hours unlikely to cause HK market volatility - chinadailyhk"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNXhFZWZHNEMxZkVzMWR2SU1Dc1FGb3dDOURNUkx5OUstQ2htUU1JSW82NzJ2Y0pNOXh1bDBqWTN4ZzVLRzlSRVBkWW1wb0VWRXR3eFFQdnA0aTVtTTJJeVA2bWM1MW96N1pSSVdsWTY3WE03Mmg5bmhYV0lmelFpZ3NKeHBhOElwcU9oMEtpQ0lXc1liVEVPSWpOdkRoSHlY?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1lcFY3djU5UXdYcUNkZ19VZW93bF9WMW9sb0RrTHF0c3Nra1FtMUhCb3ZTUTNLT1dTN1lRWlg4aWU5bUtPQ1FORHhHYU1LQWhodTR5U1JpY3hqbHVObmxCalNnX21GcFhWZnphMWJxUkhBWncwcGc?oc=5",
       "matched_terms": [],
-      "published": "2026-11-30T03:27:06+00:00",
+      "published": "2026-12-11T10:25:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "FOREX.com",
+      "source": "BigGo Finance",
       "themes": [
         "China / policy"
       ],
       "ticker": "MARKET",
-      "title": "Hang Seng Tech surges as China\u2019s national team steps in - FOREX.com"
+      "title": "Hong Kong Stock Exchange Launches Consultation on Folding GEM Into Main Board, Adding Chapter 18D and Limited Trading for Suspended Stocks - BigGo Finance"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSEVmenZLVldiR3hscUFuYmV5TGpiZDFlUkMyVk14aFJ0ZElJd0xXc00xSzZLYmU0UTFvaURaVjRSc0VaM1RmdEw0dXctT1pOWFFFLV8wb2pLTU5HV3dDaGt0alh3ZVpSbTJRRGxVLWFYZnB5Ulh2Q2ZoT25heFFnRFNPX1BWVkVGQUprUk9kMW5udy1PdDkzLWZzY29WMTI4MmxnQjc5amp6STN1R29Wb1FFOGE2OVU?oc=5",
-      "matched_terms": [],
-      "published": "2026-10-09T10:47:58+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "StoneX",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPVTFxMFhhN1ZoRTNmVTJreHZjWjNWMlMwSDh5RXZlc256RmtGNllBTS1DdWtaUV9Lc1ZYRm00QWhTcWdFNEtMNm84dHBwNWFNVkY0VWhOczh6VnVVU2xwdlFTZDE3M3NJbDZzYzRiMmJva1ROS210aDNWZzBwWmhOQnlabFpXU2tFcHJtS2NkNnRBVFNsYmFrX2NwcWtmZ1ZKYm56NVgtN2xjRHRkZTF6NjN2RWlrZE4tb2FBZU91ZVNMWkppdS1Eb0VORWFRWGwyTnVreVlLblU2YW9IVVRmcDB5eTk?oc=5",
+      "matched_terms": [
+        "ai"
+      ],
+      "published": "2026-12-11T08:51:28+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.16,
+      "source": "marketscreener.com",
       "themes": [
-        "earnings"
+        "AI / semiconductors",
+        "China / policy"
       ],
       "ticker": "MARKET",
-      "title": "Hang Seng Tech: Improving earnings can't stop the technical breakdown - StoneX"
+      "title": "Hong Kong Stocks Fall on Friday as AI Financing Concerns Weigh on Sentiment; Mininglamp Tumbles 13% - marketscreener.com"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNZzlWRzZ4MzVxa3M4RHB6WVZINjFoV3gxZDdyMm8wdl9peWh2VDRVQlFiS0xBWVRQaUtYRU5fYVBvU19qd05SS2IwUV80WGYyQ2FhTE83VU5PNUtNUnlzSEZJa3JwZndjaHNJZE5BdllKNmxhRXhHaGsyU1hnSFd6ejViTkU2dFFaVXAtWExpMWJRbDdxaUhSQnRCbjJ4SFh2OS0xSTJ2cFpyOF92dkFsVDZFRmNzc0dhaUg5aEgyZThmeFlpLXRVLXJIdlI1TVFfaTdlc1gyWFhOUGJF?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-05T09:59:24+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "FOREX.com",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "hang seng index daily outlook fri 20 nov 2239022180 key support to watch for potential push up 26311 - FOREX.com"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOdTNRZ1Rnd1NXcU5DOHVzbWRoVXJ5VjJaaDFjaTRIdURFY2xLNG10Q0NkUlZGejJHelAtVWVIaEFqeW5sTkgwSlZMNWRfNnd5OGJYOVpFWDRpdFVlckdock9GVXdvYzUwUFJDcFNFSk1WVFZNeWFTdE8zUmhwSEliRjl2cFNaTndSVFZmeEJR?oc=5",
@@ -151,9 +138,9 @@
       "title": "Outlook on Nasdaq, HSI and USD/JPY | Week of 22 Jun - IG"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOcHRsQXoyRV9MNWZ0NW53TENXVkc2bi1fWDhoTDFQV01CM1NwT3lLOG5xRDU4Qm5jb09hdUo2bW56bXlTWFE2bUpXTVp2LVZPUUJkSENnWFRwdGZ3azUza1l4TGRzQWQxbXhJdnl4Vk5OMVYxTW9EQ3d2VkNodnhQZWdYVG9YZmdXWHNnSlBfZEIyWmRKV2prbjd6bmlzcl9mNGRhUmJCS2N0M0hSNzlXVW5rRUttRVFGaktwUVNIZHhOOC1mOTlsZFFocml4STllakN1Yklob2ZGTWZu?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQai1XaktiMl9od0lDX2R5cXJwLUdNS005OEpJWXhHTFJBc0QtVkpmUkhUekZHUDhQTUttb25UYVJEQmtzZVh0VlRKdExCeER5VGxzM25oUGdJQlJaRTlFcWlUTnNobEpkcmUxeUFJZG9aaGFsVkFZX3piYmd6UFJCQ1hJZllTUlplazBtR21lM1FBTjZsOXlfeFZJT2RiR3JBNkJsUk9VTjlOVDdNYWFlSWRn?oc=5",
       "matched_terms": [],
-      "published": "2026-11-19T09:59:09+00:00",
+      "published": "2026-12-06T02:57:53+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "FOREX.com",
@@ -161,24 +148,21 @@
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "hang seng index daily outlook wed 11 nov back at 2226022180 key support for a potential push up 2607 - FOREX.com"
+      "title": "Featured Trade Hang Seng Index bearish reaction below key resistance - FOREX.com"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ0EyUEJCNWxhY05BMmlJSGpLSUhtTFF2UFdHdlQ5eklWejRZbGI1VE5VSlE4dFd0aDZlQ1M4WjF1R2N2Q1lmelpXZ3lIaktGOHQtZ3FrenhWWDZfeC1ySUZZbXFEcU1yRHl0TWdYM1Z5Qy10d3RHX0MzekJlbko3SEVyMDRsOGpZVVlFbzJVd0xQSnN5Z1BwYWN6MzZfS1RncUE?oc=5",
-      "matched_terms": [
-        "ai",
-        "losses"
-      ],
-      "published": "2026-06-22T07:00:00+00:00",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbi1qQmpHZDFMbHBaamQ2THowTEk5RWZTRnBkamxOUDhWdHhKXzVxLWtzYThQcU1BSnlyM01wVzBZclJlT0pnRlRSZU1PUk1LeDQ1R3FpQ2MzMEdUYU1RbnJDTU5Ta2VhT01IUS0weDNTQ3FCTGJ5Y3BaSU9lVk5Mbms4MzVQVTlfSGo3VW10cFRSRDR2dFkzZFJDNjU?oc=5",
+      "matched_terms": [],
+      "published": "2026-07-19T07:00:00+00:00",
       "sentiment_label": "neutral",
-      "sentiment_score": -0.11999999999999997,
+      "sentiment_score": 0.0,
       "source": "Moomoo",
       "themes": [
         "AI / semiconductors",
         "China / policy"
       ],
       "ticker": "MARKET",
-      "title": "Hong Kong Market Compass | Hang Seng Index Extends Losses to Fourth Consecutive Day, Hitting a New Adjustment Low; AI-Related Stocks Defy Trend with Multiple Names Reaching New Highs - Moomoo"
+      "title": "Hong Kong Market Midday Report | Hang Seng Index Rises 2.07% at Midday, with Semiconductor Stocks Leading Gains - Moomoo"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMjlQWkI2SUUxb09zXzVCeVVoTzZBMy1VX3c2TkZjQVJIQnBQVnJMUVNfXzM2NG9HSHgxWktTUXQ1X3JUTmh6bUIxakR6V3RKQmRCbE5Oa1RHaDhwOTBSaFI1ODVTY05QdFF0ODFwWW05VE1ndmg4a3lzeGdyckp4aEJuam53R3Ftb2twN01FYm9DZi1NdjdSdkZaSEhRN2JoYy1BRDlSb1FpTmVSakZnSktUNmVxRUHSAbwBQVVfeXFMTlZ2RXl4VXNpSlhjb09kWU5WSG5vZDVaM0NydGtNTXB3MUFhNnFaNmtoVkQ2ZDFXMTBHTnk3NGFxVngyUWF2MGtyX1JvcTRHY0Q0WURKUzVQdWxlamE1ZzBlRjE4NkoxQTNCdzN2T0pMcnJXSjlmSXNveWVGX005dFVBTlB5aEYycGo1QUtsb0tINUo0TmtuQTFGSHBDM2hZTDdfUU9wVU9iM0lLRmRDcTV3dzBmUF9vLVR0Y0U?oc=5",
@@ -196,49 +180,43 @@
       "title": "Asia markets trade mixed as investors weigh Trump\u2019s ceasefire warning - CNBC"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONGVOWEpDZlF6WW5JNUNkM0lTUnp0UmFCYmFaZXNXSlJ4VE1QODJmaDRZRlJDTGZpdHM2Z3NGSjU5dGZkZ25aNGh3UUVWX3hXcmMzUHdfSDRTZjJ6WHFWQXFpSVByU0tXTUFfOE9qNDJiQ0I3WXNqSjh6WTBybVU1NXduN3ptbk5EbG5va29EWWhhR0dLR3lONm9rcEFEa3Mz?oc=5",
-      "matched_terms": [
-        "ai"
-      ],
-      "published": "2026-11-03T08:00:00+00:00",
-      "sentiment_label": "positive",
-      "sentiment_score": 0.16,
-      "source": "\u5bcc\u9014\u725b\u725b",
-      "themes": [
-        "AI / semiconductors",
-        "China / policy"
-      ],
-      "ticker": "MARKET",
-      "title": "CICC Securities' Outlook for Hong Kong and U.S. Stocks: Hong Kong equities await a reassessment of the AI narrative, while U.S. stocks emphasize rebalancing between software and hardware. - \u5bcc\u9014\u725b\u725b"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQWdNbmQzcXAzNVF1ME5fRWdSbkZyczcxMm9TX29fVFhsdUFzVTREUmgyLXZrNE13ajJsN2w4LUlfLWhNaEs3RzRRNGdwaEktNzAwckxabUlFX28zaUR0ZlNybFhrXzBVbTluQ25BVHNUczhsMEFTWFhQTjRHc1RtZTlIT2F5cm5tOGxyT1Z0R1JtTTVHVURFUERTY19FZXBLekhhaVlhajRSdVd4eFh1Mlc2cw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1zN1BZU3BXSkdPcmFCQWNlUFNyc0VzY1NQVFdWdnN2WXVQeV9Najk5RUE3a3kyOEdrcWhiYUFQTzBaZUZMd2YzeU1xLU5qX0FrcFA0YjV5N1FxbUgzU0RwWEhEMlZlem9hYXV5VmRzWXV2V1ZJUGc?oc=5",
       "matched_terms": [],
-      "published": "2026-05-07T07:00:00+00:00",
+      "published": "2026-07-20T07:00:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "The Diplomat \u2013 Asia-Pacific Current Affairs Magazine",
+      "source": "finance.biggo.com",
       "themes": [
-        "macro risk"
-      ],
-      "ticker": "MARKET",
-      "title": "How the Hang Seng Is Thriving as Geopolitical Uncertainty Impacts Global Markets - The Diplomat \u2013 Asia-Pacific Current Affairs Magazine"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOWHFhRUVmZzdPTFBCZFhyRWhJUURjT0o1Vlg4Ul82ZjZLTkVLRlBPM29qY2ZrUEplUWVTTzdISWR0ekFWUnM2N3I2ay1MOXdIWmxVa0xxYjRmVlJGYnBxbG5IamItUi1MZXV0WFlCclNMUzZEaEFZUmtVQXlRd1dMbkJMZEhuWG1FVW1UUDJGdWhXYTYxNTJmVzEtN0d1RzRkaDlvbXljNHA2aE9ZaFI1ZFdSNHFjRTk4cC05dWpSSnJZN2drOGJjSDk5ajNidzM5Z1HSAdIBQVVfeXFMTktiR0JDUkcybjZJcXM0NENkYTd6RjI1dlpxVlJSQjNqOFczSFB4T3pLR0NlWVJCaGVsMExYR0FFY0IyYl9EYmJma3l2dDFPcVl2eVc0VFl3elZiWjh3eHFPb01JNGVMRS1SMVlUdEtYQ3BzckotaDlxVTJjbGo4ZUMwRjVtQ21uYVdCdGFjNFNkSmI3eVpyLVJqVktQWU1LQ1dGWUVLLVEwdlhXMEhDelFKOHV1RkhYSU5jS01FdTZjbWZyTmR0bnFfeFdublpUY2Vn?oc=5",
-      "matched_terms": [
-        "ai"
-      ],
-      "published": "2026-12-03T05:00:11+00:00",
-      "sentiment_label": "positive",
-      "sentiment_score": 0.16,
-      "source": "South China Morning Post",
-      "themes": [
-        "AI / semiconductors",
         "China / policy"
       ],
       "ticker": "MARKET",
-      "title": "Mainland Chinese investors put net US$1.5b into Hong Kong stocks amid AI rout - South China Morning Post"
+      "title": "Citi Upgrades China Stocks to Overweight, Sets Hang Seng Index Year-End Target at 29,600 - finance.biggo.com"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbGFtU3ktZmpUODhOb1ZFUWhzUlJNZWU3dXlmbGlnbUgzSjktaGRvOVptZWxmSGk1ZGlKZEgzNGk1MWR1MVZ2eDN4elZlSXF6aF9ranNnUE4wNXdMWHJKVzV4VjVaencyNVlhcHRrTVpxQUgwMTFhd0haSUJrSHFwV3Q2bmhHNktlVlJSZThrcGV6aVplbnJhalZfUlkxZVZGRDFjT3NQMExrVGtiNmIxZnZXakQ5Y21MZU5kLUc1MnBsSTYxRnNLVQ?oc=5",
+      "matched_terms": [],
+      "published": "2026-01-22T08:00:00+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "MarketPulse",
+      "themes": [
+        "earnings"
+      ],
+      "ticker": "MARKET",
+      "title": "Hang Seng Index forecast: Dropped 1.5% but bullish trend intact with USD weakness as a tailwind - MarketPulse"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdWF0TkU5eUltQmU0N0JhejBMS2JBNElIXzNKZm52aGdDTDhFYzlpR0MxSEVERU9HTmFXWVA0MGtBQ0lKajBfYVE4STV4N1R4T3dwUDJOREh1VTdSbWhoaEQ0MkxzUTVXakpCcFQ1bjVobXZacmNOdnp2b2JSTkNQaUNLOG1HNENTWDNuOTY0Q1hlRWkzRFNDdUxOR0VpMVE2UFA3NVZtUDlOYjNnWWJMVzBnU0dRQm5EOFhmSmZjckE?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-05T11:03:06+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "FOREX.com",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Chart of the day Hang Seng potential push up towards key medium term resistance - FOREX.com"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNaDdjYlRJdXR5ZF96alAtRG1fVk9ROW9xYzlqdWt2TnlfNi1nN0RxNmREcU5NV3VYY1NIRjdMYTRQN1VQMHVCakhKY1lDdFlGWVB3aDBHQVRFTXM3bGdSVXltaHVxQ1p4bTUtN1A5MFcxLV9kUGZNWFdLSmJQYlNJNm12NjI5dVRlal8ySnhyTDdRei1HSEpnSWxXMHR1TzZLZnYxRUl3VWZXYjdfbldV?oc=5",
@@ -254,9 +232,68 @@
       "title": "Hong Kong Stocks Roar Back as Value Rotation Boosts China Tech - Bloomberg.com"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE41YlV6QXlLTUlLYlFPQ2hWVDB6ekJTVnBaUThseWx2VTZFWnZSSGRvUFJDQWNrWWhXRkZsUEdsajRLdDlyZE1lbVZJY2w3dElROTBVQXRKeW52QkNvcDh1TEc2NjNQQ1lVY2F1ZEg2T2pzNXpwY1E?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMWdVczhPZHMyOHZaX0p0RDhOcDNRRzhWZExadEZUMjV1dVR2QzFvYzZELWVXUzh0ck82MXBobEw4OHVLR3gtTllqRFRvSElEYkUtRW5qVUVhZmcteXk3d0hEdkcxQ3JyR1lIZ0M3ajJtMjhONnp2OHlHWjhfNU51ZFNiRWYxYjA5UlVVV1BiMGd5Q05XTm1pdU5vZktzUG4x?oc=5",
+      "matched_terms": [
+        "ai"
+      ],
+      "published": "2026-12-10T02:38:50+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.16,
+      "source": "clb.org.hk",
+      "themes": [
+        "AI / semiconductors",
+        "China / policy"
+      ],
+      "ticker": "MARKET",
+      "title": "Hong Kong stocks open lower with tech under pressure; AI stocks mixed - clb.org.hk"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNcjJyV2hRTXdtbmpzMzFWS3lmUUhhYnVQNC1wTTFna0gzVDlzbGk0Q2V1dnJvdTZCd3lJVnhOZV9HcjdjN3pMbDBzMENSdmFkMExTb2V5aXIzcTctZDNkUDgzOW5YaERKMVFOWFVVMG5WcjlYWlBVdFllRV9mQkhjdU9ROGR0NFZqT0pMRHoteXJXNnc4M0E?oc=5",
+      "matched_terms": [
+        "falls"
+      ],
+      "published": "2026-10-21T07:00:00+00:00",
+      "sentiment_label": "negative",
+      "sentiment_score": -0.32,
+      "source": "Yahoo Finance",
+      "themes": [
+        "China / policy"
+      ],
+      "ticker": "MARKET",
+      "title": "Chinese Stocks BABA, JD, PDD Slide After Hong Kong Tech Index Falls Below 4,000, Even As US Market Edges Higher - Yahoo Finance"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQjRNRzVMUnlkWTFVY1hBZFZPQkMxQzlhYkFSc2ktZ2FHQlpsd1lGMU8yamJIUDRvQmJPUzhPeklNNU0wWGgyQXJvN1lNRmdqQXpWTmdOLUtHWHlSZ2g0aFlnYTV5c2E3Nkxfc2pxRnZzTE15RGNoSS1KQnB1d1VER2tkQUprNjVITExLbnBOOGROOE5NU20wQmJpckxOZkRXQ0QtcEhUVVhQOFJqTThGXw?oc=5",
       "matched_terms": [],
-      "published": "2026-12-03T09:40:06+00:00",
+      "published": "2026-12-08T03:11:38+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Moomoo",
+      "themes": [
+        "China / policy"
+      ],
+      "ticker": "MARKET",
+      "title": "[Brokerage Focus] Yuexiu Securities: Hong Kong stocks halt decline and rebound; tech and internet stocks show stronger performance - Moomoo"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMmR0TXdKQ21IYS1mVVVLMXo5SG92Tm50WG4wSXAwUURmMlNBQWh6OTVucDVzQmZhNGhHWGlEc0xoOXhPZnk4SVZ0OGh6b293dVBnNFdPaEhKS2E2OG1HdWlubDdLTl9vOEFJYnlra1Z3QzZlOW85Z1lndXdWSnE4dXZtOFFlQTJ5bmpPby1MSGk2enRCV2l1VExNS2haSlY4Z0gwMGxRdUdFeTdocnljeEc1aHRjUdIBtgFBVV95cUxQS0RpWnNpeGg4NEVQS1lUQ1lVNlV0OXI5UlNhZ3UycjhLV3N3ck14dEx0ZmFVNzVyT0F3R0pQaHBkSG90SnBoWC11bkZvVF9wVl9GUV9Ib09JVVNTd3JyeWF5TVN1czZwSlp5WGlqbnBCemc5N3NCTDdKcUxYUU5iZjkzUExyNno0d2hwQTluQnBpV1FNeUVjcGZTa3dqUndFRjJ4V0RZc1dJRjk5RmlNTmRVTldmdw?oc=5",
+      "matched_terms": [
+        "losses"
+      ],
+      "published": "2026-11-23T08:00:00+00:00",
+      "sentiment_label": "negative",
+      "sentiment_score": -0.27999999999999997,
+      "source": "South China Morning Post",
+      "themes": [
+        "China / policy"
+      ],
+      "ticker": "MARKET",
+      "title": "Hong Kong stocks rebound to pare steep losses following US tech rout - South China Morning Post"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB2N1dveGhOSVF4V3lwclB3T182ZTRKN0puLThpNG5kemswejg4RzlhYjBwdWk2Y3dlcTlGcGhMRC1VQTM2dGxTU0M1S0tQSmIxbTFEcW9oUm5mU1ppR0JvR25EN0Z3eERPUUNmdUIySG8wLWtudXc?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-07T01:35:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "BigGo Finance",
@@ -264,22 +301,20 @@
         "China / policy"
       ],
       "ticker": "MARKET",
-      "title": "Hong Kong Stocks: All Three Major Indexes Fall; Hang Seng Tech Index Briefly Loses 3,500 Level; Pharma Stocks Buck the Trend - BigGo Finance"
+      "title": "US '23/5' Trading Goes Live; Hong Kong Tech Stocks Face Volume Diversion Pressure - BigGo Finance"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNaWFKWGs0TVhHcmtYMUFTTDRhelFueExGMUI5WHpJbDZKUGItWGFqVWtYM1N4Vm0tbXVWNGhyRDlReFJvUmFxbUs4UlVUa1p5QnQxaEJpODdxa2wxeXA3dlljN2h2SFUxcWJGdUtPTFJZYW9EZ0xzRXlSTHFZR3hNajdFNFZGaVJ5c09JMGc1OE95cWx0TW1fdC1HVTZEdU1XY0xOOWVzQ3FOaFFvdklKR3NjelNrWkRjaFBMR0RkMlJWS0gzN09YUGNDS29xbmZnMGlJcEExSTY2c3RUZDA0X0Z2aGpZRFR4aHBMZE5OUXVTRHZXR2R3UnhXa2k?oc=5",
-      "matched_terms": [
-        "falls"
-      ],
-      "published": "2026-10-21T07:00:00+00:00",
-      "sentiment_label": "negative",
-      "sentiment_score": -0.32,
-      "source": "TradingView",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5mbmFLWHg3QW95c2lrT1hrWVJKVDNVRDhqMm4wLVJzeWUwNXoyOGp5NzhIdEJlaVRlTUZfd2tCMDQxRFQ3T3NFazJOOVJraTIzMnZvS3Bfc25GOXJiOEVCMlFZUQ?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-01T05:45:00+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "KraneShares",
       "themes": [
-        "China / policy"
+        "general market"
       ],
       "ticker": "MARKET",
-      "title": "Chinese Stocks BABA, JD, PDD Slide After Hong Kong Tech Index Falls Below 4,000, Even As US Market Edges Higher - TradingView"
+      "title": "KWEB: A Calendar of Catalysts - KraneShares"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYkdnd3ZPbEdBMTZoUkZ1TmpWdjhqZnRLWGJxX3JucnFLSUxhMUpaMnhhcVF2ejNOSFg4WjMtTDJWMlczVWJkV0xXajZkd1pzLW5WZmVXRzlMcmVKVE9zRnpCOEI3U193Mk9lRGhTZDdPLWNOb3Fwc2FpLVZjRnlESFhHNFpZVDY3Z1BDQnNGc1FGdHNudzVOM2RVUnVYLVJ4aFpGbVp5MlRKWmp3Zmdn?oc=5",
@@ -297,89 +332,57 @@
       "title": "Chinese AI Stocks Have Been On a Tear\u2014Why US Investors Have Been Left Out so Far - Morningstar"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5mbmFLWHg3QW95c2lrT1hrWVJKVDNVRDhqMm4wLVJzeWUwNXoyOGp5NzhIdEJlaVRlTUZfd2tCMDQxRFQ3T3NFazJOOVJraTIzMnZvS3Bfc25GOXJiOEVCMlFZUQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQTVJWVEFLbTE4bU9LR253dXJsVE5NeEt3cXlsT1RqcGpmU2tMU3FwOVcyZjR0c2swd0tOeVJCRGt3ZFRibm53N1lOZkotS1Z0NDNhQkhwajg5cEZRY0Q3Snl5bW85WHpBdTlQMTJ5dGlzWlBnc3E3Z0ZvY3VJcExtMF91dzZmTVE4TGpyNHh5d000VkFQNzgzY0U0YTA4RzBjOW1yNTNtZHZIUXItT2RyS3Y1d2djVUdSSUM1cDhFYnI1c09OMWx5Q05tdzM1c0VMN0xpNHBLRG5EUlNWVktRUi1TZUxMZnNDeU5DNVQtS0NxR1ZRTUs0ZWpSREU5aFhfaXUxR0Jta0g?oc=5",
       "matched_terms": [],
-      "published": "2026-11-13T08:00:00+00:00",
+      "published": "2026-12-07T13:21:14+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "KraneShares",
+      "source": "Moomoo",
+      "themes": [
+        "China / policy"
+      ],
+      "ticker": "2800.HK",
+      "title": "TRACKER FUND OF HONG KONG (02800) Stock Price | Quotes & News - Moomoo"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5LXzhSYVRGc1V2cklRczlnNGhQd0NBM1lfMVVWVXByWDRybjR6X1RkTGJQM0JTVVowd1E5blZJek1RVEJHblRpMHExTV9iTG1RcVNEZEFpRGR0QkowQ2JOTUpCTUx4aHdYQ0xJYzBwYzBsRkdzclE?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-11T13:25:00+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "BigGo Finance",
       "themes": [
         "general market"
       ],
-      "ticker": "MARKET",
-      "title": "KWEB: A Calendar of Catalysts - KraneShares"
+      "ticker": "2800.HK",
+      "title": "Southbound Funds Net Buy HK$5.071 Billion in Single Week; Tencent and MINIMAX Add Positions, Zhipu Reduced by HK$694 Million - BigGo Finance"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4xZDJfTlZCS3JTOFItWk9MUzZfTEZoMTVGUFZ1UzQ5bXVuZlZsbGlZOS1YM0JSdTNsWjBjNm42VkFETVRGZDdFRHdsd25KX1hfRXBGX2VkSXdCQQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPTlZ5UjRpSEpOWTdSUWl6Z2ljTm5TRXg2U0o4UW9qTW0wVkNkXzlFT2JPVGZrb3F3bTAxNmd2bkVSVzdocTRmREpmMS00UkUzVUZaOE5yMkNEbVdVM0s2QVRNMjFXMGZycHA2bGE4YkF2OEExajJPWlEzUGlidjBHWEs0UV9RUllHV290WUxfY2cteDBSTF9EM3V3?oc=5",
       "matched_terms": [],
-      "published": "2026-11-05T08:00:00+00:00",
+      "published": "2026-12-07T11:48:59+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "chinadailyhk",
+      "source": "\u5bcc\u9014\u725b\u725b",
       "themes": [
         "China / policy"
       ],
-      "ticker": "MARKET",
-      "title": "November continues to see rebound in Hong Kong stocks - chinadailyhk"
+      "ticker": "2800.HK",
+      "title": "The Tracker Fund of Hong Kong (HKETF) under the Stock Connect scheme recorded a net outflow of HKD 4.807 billion. - \u5bcc\u9014\u725b\u725b"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE82NGJXOTZfTnBSbHh0Y0VPd2RINmFlUnhhaERMMzVjeUVBRk9wZmhYYk9TbVFkdFVBbGY4WmtEQlR4cW5Edmp6MUZPR2t2YlF4SE1JSXVIbFMzNW40WjZ1dExtU2s0U1FyNWxKZmtOVS1EN3FZaUE?oc=5",
-      "matched_terms": [
-        "ai",
-        "cuts"
-      ],
-      "published": "2026-11-15T08:00:00+00:00",
-      "sentiment_label": "negative",
-      "sentiment_score": -0.16,
-      "source": "BigGo Finance",
-      "themes": [
-        "AI / semiconductors",
-        "earnings",
-        "China / policy"
-      ],
-      "ticker": "MARKET",
-      "title": "Goldman Sachs Turns Bullish on Hong Kong Stocks, Cuts A-Shares to Neutral: AI Hard-Tech Earnings Momentum Halved, MSCI China Index Seen Rising 23% - BigGo Finance"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMisAJBVV95cUxPOGw4ZHhUeUFmM1FDa2Z1d0FVdHJRVzBGc0pDRTd4MjdpZnFEaTNwalFqUklzOXpjWnRPbnVZWTd1NWRONFdZdjQ3SmVwc3NVaGZxWmxUTk5PSzlkV3VETFhMUHpNbGdvWkl1OWxYeFBldWRId1N1WjA3cUhnRUN4SUFUTjFSMlp0bUxCcEhFSjlSR053ZUhMc0d4MDZzcXdqVnF4WW1Sc0stY1V3WWphVXYwd3ZvQnFxQVhSbUJ2aERpVm9kUFlqMWJUNmZZcGlQNXZoUjBnMWQ5TzJVd085R1h2VEJLdURYZEdfREswT3J5NnhsaFRGa19IQ3E4SEFNSll5QzFCWW93aWswSjF1bUFNbFQ5dlVoLU9zNVlkRW5ITGk2SHRYSVNWcFYyazVE?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRk1vVXpwTjVhZXEyWlFEaXlWeFNFLVFsd3N2ZU5JbjM0Z21DVkI1bi1MUV9xVmVpNXQ5YlkzblpYeHlPdkdrX0VMMGRBUUtmOGQ5dHZ5MmdUOEJhaXdsRFExNmswaUZ6WDEzaUtyc1RtOHdnZV91RlNrYWQtX1hwaDFETlVhZ2kyWFpiV0RLeHFFQ3VHVVM1WlZDVXJJY3Y1eVRDR1NKYlJoRGpPcS1ZLTh3?oc=5",
       "matched_terms": [],
-      "published": "2026-12-01T22:53:23+00:00",
+      "published": "2026-12-10T09:50:38+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "Moomoo",
       "themes": [
-        "China / policy"
+        "China / policy",
+        "consumer demand"
       ],
       "ticker": "2800.HK",
-      "title": "TRACKER FUND OF HONG KONG (02800) Stock Forum and Discussion - Moomoo"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMThsVlVpSXR2SHFSMmVYOGpHSVdUNjY5ZzFvYlJ1WkRmY2tBWEVLNlZZNHdvb0kwTkVldXE5c3NncFU4OGt2aThLNTJPQy1iSVUwNXFaWTFfd0dPbE1GRVRvYmREZDMxeGNwUW1TckhtUGFVMURyNUZDaXZmdjUyV0lpSHRHUVhCdmF0MmtJcEpGR1JRTGYxRmExeDdfQW43bC1YQ1k0Q2V0VkZEN1ZRdWQ3MDNHdw?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-02T09:47:37+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Moomoo",
-      "themes": [
-        "AI / semiconductors"
-      ],
-      "ticker": "2800.HK",
-      "title": "Southbound Capital Flow | Southbound capital recorded net purchases of HK$7.502 billion, increasing holdings in optical communication and chip stocks, while aggressively accumulating Tracker Fund (02800) with over HK$2.7 billion. - Moomoo"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1CNTJVY2pKVmxVcnpveFBIYTNjQ3dLR1JVTFNzSmhQTjZFd05rUmV0M2N5TkxXeWhLZWd6NTU4Y3JjVVZiLXZsSndxbS14RDRwNG82Q1BFemJSbGg5Vmw4M0lySTgycncwbzU3cFJmR2xZdzd1LXc?oc=5",
-      "matched_terms": [
-        "beat"
-      ],
-      "published": "2026-11-26T13:05:00+00:00",
-      "sentiment_label": "positive",
-      "sentiment_score": 0.4,
-      "source": "finance.biggo.com",
-      "themes": [
-        "China / policy"
-      ],
-      "ticker": "2800.HK",
-      "title": "Hong Kong Stocks Rebound but Southbound Funds Beat a Sharp Retreat, Net Selling of HK$21.3 Billion Hits 7-Month High - finance.biggo.com"
+      "title": "Southbound Capital Flow | Southbound capital recorded net sales of HKD 7.636 billion; increased holdings in Tencent (00700) again; dumped over HKD 5.4 billion worth of Tracker Fund of Hong Kong (02800). - Moomoo"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQUt5Nm5RTGZjc2N1RnVFbndBdjVrQU02Q09Ibm93c0hVeEl3NVJRYzlfOVFEUVI2Ri15SGpueE5KaHdkY1h4QlRCVEUwUGduekpGdU1hVmhKLW1RVEt0Y3VIRnM2eEUxY3hIQ0hrSnJwbzhEb1pTMk1PRktzY0I4QXE4VVhyU1N3NHVwYUFMd0I5ZlVySUJrMlM3bVZPV2VvdTU5U08wUDVKQzJTTTVTNHZNMEl0clZKZWpBaV9BREpKWlVabGc?oc=5",
@@ -397,22 +400,9 @@
       "title": "Record Demand, Recurring Pitfalls: The Truth About Single-Stock Leveraged and Inverse Products - Morningstar"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTE9HVzdCajNxSlpSN0xJZTRNSU1pRTIzVkhTdWl2WDg4dElnMVBEQUQ4NDBDR1MxYlQxLWN4Sml4bGUzUk5ya3M0cFFOaVpCSUx2Q3RoV1Q5SG1DMzZmSUw1dm1KV0pfb0lkRkRWZ0h1SXRncmFWZDk1N0tHQ284MjUtbE9UMWN5bTF1QjdrV3NwVUdHeEkwRjJuSHR5emtEWVVESGdLY3ZVcjVyeHc2VHpraDFUVm1NMDE1WmhiNmY3ZFRPZG5vaER3?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSGxRUThBYkQzX3BOS3JfazlhNGpHRHlScHA1X2luekhHZ0dWSDlHdWsyajc1UmItQzdLWERpOWszWG8yN0MxOWdjRE0tcS1tdHVDY3lURTI4YlFqdkVYZFBaXzB6ZW1LUXFCUHFkWGQyTnk2VU0wajVaZW9rVG0zMG5QSFJYS1NXcUxyY3JpM0wwLThnR0ttZ3RmMTFJUHV4TkYtRk8xTWNnUQ?oc=5",
       "matched_terms": [],
-      "published": "2026-09-15T07:00:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "The Singaporean Investor",
-      "themes": [
-        "China / policy"
-      ],
-      "ticker": "2800.HK",
-      "title": "Tracker Fund of Hong Kong (HKEX: 2800): What Investors Need to Know Before Investing - The Singaporean Investor"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNX2szQmxmNF9jcml1SEFSMF9WREI0eW1XcjV5NzZhLTdta1piR3JuMURRMGxvb2xkdXJxNjJYWTlWRVA3RlpvZzZuY1lqdWJObmhhdTNsaGFwYXFqbkxsdEg2dWQwbkpjNFY1SWx6SzFwSmE0aVF4bHpOLS1icmtScVVGeUxZZw?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-03T07:59:00+00:00",
+      "published": "2026-12-08T10:25:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "AAstocks",
@@ -420,114 +410,153 @@
         "general market"
       ],
       "ticker": "2800.HK",
-      "title": "Bullish block trade of TRACKER FUND(02800) 688K shares at $22.68, $15.604M turnover - AAstocks"
+      "title": "HKD4B Southbound Trading Net Inflow to TRACKER FUND - AAstocks"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNd2FLT21vQXN5WFJVdVFCRmtoa1ozUGFUQldHLTB6SnBZbTIzbktuQXZkRkhXTS1FWnEwcXJfMmdtYVhmRkV6R0lsVTcwTktia0M3a2ZOc19fbWI2VERZc3FqYmk4NS1GRG41NWF2MTRNeHRnWjNxQ2JpT0JXaGtscktITkY5YU9vN2NjLWpR?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeU5nUUh0aU4wcVVpU2czZUJNQzdma2N6cE9zLTdQYko3MlAtZzJFMXNtQ2ZMQmd0SkJhd2FjQlpIbEQweEJRZ0VBb3VOdGdjbUJOQWIyU20tOU9vaTNiYXdaeFZjU1d6bENWNmI1S2tVOUtqb01XeHZXb0pFdFZrZDZ1UElCRUhOSG1XUUF6NUk3ck4xYUgyTkhNNGZDaTFCX0NvNlpoYzFNcVFoX3k0Vi1nNA?oc=5",
       "matched_terms": [],
-      "published": "2026-06-23T07:00:00+00:00",
+      "published": "2026-10-29T07:00:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "Yahoo Finance",
+      "source": "Bloomberg.com",
       "themes": [
         "China / policy"
       ],
       "ticker": "2800.HK",
-      "title": "SK Hynix 2x ETF Hits $16.8 Billion, Becomes Hong Kong's Largest ETF - Yahoo Finance"
+      "title": "Hong Kong Stocks Lose a Key Backer as Chinese Investors Head for Exit - Bloomberg.com"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQXhUZ2FfUW92S1lzMmFaUVQ4YnRFRFhLbC1RSUlGT2ZINWJudGwyNTFXT2FNUlE2el9tcHI1Z0FSVFdVMDJuRFhZanFPcHdueUNoMUJGSFo1TVNRYk43Rm5KSjJJcGZBS3p1YURja2FtbWRLV1J0RkRLX1FOSHdRVk9zWV93ZHF2dERBdnhfcFQ1MHAxOWhheURrN3VHdnBhSnc?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE96Y1RtLU1yanZySUx5dlFOVXBPOXRqMWsxTERIZTdmelBhZHRyVXFXNElVRFpyb201S2lBR0Jvc2FRa2d0WWNTXzVocHlhb29Oam9ZNUVwWDZ5aGt4NUZzM2liN1Y3cW5YelFuTTkyNmVCakphWmc?oc=5",
       "matched_terms": [
-        "strong",
         "ai"
       ],
-      "published": "2026-12-04T14:58:32+00:00",
+      "published": "2026-12-08T12:25:00+00:00",
       "sentiment_label": "positive",
-      "sentiment_score": 0.44000000000000006,
-      "source": "Seeking Alpha",
+      "sentiment_score": 0.16,
+      "source": "BigGo Finance",
       "themes": [
-        "AI / semiconductors",
-        "earnings"
+        "AI / semiconductors"
       ],
-      "ticker": "0700.HK",
-      "title": "Tencent: A Strong Margin Of Safety Amid An Expensive AI Race (OTCMKTS:TCEHY) - Seeking Alpha"
+      "ticker": "2800.HK",
+      "title": "Southbound Funds Net Buy HK$9.8 Billion in Single Day, Scoop Up AI Stocks; Zhipu Hit With Nearly HK$229 Million in Selling - BigGo Finance"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdWdpbmk1QkZjS2hTZExzUXIwSldjUktXSlNQdUNrTVBkRGVwcVlrSGFQaEFQMWZHTGdmMHpvYWw3VUJFYW5IS1JQMmZfenR3b1owdFRWU01ZMHF4NmxEa283NTNndlFCQmpuOGFrTkRBV1pMUGlnMjZoM0VwUHRoVkhPT3lNWVk0WDZLLVExM00?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZ3VxOWJfd1I3TE42VWhDNnp2czlDUXhWRnJJNFFLR1ZBNTJpblhfT0lvakpWUVZDSWNTMGc0WGlZNVpfSVdESVl6UWszT1RDVHVvNFBfUWxiVWZ6amtUUFRSc3JBQjZSVGN1NXlhMFprNGFTbkNVbFg4UHItcVB5S1JuTTd6bW53MXIwMjVkeUttd2laVzhZT251eUMwbU0?oc=5",
       "matched_terms": [],
-      "published": "2026-12-03T20:18:48+00:00",
+      "published": "2026-12-10T13:16:18+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "Yahoo! Finance Canada",
+      "source": "Yahoo Finance",
       "themes": [
         "general market"
       ],
       "ticker": "0700.HK",
-      "title": "Tencent Holding Ltd. (TCEHY) Stock Forecasts - Yahoo! Finance Canada"
+      "title": "Can Tencent Holdings (SEHK:700) Justify Its Price On Future Cash Flow? - Yahoo Finance"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxObXh1c21nSE5USTNLeEJ3Mjc2VXlMM1RMeElvT0VQS0hFZVV2UlMtc3pCLUlKVW44V2JaelR2Vzg3TTA3QzdXcnFhOTM1UXQ4NDc3UXN5TmtTb3FxbTcyZ1NkZ1hNSktETkQzYkdWZ1laNEdBUkJCcFA1OFJJRFV6UndPd0hINWUzU0NGLURDM0tldzdUTXJQbE1iRHE3aTY1dnpCdlJZZUMydGRfaDZ0QTU5UlA3Q3k3VHdQNGUtQ2NIVEpkMTM4aTVrUXRuUdIBzgFBVV95cUxOenM5cmpQbmF3RTk2VUxqRTNnOTlBRXozeDhUQ2ZfYXlhb1BfSkZNTHhQYjMwMnRieWJEUGdvNl9ES3hBVkd3VEhhNlN0WWVNY0FSSXhmTkpaeGhuRjVRbGs2ZGE4aGZLOW1FOE9Sd0JWTkNEWWFMMzN3Slg0SHN1QjhSOEVQRTF2RG1JQklQenNZM1RDeGVJSk10eW9ZS1BTWUVGc0wtYW5BdXdiS3ZIc3daRmlaaWlLVHBINHQtSkl5eDBvaUxtYUNVY0RXQQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRmVZejFxeUN2dVZDVGFMU19vd0VVdUFvN3dSbkdFM2txdTBZUTVESmo4eW1yejhFaWVVbng3d1dlbHdjV0V5ZkwyWm9GOTFLLW8xdWZMWGhVVTVaX0dSRWQ4b0FSUTZpdk45ZHpyYnBZQzJXbnlzYXk3NDkzNG84eTNhZzQzT0ZCa0RVU1MtODZTRU1IeGxkMWNLZnh3cUtLdFNMQzl0YVA4VlpkbVE?oc=5",
+      "matched_terms": [
+        "ai"
+      ],
+      "published": "2026-09-22T07:00:00+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.16,
+      "source": "Morningstar",
+      "themes": [
+        "AI / semiconductors"
+      ],
+      "ticker": "0700.HK",
+      "title": "Tencent: Shares Look Cheap as Meta\u2019s AI Agent Success Boosts the Bull Case - Morningstar"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTDJTXzhSWl9DUXU0RlBMVERuT0NCeGpaVXFyU1J2UXNKWXo0VVM1VnJzb3hVN1lSRWVLQ2RKRTFVdDJLRXNaSlozOXFFZE52S3FFWmtMSkFpNmR1X1M2UFRNRWZkMmNoN0dCRTJPTWIzREJEdGZCT0ZwLVlLRm1jV2FlVWViNFRidzFraTlab0Y1MXRVY1VHVGRQX2cyUkpmaDNFOW51ZF9Na2ZOLXdHM3E0d2FaMG4yVVBnaWEwbw?oc=5",
       "matched_terms": [],
-      "published": "2026-12-01T23:00:13+00:00",
+      "published": "2026-12-10T16:13:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "South China Morning Post",
-      "themes": [
-        "AI / semiconductors",
-        "China / policy"
-      ],
-      "ticker": "0700.HK",
-      "title": "Why is Big Short trader buying Chinese tech while staying bearish on Nvidia? - South China Morning Post"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNSDVnb1htZGRIWmxiSmxiT3E1d25RNkJ4UWxHaUVwTEFFOHFyRjY4UFhNNDVZSW5UTF82UHA2N3FCX0RmS3BlV0d1ZUo2TEwzWi1MSXBaRlI3azNVMktHMDJOWXA3MzVqNGVZTkVmZFBwS2RDQnRLVjAydHFIMTFGOFN0QkM4RHJ4dTdHR3pkNGZ4Z1M3dXdYMDM4WGtwVHZKeFIzZlRUdmNNTk9UR25OUEctY1llUnlIRjA1WWRlMUp3SWRHNE9hWmNaRXA4Mk5BaGJxbF9vNDZVNVpubVJv?oc=5",
-      "matched_terms": [
-        "cut"
-      ],
-      "published": "2026-11-19T08:00:00+00:00",
-      "sentiment_label": "negative",
-      "sentiment_score": -0.32,
-      "source": "TradingView",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "0700.HK",
-      "title": "Tencent Holdings Ltd Stock 12\u2011Month Price Target Cut to HKD 585.62, Implies 57% Upside - TradingView"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdG9JQ3Z3MlZ4REdhd091MlBJdXNyakR0cWQwUXlMdUZKZEVXTjdZbWxFZTZRZjhia1VvMTJuMDdXVThBVVZkZlh4WDQ5ZlN4MlRValNxa0xpYXJ3cVhxNXA0VVVadnAxSjVRWF9PS0ZyUU9pUDMwc2Vmc0VTZm9GNkZST1Y1YWNjam5tVFJBZUVzRlJFc3NJcGFJdFU5WkdlMUpuc0R1M1cyc0Nlb3VxVFAzUEd2UkxX?oc=5",
-      "matched_terms": [
-        "profit"
-      ],
-      "published": "2026-11-25T08:00:00+00:00",
-      "sentiment_label": "positive",
-      "sentiment_score": 0.24,
       "source": "WSJ",
       "themes": [
-        "earnings",
+        "general market"
+      ],
+      "ticker": "0700.HK",
+      "title": "Ubisoft Shares Jump After Tencent Pledges Over $450 Million for Assassin\u2019s Creed Maker - WSJ"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSW80dHZEeFZaLXpFVTFsWjJCQmRTUlNUNE9MUG56OVZ6c2UxU3dQa2paS0NfRUV1NHRaZFZwQ3pzTjRMSzFCRE5DdmxWaS0xcG13R0w2N3VQcmdOVnlqR3JPNVA5RXYtN3lFTEs5SXhUbC1ON2xDNVUxUzVORkhkcG1xeU1QWkpYTUxVWjRqYmJRMkt2NUU0QWY5ZjVMeTlnVjhPOVptMVBicjdRRTRzeUJZZ2tCZk1YeWZDUGxUQWR0SXdmdWdUYWtrX3ZzTE0?oc=5",
+      "matched_terms": [
+        "ai"
+      ],
+      "published": "2026-12-08T20:09:23+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.16,
+      "source": "TradingView",
+      "themes": [
+        "AI / semiconductors",
         "consumer demand"
       ],
       "ticker": "0700.HK",
-      "title": "Prosus Posts Lower Net Profit on Smaller Gain From Tencent Stock Sales - WSJ"
+      "title": "Tencent Stocks Rise 3.01% as Bank of America Calls Peak Pain on AI Spending - TradingView"
     }
   ],
-  "generated_at": "2026-12-04T22:36:54.667026+00:00",
+  "generated_at": "2026-12-12T03:01:04.642391+00:00",
   "market": "hk",
   "mode": "real",
   "summary": {
     "ai_layer": {
-      "analysis": "```json\n{\n  \"sentiment\": \"cautious\",\n  \"risks\": [\n    \"Elevated 10-Year Treasury Yield may pressure equity valuations and increase borrowing costs.\",\n    \"Macro commentary highlights potential AI capex slowdown and risk pricing concerns.\",\n    \"Uncertainty around regulatory changes and liquidity dynamics from Federal Reserve actions.\",\n    \"Mixed signals on AI sector fundamentals and broader market sentiment.\",\n    \"Technical breakdowns in key indices may indicate near-term volatility.\"\n  ],\n  \"watchlist\": [\n    \"Hang Seng Index (2800.HK)\",\n    \"10-Year Treasury Yield (FRED)\",\n    \"AI-related stocks and sectors (e.g., Hang Seng Tech)\",\n    \"Federal Reserve regulatory updates\",\n    \"Shenzhen-Hong Kong Stock Connect performance\"\n  ],\n  \"research-note-conflicts\": [\n    \"Private research overlay is empty; no conflicting signals detected.\",\n    \"Public commentary from Lance Roberts / RIA raises cautionary and mixed signals, but does not override rule-based posture.\"\n  ],\n  \"recommended_posture\": \"defensive\"\n}\n```",
+      "analysis": "```json\n{\n  \"sentiment\": \"cautious\",\n  \"risks\": [\n    \"Elevated volatility in AI-related sectors due to financing concerns\",\n    \"Potential regulatory changes impacting market structure (e.g., GEM market reform)\",\n    \"Rising 10-Year Treasury yields may pressure equity valuations\",\n    \"Uncertainty around macroeconomic and liquidity conditions\",\n    \"Market sentiment influenced by U.S. equity turmoil and broader AI sector jitters\"\n  ],\n  \"watchlist\": [\n    \"Hang Seng Index (2800.HK)\",\n    \"AI-related stocks (e.g., Baidu, ArcherMind Technology)\",\n    \"10-Year Treasury Yield (FRED)\",\n    \"GEM market reform progress\",\n    \"U.S. equity market performance and AI financing trends\"\n  ],\n  \"research-note-conflicts\": [\n    \"No private research notes available to reconcile or contrast with public information\",\n    \"Public information signs are informational only and do not override portfolio rules\"\n  ],\n  \"recommended_posture\": \"defensive\",\n  \"rationale\": \"The current market environment is characterized by heightened uncertainty, including regulatory developments, liquidity concerns, and sector-specific volatility in AI financing. While public information signs highlight potential changes in regulatory frameworks and macroeconomic indicators, they do not provide sufficient evidence to alter the defensive posture dictated by the rule engine. Portfolio positioning should remain focused on risk mitigation, with limited exposure to high-volatility sectors and a focus on liquidity and downside protection.\"\n}\n```",
       "model": "qwen3:14b",
       "note": "LLM output is a research overlay and should not override rule, risk, and price evidence by itself.",
-      "prompt_template": "You are a cautious portfolio research agent. Use the headlines, market-regime facts, private research notes and public information signs when present, and rule-based portfolio constraints to explain market sentiment and produce a conditional, non-execution investment posture. Do not promise returns. Return JSON with sentiment, risks, watchlist, research-note conflicts, and recommended posture. Public information signs have zero decision weight: use them to explain and form questions, never to override price, allocation, or risk rules.\n\nBenchmark: 2800.HK\nRule engine posture: defensive\nNews score: 0.017\nPrivate research overlay status: empty\nPrivate research notes: []\nPublic information signs: [{'title': 'Federal Reserve Board announces approval of application by First Bancorp', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow\u00ae Service, the Federal Reserve\u2019s instant payments infrastructure', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': '10-Year Treasury Yield', 'source': 'FRED / Federal Reserve Bank of St. Louis', 'signal': 'rising', 'why_it_matters': 'Long-term yields affect equity valuation, borrowing costs, and the relative appeal of bonds versus stocks. Latest change: +0.01 percentage points.', 'decision_use': 'information_only'}, {'title': 'AI Capex Slowdown Risk: Is Your Portfolio Priced For It?', 'source': 'Lance Roberts / RIA', 'signal': 'cautionary', 'why_it_matters': 'Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights.', 'decision_use': 'information_only'}, {'title': 'Enron Vs. Nvidia. How Much Risk Is Already Priced In?', 'source': 'Lance Roberts / RIA', 'signal': 'cautionary', 'why_it_matters': 'Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights.', 'decision_use': 'information_only'}, {'title': 'AI Bubble Burst Is The Headline, But Not In The Fundamentals', 'source': 'Lance Roberts / RIA', 'signal': 'constructive', 'why_it_matters': \"Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity.\", 'decision_use': 'information_only'}, {'title': 'Jobless Growth: What A Shrinking Workforce Means For Investors', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': \"Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity.\", 'decision_use': 'information_only'}]\nHeadlines: ['Hong Kong Stock Market Midday Review | Hang Seng Index falls 0.61% in morning session; MiniMax leads large model sector against the trend - Moomoo', 'HKEX Takes First Formal Step to Extend Equity Trading Hours - Bloomberg.com', 'HKEX mulls extending Hong Kong trading hours - chinadailyhk', 'Shenzhen-Hong Kong Stock Connect Marks 10 Years With 111-Fold Surge in Trading, Eligible Stocks Expand to 2,566 - BigGo Finance', 'Changzhou Microintelligence Co., Ltd Lists on the Main Board of Hong Kong Stock Exchange Today - TradingView', 'Chinese post-quantum cryptography stocks rally amid bitcoin security sell-off - South China Morning Post', 'Hong Kong Shares May Find Traction On Friday - Nasdaq', 'HKEX Consults on Feasibility of Early & Late Trading - Markets Media', 'Hang Seng Tech surges as China\u2019s national team steps in - FOREX.com', \"Hang Seng Tech: Improving earnings can't stop the technical breakdown - StoneX\"]",
+      "prompt_template": "You are a cautious portfolio research agent. Use the headlines, market-regime facts, private research notes and public information signs when present, and rule-based portfolio constraints to explain market sentiment and produce a conditional, non-execution investment posture. Do not promise returns. Return JSON with sentiment, risks, watchlist, research-note conflicts, and recommended posture. Public information signs have zero decision weight: use them to explain and form questions, never to override price, allocation, or risk rules.\n\nBenchmark: 2800.HK\nRule engine posture: defensive\nNews score: 0.013\nPrivate research overlay status: empty\nPrivate research notes: []\nPublic information signs: [{'title': 'Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve issues FOMC statement', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': '10-Year Treasury Yield', 'source': 'FRED / Federal Reserve Bank of St. Louis', 'signal': 'rising', 'why_it_matters': 'Long-term yields affect equity valuation, borrowing costs, and the relative appeal of bonds versus stocks. Latest change: +0.01 percentage points.', 'decision_use': 'information_only'}, {'title': 'Hyperscaler Free Cash Flow Is Nearing A Bottom. Now What?', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules.', 'decision_use': 'information_only'}, {'title': 'Stock Market Liquidity Is Draining. 36 Years Of Data.', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules.', 'decision_use': 'information_only'}, {'title': 'Santa Rally 2026: The Setup Is There. The Timing Isn\u2019t Yet.', 'source': 'Lance Roberts / RIA', 'signal': 'constructive', 'why_it_matters': \"Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity.\", 'decision_use': 'information_only'}, {'title': 'AI Capex Slowdown Risk: Is Your Portfolio Priced For It?', 'source': 'Lance Roberts / RIA', 'signal': 'cautionary', 'why_it_matters': 'Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights.', 'decision_use': 'information_only'}]\nHeadlines: ['Hong Kong Stock Market Midday Review | Hang Seng Index fell 1.04% in morning trading; domestic large language models rose against the trend - Moomoo', 'HKEX Plans to Scrap Scandal-Ridden GEM Market After 27 Years - Bloomberg', 'Hong Kong stocks slide as turmoil in US equities underscores AI financing jitters - South China Morning Post', 'Baidu, Inc. Reports Share Repurchases on The Stock Exchange of Hong Kong Limited - Nasdaq', \"ArcherMind Technology Rings HKEX Listing Bell: Hong Kong Stock Exchange Continues to Welcome China's Chip Industry Niche Segment Champions - 36Kr\", 'Experts: New US trading hours unlikely to cause HK market volatility - chinadailyhk', 'Hong Kong Stock Exchange Launches Consultation on Folding GEM Into Main Board, Adding Chapter 18D and Limited Trading for Suspended Stocks - BigGo Finance', 'Hong Kong Stocks Fall on Friday as AI Financing Concerns Weigh on Sentiment; Mininglamp Tumbles 13% - marketscreener.com', 'hang seng index daily outlook fri 20 nov 2239022180 key support to watch for potential push up 26311 - FOREX.com', 'Outlook on Nasdaq, HSI and USD/JPY | Week of 22 Jun - IG']",
       "provider": "ollama",
       "status": "llm_generated"
     },
     "article_count": 36,
-    "confidence": 0.8025,
+    "confidence": 0.802,
     "forecast_bias": "fragile",
     "information_signs": {
       "commentary_signs": [
+        {
+          "category": "market commentary",
+          "decision_use": "information_only",
+          "portfolio_weight": 0.0,
+          "published": "2026-12-11T09:38:00+00:00",
+          "signal": "mixed",
+          "source": "Lance Roberts / RIA",
+          "source_tier": "commentary",
+          "title": "Hyperscaler Free Cash Flow Is Nearing A Bottom. Now What?",
+          "unit": null,
+          "url": "https://realinvestmentadvice.com/resources/blog/hyperscaler-free-cash-flow-is-nearing-a-bottom-now-what/",
+          "value": null,
+          "why_it_matters": "Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules."
+        },
+        {
+          "category": "market commentary",
+          "decision_use": "information_only",
+          "portfolio_weight": 0.0,
+          "published": "2026-12-07T09:44:00+00:00",
+          "signal": "mixed",
+          "source": "Lance Roberts / RIA",
+          "source_tier": "commentary",
+          "title": "Stock Market Liquidity Is Draining. 36 Years Of Data.",
+          "unit": null,
+          "url": "https://realinvestmentadvice.com/resources/blog/stock-market-liquidity-is-draining-what-does-it-mean/",
+          "value": null,
+          "why_it_matters": "Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules."
+        },
+        {
+          "category": "market commentary",
+          "decision_use": "information_only",
+          "portfolio_weight": 0.0,
+          "published": "2026-12-05T09:36:00+00:00",
+          "signal": "constructive",
+          "source": "Lance Roberts / RIA",
+          "source_tier": "commentary",
+          "title": "Santa Rally 2026: The Setup Is There. The Timing Isn\u2019t Yet.",
+          "unit": null,
+          "url": "https://realinvestmentadvice.com/resources/blog/santa-rally-2026-the-setup-is-there-the-timing-isnt-yet/",
+          "value": null,
+          "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
+        },
         {
           "category": "market commentary",
           "decision_use": "information_only",
@@ -555,68 +584,26 @@
           "url": "https://realinvestmentadvice.com/resources/blog/enron-vs-nvidia-how-much-risk-is-already-priced-in/",
           "value": null,
           "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
-        },
-        {
-          "category": "market commentary",
-          "decision_use": "information_only",
-          "portfolio_weight": 0.0,
-          "published": "2026-11-28T09:23:00+00:00",
-          "signal": "constructive",
-          "source": "Lance Roberts / RIA",
-          "source_tier": "commentary",
-          "title": "AI Bubble Burst Is The Headline, But Not In The Fundamentals",
-          "unit": null,
-          "url": "https://realinvestmentadvice.com/resources/blog/ai-bubble-burst-is-the-headline-but-not-in-the-fundamentals/",
-          "value": null,
-          "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
-        },
-        {
-          "category": "market commentary",
-          "decision_use": "information_only",
-          "portfolio_weight": 0.0,
-          "published": "2026-11-27T09:30:18+00:00",
-          "signal": "mixed",
-          "source": "Lance Roberts / RIA",
-          "source_tier": "commentary",
-          "title": "Jobless Growth: What A Shrinking Workforce Means For Investors",
-          "unit": null,
-          "url": "https://realinvestmentadvice.com/resources/blog/jobless-growth-what-a-shrinking-workforce-means-for-investors/",
-          "value": null,
-          "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
-        },
-        {
-          "category": "market commentary",
-          "decision_use": "information_only",
-          "portfolio_weight": 0.0,
-          "published": "2026-11-23T09:00:13+00:00",
-          "signal": "cautionary",
-          "source": "Lance Roberts / RIA",
-          "source_tier": "commentary",
-          "title": "Stock Market Correction 2026: Is It 2018 All Over Again?",
-          "unit": null,
-          "url": "https://realinvestmentadvice.com/resources/blog/stock-market-correction-2026-is-it-2018-all-over-again/",
-          "value": null,
-          "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
         }
       ],
       "decision_policy": {
         "portfolio_weight": 0.0,
         "rule": "Information signs may explain conditions and create review questions, but they do not change target weights, trade instructions, or risk limits. Any future influence must be explicit, bounded, and recorded with a reason."
       },
-      "generated_at": "2026-12-04T22:36:50.986741+00:00",
+      "generated_at": "2026-12-12T03:00:49.897374+00:00",
       "market": "hk",
       "primary_signs": [
         {
           "category": "monetary policy / regulation",
           "decision_use": "information_only",
           "portfolio_weight": 0.0,
-          "published": "2026-12-04T21:30:00+00:00",
+          "published": "2026-12-11T16:00:00+00:00",
           "signal": "event",
           "source": "Federal Reserve",
           "source_tier": "primary",
-          "title": "Federal Reserve Board announces approval of application by First Bancorp",
+          "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
           "unit": null,
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
           "value": null,
           "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
         },
@@ -624,13 +611,13 @@
           "category": "monetary policy / regulation",
           "decision_use": "information_only",
           "portfolio_weight": 0.0,
-          "published": "2026-12-01T21:00:00+00:00",
+          "published": "2026-12-10T16:45:00+00:00",
           "signal": "event",
           "source": "Federal Reserve",
           "source_tier": "primary",
-          "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow\u00ae Service, the Federal Reserve\u2019s instant payments infrastructure",
+          "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
           "unit": null,
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
           "value": null,
           "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
         },
@@ -638,13 +625,13 @@
           "category": "monetary policy / regulation",
           "decision_use": "information_only",
           "portfolio_weight": 0.0,
-          "published": "2026-11-25T20:00:00+00:00",
+          "published": "2026-12-09T19:00:00+00:00",
           "signal": "event",
           "source": "Federal Reserve",
           "source_tier": "primary",
-          "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+          "title": "Federal Reserve issues FOMC statement",
           "unit": null,
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
           "value": null,
           "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
         },
@@ -652,13 +639,13 @@
           "category": "monetary policy / regulation",
           "decision_use": "information_only",
           "portfolio_weight": 0.0,
-          "published": "2026-11-25T20:00:00+00:00",
+          "published": "2026-12-09T19:00:00+00:00",
           "signal": "event",
           "source": "Federal Reserve",
           "source_tier": "primary",
-          "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+          "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
           "unit": null,
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
           "value": null,
           "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
         },
@@ -666,28 +653,28 @@
           "category": "rates / financial conditions",
           "decision_use": "information_only",
           "portfolio_weight": 0.0,
-          "published": "2026-12-03",
+          "published": "2026-12-10",
           "signal": "rising",
           "source": "FRED / Federal Reserve Bank of St. Louis",
           "source_tier": "primary",
           "title": "10-Year Treasury Yield",
           "unit": "%",
           "url": "https://fred.stlouisfed.org/series/DGS10",
-          "value": 5.08,
+          "value": 4.93,
           "why_it_matters": "Long-term yields affect equity valuation, borrowing costs, and the relative appeal of bonds versus stocks. Latest change: +0.01 percentage points."
         },
         {
           "category": "rates / policy expectations",
           "decision_use": "information_only",
           "portfolio_weight": 0.0,
-          "published": "2026-12-03",
+          "published": "2026-12-10",
           "signal": "unchanged",
           "source": "FRED / Federal Reserve Bank of St. Louis",
           "source_tier": "primary",
           "title": "2-Year Treasury Yield",
           "unit": "%",
           "url": "https://fred.stlouisfed.org/series/DGS2",
-          "value": 4.86,
+          "value": 4.78,
           "why_it_matters": "The 2-year yield is sensitive to expected Federal Reserve policy and near-term financial conditions. Latest change: +0.00 percentage points."
         },
         {
@@ -708,28 +695,28 @@
           "category": "inflation",
           "decision_use": "information_only",
           "portfolio_weight": 0.0,
-          "published": "2026-10-01",
+          "published": "2026-11-01",
           "signal": "elevated",
           "source": "FRED / U.S. Bureau of Labor Statistics",
           "source_tier": "primary",
           "title": "US CPI Year-over-Year",
           "unit": "% YoY",
           "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-          "value": 4.08,
+          "value": 3.73,
           "why_it_matters": "Inflation influences interest-rate expectations and the discount rate applied to future corporate earnings."
         },
         {
           "category": "rates / growth expectations",
           "decision_use": "information_only",
           "portfolio_weight": 0.0,
-          "published": "2026-12-03",
+          "published": "2026-12-10",
           "signal": "positive",
           "source": "FRED / U.S. Treasury",
           "source_tier": "primary",
           "title": "10Y minus 2Y Treasury Curve",
           "unit": "percentage points",
           "url": "https://fred.stlouisfed.org/graph/?g=1K7YE",
-          "value": 0.22,
+          "value": 0.15,
           "why_it_matters": "The yield-curve shape is a macro context indicator for expected growth and policy, not a market-timing rule."
         }
       ],
@@ -738,14 +725,14 @@
       "source_status": [
         {
           "item_count": 5,
-          "latest_published": "2026-12-04T09:21:51+00:00",
+          "latest_published": "2026-12-11T09:38:00+00:00",
           "source": "Lance Roberts / RIA",
           "status": "ok",
           "url": "https://realinvestmentadvice.com/feed/"
         },
         {
           "item_count": 4,
-          "latest_published": "2026-12-04T21:30:00+00:00",
+          "latest_published": "2026-12-11T16:00:00+00:00",
           "source": "Federal Reserve",
           "status": "ok",
           "url": "https://www.federalreserve.gov/feeds/press_all.xml"
@@ -762,15 +749,15 @@
     },
     "investment_posture": "defensive",
     "label": "neutral",
-    "negative_count": 5,
-    "neutral_count": 23,
-    "overall_score": 0.01666666666666667,
+    "negative_count": 3,
+    "neutral_count": 25,
+    "overall_score": 0.013333333333333332,
     "positive_count": 8,
     "rationale": "The benchmark remains in a meaningful drawdown even though news tone is mixed.",
     "recommended_action": "prioritize liquidity and staged re-entry rules over one-shot buying",
     "research_overlay": {
       "decision_use": "No private research overlay was applied.",
-      "generated_at": "2026-12-04T22:36:49.437879+00:00",
+      "generated_at": "2026-12-12T03:00:47.985205+00:00",
       "note": "No supported research notes were found in the configured directory.",
       "note_count": 0,
       "notes": [],
@@ -783,48 +770,48 @@
     "source_mode": "rss",
     "top_themes": [
       {
-        "count": 20,
+        "count": 18,
         "theme": "China / policy"
       },
       {
-        "count": 9,
+        "count": 12,
         "theme": "general market"
       },
       {
-        "count": 8,
+        "count": 9,
         "theme": "AI / semiconductors"
       },
       {
-        "count": 4,
-        "theme": "earnings"
+        "count": 3,
+        "theme": "consumer demand"
       },
       {
-        "count": 2,
-        "theme": "consumer demand"
+        "count": 1,
+        "theme": "earnings"
       }
     ]
   },
   "ticker_sentiment": [
     {
-      "article_count": 7,
+      "article_count": 4,
       "label": "neutral",
-      "score": 0.09714285714285713,
-      "ticker": "2800.HK",
+      "score": 0.08,
+      "ticker": "0700.HK",
       "top_headlines": [
-        "TRACKER FUND OF HONG KONG (02800) Stock Forum and Discussion - Moomoo",
-        "Southbound Capital Flow | Southbound capital recorded net purchases of HK$7.502 billion, increasing holdings in optical communication and chip stocks, while aggressively accumulating Tracker Fund (02800) with over HK$2.7 billion. - Moomoo",
-        "Hong Kong Stocks Rebound but Southbound Funds Beat a Sharp Retreat, Net Selling of HK$21.3 Billion Hits 7-Month High - finance.biggo.com"
+        "Can Tencent Holdings (SEHK:700) Justify Its Price On Future Cash Flow? - Yahoo Finance",
+        "Tencent: Shares Look Cheap as Meta\u2019s AI Agent Success Boosts the Bull Case - Morningstar",
+        "Ubisoft Shares Jump After Tencent Pledges Over $450 Million for Assassin\u2019s Creed Maker - WSJ"
       ]
     },
     {
-      "article_count": 5,
+      "article_count": 8,
       "label": "neutral",
-      "score": 0.07200000000000001,
-      "ticker": "0700.HK",
+      "score": 0.05499999999999999,
+      "ticker": "2800.HK",
       "top_headlines": [
-        "Tencent: A Strong Margin Of Safety Amid An Expensive AI Race (OTCMKTS:TCEHY) - Seeking Alpha",
-        "Tencent Holding Ltd. (TCEHY) Stock Forecasts - Yahoo! Finance Canada",
-        "Why is Big Short trader buying Chinese tech while staying bearish on Nvidia? - South China Morning Post"
+        "TRACKER FUND OF HONG KONG (02800) Stock Price | Quotes & News - Moomoo",
+        "Southbound Funds Net Buy HK$5.071 Billion in Single Week; Tencent and MINIMAX Add Positions, Zhipu Reduced by HK$694 Million - BigGo Finance",
+        "The Tracker Fund of Hong Kong (HKETF) under the Stock Connect scheme recorded a net outflow of HKD 4.807 billion. - \u5bcc\u9014\u725b\u725b"
       ]
     }
   ]
