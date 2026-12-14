@@ -1,24 +1,97 @@
 {
   "articles": [
     {
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9rcVV3aUZkT2lTMkxpU3p6Qzh3VFlKOURYeWpXOUR2aHFfNFdtWGZ3cWE4MlBVd2JOYkJrdGpMajJfNDhXbGZhSDJ6QUdSVU8tenBDWElSZFQzV1NocnZ0eXFtb0NUd2VwZDhJamd3cjdrcEpaYTBJ0gF8QVVfeXFMTnJYOWhaRlkwR0xuY0MxTWNKTGI5VnFQM1NiTjlJSWhtTHNwaVdMa2NQR0pNdDhOZFhxZC02b2wzOUFCOHlJR1VSNFppcllMZ1hsRHVld1AtNDdMMlQwelZlaGFhQ3NpVmxnRm1rZnlzM1lPTXVFVU53cEV2UQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNzZOd2Zad25mazBGeUJyUUVHYkR0WEFyRy02b2JpT3pCb0piZmh3bWFaNjRZTmFQX0dQQ0RSSzJfS0F3MFM0VVJSamdENmVQZGlGQ0doRmgydEh6d05wUm9kWl80S1NrVGFQMzBuOEZVV3lsRFRIcUM2RjJULVpVelIxeWNUaE5nbFU0ZF9BNjc5MFYxMmN6ZUJnN1pBc0p0eHJfM3dUaC1uZEtIOXJhalE4Wk43djNJcVNGeUhhN0d3MmtTNTVJVEZpdw?oc=5",
       "matched_terms": [
-        "rally"
+        "ai"
       ],
-      "published": "2026-12-11T21:20:00+00:00",
+      "published": "2026-12-14T11:15:29+00:00",
       "sentiment_label": "positive",
-      "sentiment_score": 0.32,
+      "sentiment_score": 0.16,
+      "source": "Yahoo Finance",
+      "themes": [
+        "AI / semiconductors"
+      ],
+      "ticker": "MARKET",
+      "title": "Stock market today: Dow, S&P 500, Nasdaq futures waver with AI trade in focus - Yahoo Finance"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBjM2tpaTFfbndoRkc0Yzk5dXp2elo2NmtDSUdPaVJLZTliOHphc25XLVRkMl9qMzduYkMtMXhkQmxORE9yd0xqRk1sLVFaN2Ryel9JN3hUNi05b2xEWFhxWXUyTS1lRzBkeGVGSnBYdHd3bHE1Ynpj0gF8QVVfeXFMUFJBdHR4aVVhZ1REZEN0WjRQUVUyMExIanU5ZUNvRFBTZVpzN1JveG5FX0xrRXJHel83OHZsNEhWY21ZSk5qcjZLOHFvWFZ1NHd0Q1poaXJOY0NCckVvZklDQnh1ZGh5OGwwczlYbks3WnA0b3ZoT3NpMDdsZg?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-14T12:41:31+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
       "source": "CNBC",
       "themes": [
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "Nasdaq jumps 1% Friday as tech stocks rally, but index notches losing week - CNBC"
+      "title": "Stock futures rise following a losing week for traders: Live updates - CNBC"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSGJWaFlfSjlQMFEyUGNXM0tjTl9td1BVNUxaem1HUUN3dEt2QzVkbUEzUXRobFc0eUxTeWVYcVNydjdLSkRLWVFEX01NdjgwQXh1SHBqc21iOHlwOHRneWw5UEpfLTVBME15Tnd3dm1Ic1pqaUhmWGpqUU9lQkdiV2hoRWhFS0xVN3RkYjItTGpfamw4?oc=5",
+      "matched_terms": [
+        "recovery"
+      ],
+      "published": "2026-12-14T12:27:21+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.24,
+      "source": "Bloomberg",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "US Stock Futures Rise as Fragile Recovery Holds: Markets Wrap - Bloomberg"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQW1jTUFXdkxfTFRHUm4zR3B0SU1rQ2FyQnBBMmI3ZmRmUFBYSnhrZ1ZHSTQwR1Eyc3hlTXdQRVlxMjdyMHU1VmY5TmswZy1mRHdNMTZpWExpNW5BeGtERHpXWldxQ2UyTUZjZ1dHWUx5Nm50QmFjSEdiUW90X3JXbGtBT1hOZHg5d3dnVmxMUEhjV1VOMVhCR0NsaW5kOUU?oc=5",
+      "matched_terms": [
+        "ai",
+        "selloff"
+      ],
+      "published": "2026-12-14T11:53:57+00:00",
+      "sentiment_label": "negative",
+      "sentiment_score": -0.2,
+      "source": "Reuters",
+      "themes": [
+        "AI / semiconductors"
+      ],
+      "ticker": "MARKET",
+      "title": "US stock futures muted as AI stocks steady after selloff - Reuters"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQeWwwN2xtbFltaEVLMldoNTdZb2wxZ3pfenotWnBKbDJJaFlNOExMdlk2TUtPdmN0dHMyZnFfc0RZUnFoWEh4djVYMHlCcDY4eF9BMktsa191T3hHeTFtekpiNTFKMy1Ec1c0UkwtbjlfcGJTWjZieFBfSnA3Wlh3STFaUnZBUm1DLXVaZFJLLWxjSzc0R1RBOGFJTXlYd3ZrLUwxVjNEeXgxVlJoczFPUFkxeTd3WFRlS3BLYlRUNEljVGpWUjZNTW45RmljSElVNE1BclR6N29zdzJZeDFtWVl4U0lmcC1aYmNmVWZ3SXBrR3pkdVJiczZmbm5OQTlvN1JQY1dZOWdNS1lLRHc?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-14T10:12:16+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Benzinga",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Stock Market Today: Dow Jones, S&P 500 Futures Rise as Trump Hints at Renewed US Offensive Against Iran - Benzinga"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQUU9PUjV3dUNIYlQtUTQxc1poYmtTTnY5Rl85V0d6MG16X2o1S0dzRTNFSVdHZ3pQM3BMaDQyV09sS2tfMy1QaTUzU2xaQVVQWUNLQlNuWF92QldfVzlBRkZhUXJ0TU03WUd2S0Z4M0NJTi1GTWZXeWlfMVdVWGlQclhMTDcxbnA0T3NjVTh5QUVRN0dySlBHSFBNMXdVVzhYUzhkaUtLdkFESWNwcFlXd3JKbnZFaElydEY4U2JrUkRmQmNjU1R4b2hfaGJFbFl3?oc=5",
+      "matched_terms": [
+        "sell-off",
+        "losses"
+      ],
+      "published": "2026-12-13T22:34:26+00:00",
+      "sentiment_label": "negative",
+      "sentiment_score": -0.64,
+      "source": "Yahoo Finance",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Stock market today: Dow, S&P 500, Nasdaq post weekly losses after volatile sell-off - Yahoo Finance"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRzJiWG9BSUExTUhDVHpHZDVkR05DYmk1TEppdVV4X01yb0FFMDVZSkQ0ME9kUGduUzZZX0o3dF80RUZTWmhMUGJOMTlabWJFM1kzQk9NTm9QN1NJb3kwVld4M0RudXd1X3ZnaXRFWnVfRmh0MjlIdGNzSlREWnRJWEl1RjIwUi1MYVlBQ0dOaXlpX3YzbEJpcTBJNzBOX3BCSUNEbUEwY0NuM053UG1R?oc=5",
       "matched_terms": [],
-      "published": "2026-12-12T01:16:40+00:00",
+      "published": "2026-12-11T10:46:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "Reuters",
@@ -29,82 +102,9 @@
       "title": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil - Reuters"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdXlLTWJndFVSVm1UMTl5em1LeEpxQ0dpZWFSeFVqcVI2SlJFYUJ5bmR6b0FmSGNucURuWnExRDg4MnpRQXdQcnNwa3BXV05nOW5qaXRXamZWVVdOc1JRdzVNWWtUdTlEcUdfZ2lhUUh3VGZLQnpfMXQ3MXIzLXoyVWNNTGZBbGdadVBVUWh1R3BkUDRJTWYwSkNkRlNfVVRfLU92bXBObVhRQkhDcGoxb1FXOHliTFdLcEVKRTF5Y3MyQnBBV2c4b1Y0ajZNVG8?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQRWswdTFBQVZJaXJnMWppRndNVV96SXhoOHdNdkVKcmQ4N2RjZDFNQ2c1MmMybVczQ0dxb0ZxT1RXMmgwRjQ3ZmJwU0JHZzdUVW5weTN3d0lkYzNqMGlsSFF1c0dSQnlJLW81aVJHczNOaEtkVDhsYkhLOUFxNTBLM29vRVJha1FueWg0ajhHMVRqbnBPUnM0X1ozem5IX0RZdW9lYXQ1VUQ1eVQwZUxaWkNNT1B5Vll3OFFqSHd3RkNBdzhsQW9VbDBwTDNEZDVzd2lBci1vRDk5UnhpczNwSU5GVm9oOExhVGhvUkJ5MU44Y2g1Ync?oc=5",
       "matched_terms": [],
-      "published": "2026-12-11T13:26:53+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Yahoo Finance",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "MARKET",
-      "title": "Bank stocks are crashing. 8 of America's biggest banks are now in a bear market. - Yahoo Finance"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQUxvdlpjNzNqLVA4Q01yOGFIcGxCTmR1Y191d1o2cm9ua3lfOUItT3ZUTDRRUl9RUVgxUVhDNFRNc29pQzc1Nnp1MF9pbjdZNG95czhuNTd6Y3dlSFMtWTFlcUctZi0zZC1yMmVSYWtycWQtYXZJRDZxbHlEam5tNzBhbi1XdkxqTFVDWWxJeDI2ZE9HMVN5ZGN0cHFLY2xUYVVlcENXOXVDRVZkaGNsM3ZIMGc5d1NOSzhqeEVmVDZmWFZmS2hyVVNsanc?oc=5",
-      "matched_terms": [
-        "loss"
-      ],
-      "published": "2026-12-11T22:53:00+00:00",
-      "sentiment_label": "negative",
-      "sentiment_score": -0.27999999999999997,
-      "source": "MarketWatch",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "MARKET",
-      "title": "Stock Market News Dec. 11, 2026: Nasdaq bounces 1% as major indexes clinch another weekly loss - MarketWatch"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObm5QbUVfUmJHeWo1b0JsMVdrVGVOSHNQMkF4UHhuRjlmMGZ4ZmoyZ09ubFdsdzJfd0paLVBBVHI5WWNPRk9RYTVNT2s1YVBNWUFYUXhEaHo0X1N4VFllOWZuaUtfMUhNZ3hhTXlSWnlXeVpqbnVPemhyelNCWEYycWZ3YWVNTWRpa3NRaWVTcHlfaEVWSm94VFRIWFRWTzA?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-10T20:29:30+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Yahoo Finance",
-      "themes": [
-        "rates / inflation"
-      ],
-      "ticker": "MARKET",
-      "title": "How the Fed just crushed the stock market - Yahoo Finance"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOUVpSVVxVnh5RThuNzMzYV9URXJWU2RKQXNoamhuU1ZOZW9MNkRyeU04M3RxNnRvMVU3VWN0ZGdaNEg1UFJwNEk5N1gxMFJJV1VQUk9oQUpnWVRoLWpINEN6Z3pOU3J5bGdvSTFWQXU1ZzY3RDVSZFlGaEVXUzhnREZqT0lsbEV5VlVkRlNSS1gyZGdI?oc=5",
-      "matched_terms": [
-        "rally",
-        "ai",
-        "plunge"
-      ],
-      "published": "2026-12-10T22:22:23+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.08000000000000007,
-      "source": "Bloomberg",
-      "themes": [
-        "AI / semiconductors"
-      ],
-      "ticker": "MARKET",
-      "title": "Stocks Plunge, Bonds Rally as AI Concerns Mount: Markets Wrap - Bloomberg"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRjFDUVNnUktSUXpINmwzZUdGb0pCSjJJN0VBanAyUFpjUUcxT2hyUEdSN1dxSW9WSW1hZG1YQUp4T3NrLVY2UXQzS2ZlX2Q4bWROejNSbm1zVzMwWTZPZ05vbEdUWkk0NDFPWGo5UWF1bjVUeENrQXgxVk11Ym5iUnlhT3RYbXR6a2I3M3lCQU9DMmhqdHpUeW94d2g0cVpEbUo2VWx3?oc=5",
-      "matched_terms": [
-        "ai"
-      ],
-      "published": "2026-12-10T09:54:55+00:00",
-      "sentiment_label": "positive",
-      "sentiment_score": 0.16,
-      "source": "Morningstar",
-      "themes": [
-        "AI / semiconductors"
-      ],
-      "ticker": "MARKET",
-      "title": "2027 US Stock Market Outlook: The Year AI Makes It or Breaks It - Morningstar"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQjg2Q2JlaFpXTVNZaVlnTnNPLWdXV3lmaGZCcWl1QVd6WUZKN0NVUGg5N013YXIyNDg3b3pqdkFFYlFLcXBrbVJJcm5WZ280ZG5vbFRKbDFUckEtMzlaZXQ0Q2hpWmpBMXlHRTJwenB1d3puOGU4TkNfZmNyV050YnFuMEhZTmg1T2IzVGhVVzRIcUJPYjlsa2l0X2M0MWgta0RDVEV5aGlZX0pMX1VZUGVYTkIzYldheW1mbQ?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-11T12:19:01+00:00",
+      "published": "2026-12-13T10:10:02+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "The Motley Fool",
@@ -112,7 +112,48 @@
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "Prediction: A Stock Market Crash Is Coming in 2027. Here's What Investors Should Do, According to History. - The Motley Fool"
+      "title": "If a Stock Market Crash Is Coming in 2027, Here Is the Best Move Investors Can Make Right Now, According to Warren Buffett. - The Motley Fool"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPTEJhZUdHdGxXQTRmYmsyUjFpV2lQMGlETHBYSDJMVnFmWjhGTmk0XzhzaXlnYU43eDBDRzN3aTAxZ1hGWTRkUktUT09NUlE2akswQnp6ckp0c2phRUlYVFdjSFpSSDNUeTRTMDBMQWlLOFNBZXhvZm5iMWFrN0J5aXQ2bGI3ZDFJWjV1Y05fSUlyRWF6RzFqTmZOcC1LTWtsWUZTSGY0UHRzUHZMN3N0UTBTNm9QTTl4Q2kzR2lQWEx1Z1lKSUwtRjVRWUxYanc?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-14T08:23:09+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "www.stonex.com",
+      "themes": [
+        "earnings"
+      ],
+      "ticker": "MARKET",
+      "title": "S&P 500, Nasdaq, Dow Forecast: Wall Street Rebound Falters\u2014Critical Support Tests Ahead - www.stonex.com"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWVhVdkFseHk5UDV5RkVfREpXd3V1WDkydnBOU3RkYXkwbmJnSlpVTnBzMC1SWnplYXhlb2Ita3B3ZGFvZWktVlhfQXdYSzRtYXVUVGloZGRFVHZYVmE3b0FtRUloSVE4cnYtTWhRVC12VFZkY1VBRGFsT2NpV0ZCLWR6UzBQS2FkMklOaVp1MmpDRms5UVpJWFJGX3lMdWtuQ0tNY2M4WGc?oc=5",
+      "matched_terms": [
+        "ai"
+      ],
+      "published": "2026-12-14T13:30:00+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.16,
+      "source": "Seeking Alpha",
+      "themes": [
+        "AI / semiconductors"
+      ],
+      "ticker": "SPY",
+      "title": "The S&P 500 Outlook 2027: Recessionary Bear Market With The AI Bubble Burst (SPY) - Seeking Alpha"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNM24zZkJnVWxvT040dFdESVZqTFNGa1VjdXRHTWJZc3hPWDh6NlFSWkp1RzE5MmlfdGtjVlVUbldCVEhlSldvWVRNUFVGUS1qOURnTlNnVVFWenRfLU9HdWx1QUJWRUFRWFJEbjctM1NNZFZNR0c1blV1djZHeEZlRjFRSmQtMnhqVlJNa2JaREs5bmd1alE?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-09T17:30:06+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Yahoo Finance",
+      "themes": [
+        "earnings"
+      ],
+      "ticker": "MARKET",
+      "title": "S&P 500 Forecast: Where Could the Index Be by the End of 2028? - Yahoo Finance"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYSjdMU3lValA0VC1mNkttTW1TcDZlSUhMLW5GUDFDTXo5UFJ4NkNhVXFBc2wtMnRhTTM5NGZqSzJrMGtlc0U1eUp1aml1OVpVZzVvMnEzRTVHUjZHU3NNRVJiRGsyRkFrMUd2X01XaFZoeTR5OXc?oc=5",
@@ -125,56 +166,25 @@
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "Stock Market Outlook: Why a Violent End to 2026 Could Lead to a Solid 2027 - Barron's"
+      "title": "Strap In: A Violent End to 2026 Could Lead to a Sweet 2027 for Stocks - Barron's"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOU3V4cXdsRU9fRzNKeHIzMkZtT1RBdGZZRTlIc0owb2YxQ3lOY0MtdDVCbkhFaFRyRS1GMWFoZUlQRU1UUFEyVnpXMUFtREJtS1BOM2poeFhESG9GcF9oSXhVM3NLZlBBc1dSSGlVV3hSSUc4a1RWRExKYVlfTTd0dWw2NVE0VkxfNGVMNm5RLWcteGNDai1nRG9JRTl0OVdiMFpuX3dnTklieXV1Rjd6QkxrdnBPRlJSeGtIY1N5cGJDUQ?oc=5",
-      "matched_terms": [
-        "ai",
-        "falls"
-      ],
-      "published": "2026-12-11T22:49:51+00:00",
-      "sentiment_label": "negative",
-      "sentiment_score": -0.16,
-      "source": "www.stonex.com",
-      "themes": [
-        "AI / semiconductors",
-        "rates / inflation",
-        "earnings"
-      ],
-      "ticker": "MARKET",
-      "title": "S&P 500 Forecast: SPX falls as AI worries weigh ahead of Fed rate decisions. - www.stonex.com"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOOEFhNnFJUGp6YkJnMmdmODNBdVMyRmI2Wlk1WUx6YnBNelZWTlNqMFhoVi1BT1FWaUc5WUgwaXB1clUwQVlMSDNCRWh4V0NkZUYzLVBnR2FubS1kVHJYT0RWNDZTOGRGYVdyZHVRZHFYQm1YNWRxeHF3cjJGakJlTm5xc1dqZDgwclpUU2oxOXk4NzVPSXpUTVJzSkpldUNqYXc?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xWEJSUmxNNlg4ZmpIdzM0eUZFVzNWbDJHOU5RQkU4cnR0VkI4TkFZaWZUMGU4a3hDNXJnZ2pMTUpSWHB2RHJSLTNyR25sVzJnLUJVX1V6cTF3aFQzWmJvX3lXcXljZWNvV3NLdA?oc=5",
       "matched_terms": [],
-      "published": "2026-12-11T12:30:00+00:00",
+      "published": "2026-12-11T22:39:32+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "Seeking Alpha",
+      "source": "CME Group",
       "themes": [
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "Index Investors Aren't Ready For 2027 - My S&P 500 Outlook - Seeking Alpha"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObUd3bUtkM0R0NHowSzhfZVJMdXd2LVpEV2J2R0tqc2ZpY182MVpVWUUyYkplbE9FMFFHWlZUdnVYZ3MxeUtMMlRMZndmdjc1Zy12UmRoSGFGQnk2cVJVSnhkSnhRSXRDNHN4Tk9waTB0V1UyWUhjVjd0a1p3OE5RSjltNlI4Qkh6YVRQMnNKbW1LYzhXbEhUaTdpTEIteGM?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-09T13:02:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Yahoo Finance",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "MARKET",
-      "title": "Born2trade's 2027 market outlook: S&P 500, Nasdaq 100, gold and USD/JPY - Yahoo Finance"
+      "title": "E-mini S&P 500 Futures - CME Group"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPeC1JLWZNMWNCOHBleXlhTzl3eFNNTlhmVzRDYVUzQ2pBQjNVLUpzbF9aUTUydy1xSEZTQms5SGxBSElvVll6SWd4a19jdERfODFqTHdWVEE4VWl1NC1tcER5d3hhazBPdHAyU2p5X2hZdmtOY3pkem40Tnh6ZXZOeUZaYnFnSXotU1FrVnFPbGd2c00yWXRaMFI5dWJWWE5kSzVyTnB0cThTVzRjMkNR?oc=5",
       "matched_terms": [],
-      "published": "2026-12-12T00:17:37+00:00",
+      "published": "2026-12-14T09:12:50+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "FXEmpire",
@@ -186,43 +196,35 @@
       "title": "S&P 500 Forecast: Fed Hike and Tech Selling Put 7,000 in Focus - FXEmpire"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOS05Sbk9BS0tBZXFTWFpjQm93WktrbGxKWWNQSkRseThQLUx0SG5oTFZKdW1PMDlLNTEyT1JIZUhqTnJOX0JQU2dqdUF3OHlYQXZQRFhCWWtSMkJkNWpram5kcUlJd0NNOFlkbjBlSk11b0hjN3JTTW1hZThqTDNqS0xlMGZLTFNzNTNQR1FaSm5rRWF4VWNja2RqN241Vl9ENnBlcg?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-11T16:12:56+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Coinpaper",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5BY2RKTEc4Nk1NRF91MmxSV3BUSjFCaTE3SHlFMkF0SGxfUHpHZFJhRVZfVkl3U084amlDWTVGYVF4VFF3RG04VlVPMFJna3d6X2dJd2ZhTW8xTlZrVTRLcGlDb21fWHNi?oc=5",
+      "matched_terms": [
+        "selloff"
+      ],
+      "published": "2026-12-13T16:36:33+00:00",
+      "sentiment_label": "negative",
+      "sentiment_score": -0.36,
+      "source": "I/O Fund",
       "themes": [
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "Stock Market Today: Could the S&P 500 Fall Below 7,000 Before Christmas? - Coinpaper"
+      "title": "We Warned You About the S&P 500 Selloff. Here\u2019s What the Data Says About 2027 - I/O Fund"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNazk1SWlkR0kxVUJrdThCMmhUVi12eXJ4ZS1haHNtbmdMelRQN3RwQkd4RlRlaVhxOEhjcUtYMVdMZU5KeEFiMFlPVVVCaUtJdVlXS2N2NGVMSEFxSml5djNGbnlXQVMwVnBZV3lDMmRuZDcyVUxRQ1F2VkVHZGFGX18xNDI3clQ2N011ZjlaOEs?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-02T08:00:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Fidelity Investments",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWDdDZ2hodmNZQ3dVQmVNajJUalNUekI1anpPUUJhZDg2aENDRUl6dXVZVjAwemhDT0pBVUhiU0JZQ1VTVGdyeTV3bThRbk1ZLVBPMndZM3JTUWtzUllOZWVzb091V3Vwem5sSFN0LU5oSkJFME83TGQwUElITmlWcHgyUE1DSFROZllqd1d5OFJMVnJERmtQczkwWFp5VVVqUjVYVGV3Y29yQQ?oc=5",
+      "matched_terms": [
+        "ai"
+      ],
+      "published": "2026-12-10T10:54:00+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.16,
+      "source": "Reuters",
       "themes": [
-        "general market"
+        "AI / semiconductors",
+        "rates / inflation"
       ],
       "ticker": "MARKET",
-      "title": "2027 economic and market outlook - Fidelity Investments"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQXVYUHBVQWxkVkM3VF9qWW05TzBXWV9GcHZxeDFXNmhIUzgyX2F3Ykg1bXFYQzNzSXZFQnM3QkE4SHdoMFpYQmlQTGhuV0d4b21UMVk4RHRya1FXdlhCcEE2MXJIempDbEdnVW1DUXgyTGVuV2M5SHplZnNEUmlhNUI0LUdkbXpXMkdkTGNSTzZ5dFc2bHR1TVZFY1ZNSk9lcm10Zw?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-11T13:00:06+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Seeking Alpha",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "MARKET",
-      "title": "My 2027 S&P 500 Outlook After Beating It By 43% In 2026 (SPX) - Seeking Alpha"
+      "title": "Wall St tumbles around 3% as AI fears jolt tech, more rate hikes seen - Reuters"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOd3hYcFR3M0xlWlJSS2lsNVZIbGt0NnhWaGdxajhOQzRkaHpkZlRXX0NTcTdzQ3pOVHBPTXNSYmtkTWFJS1hlSk5xTnZOUTNjOHN6Wkcyb0RPX2UzS21NVWJRaDhhRGFJZ0dXSndrZEdhanRyWlpQakV0R1FNVlBLNXlpZXI?oc=5",
@@ -238,33 +240,17 @@
       "title": "Trump blames the Federal Reserve for stocks slumping. Is he right? - CBS News"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbm9Fbmw3aWZ3SUNnMjM3TmJJazdPMlk0ZzUta0IxZnJZSDZvNjIwZnZXNkd5SG5ONnE3RGFwSVhiVVpaRzZ5S2hBa2RvYktlSUdKZ0dCS2dCUnVFMlJENDhiX2RzNDZoLXY1LWRSZlFQXzItYk5ReEFzeFVVQmVNcmF4RHFSZ1EwY21xMlV1T2FWUm0yeDVOeW4wQXZtRUU?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVU16aGVwdUFfQ2c2amNYOFV5dGUweTVTc2hVak4xZkhxcDREQ3lTZGNOZE8tT19vcE9hTWV4R2NpM3RnQzFHMmg4UG1FQ1VNWHZxTkNYWl9vbThNVXNmdmpiWURaMnNOa2hRekRIajJYY25XLS1JSGtBeFIzMkdiUW9HbHBadVVjSktrRktoV094UzNmXzVKMVNUMWFMWk5mc0VOR2NISWtOSl9zQlE?oc=5",
       "matched_terms": [],
-      "published": "2026-12-11T18:20:01+00:00",
+      "published": "2026-12-11T18:20:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "Yahoo Finance",
+      "source": "Nasdaq",
       "themes": [
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "The Federal Reserve Just Crushed the Stock Market. Here's Why I'm Not Worried About 2027 - Yahoo Finance"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWUdDYUx3bXVldWNUQlpFOGllMUJMR3JpajVXVGJUT1A3Yk9IY2xFZDhWRXdrYl9FWGhVdUZ5eFpja1pmTUFPLXI5aWNvTEJHVTR3aXJBTG5UcFZEWjM2Z3BZcTBFbzlNeThybm9UQ2tabUxnM0x1VDhtQVFIakpDcmNUdW91RU1YclpBczVBVmtqSEpaRlluMFlzekNzaGl0cU5BUzlrNDg4YW5RMzFKdQ?oc=5",
-      "matched_terms": [
-        "ai"
-      ],
-      "published": "2026-12-11T23:57:08+00:00",
-      "sentiment_label": "positive",
-      "sentiment_score": 0.16,
-      "source": "Moomoo",
-      "themes": [
-        "AI / semiconductors",
-        "macro risk"
-      ],
-      "ticker": "MARKET",
-      "title": "The Federal Reserve's aggressive tightening has \"drained\" Wall Street liquidity! U.S. stocks face a dual challenge of AI returns and financing costs. - Moomoo"
+      "title": "The Federal Reserve Just Crushed the Stock Market. Here's Why I'm Not Worried About 2027 - Nasdaq"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNR1BKcDktNU5UZExiWmJPM3Axbi1UOFduMjRURG10TXY4MXVSeTdTQ1QtRUVYSkJzTEhmMlBZeFhyLUN5OXROUGF6WUZhMENSOGszY0JjOTl5TzVhNDZrNFJkZDRlZVJfbk1HYlRhNjNaMG5VSGdIcnpNMlN0aEppdVA4SXJtR3FmVTZMZk1DRk45Vmd5dklzSllCcw?oc=5",
@@ -278,6 +264,48 @@
       ],
       "ticker": "MARKET",
       "title": "US stocks end near flat after rollercoaster sparked by latest Fed rate hike - AFP.com"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUkk0TU42TjlHQ3FGYTRodENfdmlWNjlaSXh3NUloN25yS3RpTDBYR2w5VWp2T2hKOWN6WjdaMy1QMjA3RmFHTlNHdWNqNk8zTHdvNmIxUUJnS0ZtSFV1enE1THE5MUwyUHhJTDVMWS1lcVRKcVNpZVBiUWd6bUFFZ3pIdkdKOUXSAYwBQVVfeXFMTlZPX1BlUWtHQzlsYzV5UGt2ZVoydFMxeDRwcTNFTUtpWGtJbGdleW9qbkdjX2R3ejVpa1hmai01NWJjZWx2NFFvTG1TNmpyOEhIMUxOY2dzRVFBWWRxWGdnQjd2YV9FcE1lX2VFNG4xeGdsSGhmYjJNT3E0OElQWjlFT3BQMGZwbTdaYmg?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-10T20:48:00+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "The Hill",
+      "themes": [
+        "rates / inflation",
+        "China / policy"
+      ],
+      "ticker": "MARKET",
+      "title": "Trump blames Fed\u2019s \u2018INSANE\u2019 rates policy for stock market slide - The Hill"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBnMGpqckJFa3BPenJfV1RGY3FFYjg0akExajZldkdwU1NPVGFfdFdhYmtReGVLWHQ0UmRVMm5pZWxtdC03VFRwNm03ajVnTHBSZUFhRmtkakplRnRyNE81OGpQZWhxTmd1R1BrLUVvVmhkTzlWeVE?oc=5",
+      "matched_terms": [
+        "falls"
+      ],
+      "published": "2026-12-14T09:35:00+00:00",
+      "sentiment_label": "negative",
+      "sentiment_score": -0.32,
+      "source": "BigGo Finance",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Federal Reserve Hikes Again by a Quarter Point; S&P 500 Falls 3.19% for the Week as Wall Street Fears a Repeat of the 2018 Christmas Crash - BigGo Finance"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNMEczUERLZ1NUMlh5QXl6aFBkX1kteWRsaDVBc3N0QllIcENvRzFGc0VTMlhrU2taYUtvd1lzYlZZWG9nZXRZV2J0ZFBwa0tIbnFyS251MTJOeUZtQldzMmlCbnR0WUZKS3AtVkdEUnZUb1pCa2tfUjR4RmZfV0hMcVVtbWtHdw?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-08T21:46:00+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "WSJ",
+      "themes": [
+        "rates / inflation"
+      ],
+      "ticker": "MARKET",
+      "title": "U.S. Stocks Up Ahead of Fed Decision - WSJ"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNRzd2U0FKNWt5NVZWNndVMmk4ald2NExYZHBlMW5zOEIxR3BfNzF2LTIzV1dLNFZuNnRLaTBiWVRiTVJyQktwY2g5V0NwblBEMDNTVEVKMVlEd09OVER1aG5FMUNNdXllcmFLaDYzSE1TbFU3S2RMa3c5d0YtclJPUXN5RzFweXBnUjZiNi12QnM4TXpZRXMwWlpELWV2UUdheVFFYTVDOE14Yi1ldFlKWkpSNVVUeHNUdXRiQU1oZTJiaGxsRGxua1NBWUVyaldsdVdFN1BWT2trQmVDX0dkSkhiS3c5UlVpSEptZkdfR1RGWEc5?oc=5",
@@ -295,43 +323,48 @@
       "title": "Stocks fall after Federal Reserve raises interest rates by a quarter point - WHAS11"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcEw4VE9ZMXVlTGJ0Y2VQZGZzQVZPQWRxc1puMUhTQUluNldqOU9rcGlpUHU5ZURzUmJvVk9kM3BfSkxHVzY2UnFxejRUME5MWmthdmVmajA2LUxteFNvZ0pqblhDalJGbHk3aHdZS3AwQjBWdWJlSTdOZGRoXzE1U2Eyd3dfeFRNWXpJSU9vRm5ZLW91bWJDRTEtdG9GdHlsemtvcC1PdzdBVlp3SmVrQjMzdDFna0tPU1gyMkloRTZCRnQyb1BOREpNNA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWUdDYUx3bXVldWNUQlpFOGllMUJMR3JpajVXVGJUT1A3Yk9IY2xFZDhWRXdrYl9FWGhVdUZ5eFpja1pmTUFPLXI5aWNvTEJHVTR3aXJBTG5UcFZEWjM2Z3BZcTBFbzlNeThybm9UQ2tabUxnM0x1VDhtQVFIakpDcmNUdW91RU1YclpBczVBVmtqSEpaRlluMFlzekNzaGl0cU5BUzlrNDg4YW5RMzFKdQ?oc=5",
+      "matched_terms": [
+        "ai"
+      ],
+      "published": "2026-12-11T23:47:38+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.16,
+      "source": "Moomoo",
+      "themes": [
+        "AI / semiconductors",
+        "macro risk"
+      ],
+      "ticker": "MARKET",
+      "title": "The Federal Reserve's aggressive tightening has \"drained\" Wall Street liquidity! U.S. stocks face a dual challenge of AI returns and financing costs. - Moomoo"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE14TWg3MEo4QVg1bVplbHlySWJzSFRLeFhLd1I3UFRHWXVSREV4YzNHTzhBak55dlJqV3JqNVpYeG5VQVlRYmlJcTlPcnNMaFpHYVE?oc=5",
       "matched_terms": [],
-      "published": "2026-12-11T13:47:45+00:00",
+      "published": "2026-12-14T11:56:50+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "CNBC",
+      "source": "Yahoo! Finance Canada",
       "themes": [
         "general market"
       ],
-      "ticker": "MARKET",
-      "title": "We're trimming our position in a stock that is in the Federal Reserve's crosshairs - CNBC"
+      "ticker": "SPY",
+      "title": "State Street SPDR Portfolio S&P 500 ETF (SPYM) Stock Price, News, Quote & History - Yahoo! Finance Canada"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPNmltaGpZcURSUk5wMU9wRDFVVW1uSlVSbUstTG5tdVFfOXgxb3REa0l1VTZIRHUxRC1CZHd3RTdLdlo5NmpCWm5vbGlKNkRlRHZPNlV4WjU1WU5ZOWhFTzJKc2VMTGxfVWRJVU9LXzAzQ1RJZWxYTUFQQXVfU1dXSE5Ga1U2OWdLNE1RRmFXTzFlZ1VNX2E4SnIzYzdneHU5RlVJMWxvS0ZDVkwwU0N3akxteGludGQtX1NwNDhmQU1mWTNPTUFRZWViRE1kSTZ3MDNUT2g5OWJfMjl0OTBrTzVBUWswS1ZxYTZEYktIQnhmV0FWQ3E4Nk5UR1R3Y21NTzk4?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-09T15:51:23+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "KXLY.com",
-      "themes": [
-        "rates / inflation"
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONFFzQ3U3RENMWTk3YkduQVJyMXRSUnloVGdVU2Z3SG15WF8yTVNPbFZtdkRsaV9qdEg5U1hick5KbE4wX2dJbUJvamlCTW9YOXFKN0ttN3dUOWwyLVk3R2ZkZkFFTjBPR3ZqSEZid2tETlVmWENMTU5BbmZSdzNYMWJ0b2dWNVNGWEV1MDNHQXFzUmwzOTkya0RiWnhzTVFmcTNr?oc=5",
+      "matched_terms": [
+        "beat"
       ],
-      "ticker": "MARKET",
-      "title": "US stocks drift as the countdown ticks toward the Federal Reserve's announcement on interest rates - KXLY.com"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5fZG5JQ2ROeEZ4YUMyS0tKLWdBNEVRSUV6UHNwQmdIeU5sb1VRWmloUGZXckkzNTY4MFc3TmhxNzFDcUhPNWJCc3ZfYm81X2UzTHo0WHcxU0dCZmJhcDlJVV90bnpuZ3NTdkFtZDZGazc4QTRGaHFNOHVTSTlwSFnSAYQBQVVfeXFMTUUxck9xSFdQdGkxSHVpRElGVmRYUVVXaXhDQlJMZ011bUM0TmJzTmVUcGdOYXRROE5mM1lZc3VCNU5Nejk2SWNDU3A4TmRWVEVDVGR1MXBYV0x4MnBqdEtDYkxfUk01WHN2XzdTV3VHVmcwRV8zd3B5LVNQa1k2OGZCajdO?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-09T17:04:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "The Hill",
+      "published": "2026-12-14T10:26:00+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.4,
+      "source": "Nasdaq",
       "themes": [
-        "rates / inflation"
+        "general market"
       ],
-      "ticker": "MARKET",
-      "title": "Stocks slightly in red ahead of Federal Reserve rates decision - The Hill"
+      "ticker": "SPY",
+      "title": "2 Vanguard Index Funds to Buy Now to Beat the S&P 500 in 2027, According to Wall Street - Nasdaq"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBWNHEtUXB4cGhnbWlSTlRFbmJBQTZHd3M1NEJkcVVjNmVKZVRCeVFoRmZ4NmxEelhzeXRrUHF6WVFBQnhqMTF4UjdPR2RVa0dFMkxvSm04VHIwMjBKX0hvZUV1dmdjbXJMbDVSMWxqQQ?oc=5",
@@ -347,168 +380,174 @@
       "title": "The Best S&P 500 ETFs to Buy - Morningstar"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQN2V4TnEtUjRyWENiMi0ySjh0Ykt1UWszUWZYRkluVDgxdWhQVTFGLWs2RGdVblRHQlFlWkNxSFlwdXpQT3RhYnkxNTF3bGEyWVpxdmxIeXJsTHo0czRCSFJVMDY5S09RU0dpVUo2eXBPdmoteEMtUXhSZTV6alBXRnhnT01DT0VGY1JrTFRpem9aaU1zd2VYNERWMkhuNkEzbmE3TWJn?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Mc05Ua1Zjb0I3UVNoSGlBZUV3TGlOZEZIaXc1Rm5hQ3ZyVDYtYlFDRzhPRWFwSUdEVFVtWW1oNm5jNERoUEljSVJKTEF1RDVG?oc=5",
       "matched_terms": [],
-      "published": "2026-12-11T10:04:00+00:00",
+      "published": "2026-12-12T09:28:20+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "Nasdaq",
+      "source": "Yahoo! Finance Canada",
       "themes": [
         "general market"
       ],
       "ticker": "SPY",
-      "title": "Prediction: This S&P 500 ETF Will Outperform the S&P 500 Over the Next Decade. Here's Why. - Nasdaq"
+      "title": "Vanguard S&P 500 ETF (VOO) Stock Price, News, Quote & History - Yahoo! Finance Canada"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONFlqQzhfclIyblpiNGpsb0tHLUV5Ykt6OFhhT1dCMVpmQV9GYVJzeGVadTlJckhybTdWNkRsUTBCbzAxbEVjUDFLNHE3d2RpdXhMS1pLNFZQZGpxVldIYUJQYi1aQkcxTXpoWXRjQmtKa1ZqeWxvWXhxcC1xLTlJazY1UW5hZENMVDJFOHRjUHVfQ0NXX1dVWFZqeFI?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPck04RlFsSy1hUkIyc2NKdEFXWlpGUjVMTVRkenktZE9ZaW9QZ29Gb2ExRXlYUF85d2VnSmI3YkMyektkb0dLamRCRUgtTkxoR3Q3MUlnbE9nUTZJdWtwQnZoWDI4RE5JZzFpNVhtcURpSFR5UlljdlNTUmxWc1BWZFFZWFdKcTNubk9NTTJ3cnR2Z0pzdW9fMUN0ZUVjak1PbGIxck4tZzN6bkp1b0pzX2Nzb3ZyUTVsd3dzdXRMdldjQ0FvWTg4U2RtOW1sbjJxMm42TjlRSXhrWVB1SmpqVEdEWnk5ajl5cGRUQ1hHSUN3MGM?oc=5",
       "matched_terms": [],
-      "published": "2026-12-11T19:33:20+00:00",
+      "published": "2026-12-14T00:28:43+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "Yahoo Finance",
+      "source": "The Globe and Mail",
       "themes": [
         "general market"
       ],
       "ticker": "SPY",
-      "title": "Goldman Sachs Sells a Four-Factor Stock ETF for 0.09%, About What SPY Charges for the Plain S&P 500 - Yahoo Finance"
+      "title": "If I Had Only $300 per Month to Invest in ETFs, This Is the Portfolio I'd Build - The Globe and Mail"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVGlfTE5OZDR6TDlUWFJTQ3VYMWd2clo1dUVRc2RoR2pwWFh2NmdCVUF4bGg1ZjE4cDNlU0FNWFpiRzhZeXBBNG1zcnVXb3FBN09Rd3gtZHQ0bUd3LXRqNFM5YWo2TU5hUThWZDZTMFg0TndNZkI5bXFVU0t5b3FLQkV6S3ZrZVZZZjJmUjB4a3U4V09nX3l4U3pUUGpoSEo0c2ZzRmoxVmVJT3NMN0FjY1k5cHhWOUFNdXZYR2Rn?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-11T17:20:01+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "The Motley Fool",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "SPY",
-      "title": "Can You Retire a Millionaire With Only S&P 500 Index Funds? Here's the Math. - The Motley Fool"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOTk1ZbXlIanhKZHhRQVRUdURoSW9JYVB1dlBoQm1SdGNQR1RlenNoV3Zuc3Jsc0JWM05CY3VvcGNHZTBhMUZDNTh3cjZ6VXFoT3lOZ0FySVZDaGhJZERmVW0zNG1YZ1d3WkZMWHBMYzJleXk5bXNUNV81QzhCRmZpTlVYMDVNRVhzMlZNTlZsRkJ2aV9pYkVVSGNYMEhQbUY4N1BSM2NjV09VVVNkR1NndE8zWVVlTXVaRkhhWXloWnhhck1SdjdIbTZrcWRLZi1hX0RoT0ZzU2wwZ3Ni?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-11T19:33:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "24/7 Wall St.",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "SPY",
-      "title": "Goldman Sachs Sells a Four-Factor Stock ETF for 0.09%, About What SPY Charges for the Plain S&P 500 - 24/7 Wall St."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVXpvY1ZsX1ZTd2I1ZjItQWZSV29Yclc1UHVKZ21tTWh0WUt0Y1BhZ294NEp2VmxPbkRUa1BlMU9KRXlHM190YjNURGlMOC01UXozaS1lX1hSVTdJUW9Ib0hWalFkSEtyYjFUVl9yRmhING9SRzhkUDdkd0tlWnN1WEFFTVNyQmM?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPclpNQlZrdUJ2NkZSUEhiUWV4V1lYNW1DSlRGSEl0eDl3bHZHbFBONkZKanJfYXVGdFhCOWpBT3lMbHExTTdmY3ZFZ2FWS25DcVd1S05mbDBRa0lrWGpaYURqTWpMRmhIZllCVmNpS205dWRVdlVZYmlMelpOdFNtODg3TmFPeXUz?oc=5",
       "matched_terms": [
-        "cut"
+        "ai"
       ],
-      "published": "2026-12-11T18:15:01+00:00",
-      "sentiment_label": "negative",
-      "sentiment_score": -0.32,
-      "source": "ETF.com",
+      "published": "2026-12-14T09:50:00+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.16,
+      "source": "Nasdaq",
       "themes": [
         "AI / semiconductors"
       ],
-      "ticker": "NVDA",
-      "title": "Nvidia Got Cut in Half. The S&P 500 Barely Flinched - ETF.com"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwOVFpQTBacEtRYlRMTWhJT0Ryb0pNNG9aXzVkLVBGTUF0cVNSRXIzS1lnZ0Y4UFI1cWUtM3JUbl9aT3p2RmYycnY2LTZuQS1XVDBGYzdCakl5b1BqcmNzQUtSN1k?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-01T08:00:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "NerdWallet",
-      "themes": [
-        "general market"
-      ],
       "ticker": "SPY",
-      "title": "The Top S&P 500 ETFs for December 2026: IVV, VOO, SPY and SPYM - NerdWallet"
+      "title": "3 Vanguard ETFs to Buy in 2027 Even if the AI Bubble Bursts - Nasdaq"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQc1Z0S1RrbUxIeWdfcUhGNVdWOE1PQVJLRS1WdXNoX3RiOENxSVdFRGhKQW9OUFVLV1BBbTFXOGZlZnZiVXlIZGNZOXNweTZaN1llNW0yRXg1eHhaY2lSa3ZGNzM5ME44YnhfS0NpU3pUY05hR0M3WlpNVDBZOEoyVmNFZWxfWTR5QkJSbXN2UGxnSHNUVVdKaGg2STd2MmhQNHZ1WjlDRUNjRUlHRTE0M014TXdFZw?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-11T09:44:01+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "The Motley Fool",
-      "themes": [
-        "general market"
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMzVyVVBlemdkRnBWMjZyYVZQY3NGQWV3TW9GS240bVBkUmJFcTBlbnY5UTV0dDdrbk5JVFFCMzljVkZmbDZmTmNmTmw1RHNxeUVNSTNaNWtkVVBzaF8wRmt0TUtKVmpCaDNwY2ZtaVF1RFlXaFpseTNYU1VVVXJOREhDSUZHMWVtYlFuUGlSdEZwVHZfSXpmTWk4T2FfVVZ3?oc=5",
+      "matched_terms": [
+        "raises"
       ],
-      "ticker": "SPY",
-      "title": "Prediction: This S&P 500 ETF Will Outperform the S&P 500 Over the Next Decade. Here's Why. - The Motley Fool"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSGt0U0VHX1dOU1BaTDdzUlowU1pFNFRiNzEwY0hQRmYyeVA3eHc4OUZPVVlnTmw0MzFaVkM1aF83Q00yWFdOU18tX0syR2tKVnMwYk9KYmRaemZkVHpqSWt0QndOSlg1UWdGUEdRRTZnUUE1WjJjeS1VaUZwUWJ1S3Z5ZFFWeGUzTkFJRzhpekNXVWtCWjlya2l4ZGI0Sy1qa19QOVBJRmluV3I3eFBZSklBZ0psUEk?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-09T03:21:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "The Motley Fool",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "AAPL",
-      "title": "Prediction: 2 Stocks That Will Be Worth More Than Apple by the End of 2027 - The Motley Fool"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeHhFUHIzWFR4dnlUbzRzeGQtU2dRUndzV1FCa1FoT0dKcmZ6SkRORmZyc0tRdDRFb0lIUEV1amhPTWJZOGZuRkRvZ0Y2SXdDdC11R0JWUmZEbUhWSHhPTUlzbVpid3Z4OTRRNHpzUEpjclI0SmE0bWdBbDBlWGgxX1JUeEw2c1hVRkRhQ0RDNXg2Y3A3c1BtWEhqWHVETEhfTEZISUJPUG9rNWtDRXRsUERZVzVSRHA0bTJr?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-10T17:17:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "24/7 Wall St.",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "AAPL",
-      "title": "$10,000 in Apple Stock vs. $10,000 in Alphabet: Which Could Be Worth More by 2030? - 24/7 Wall St."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQNTV6SnRCb2NvaTZVR0lwZjIxZ1FNY3Z0aGpOSlIyejRiNkNtVUphd2RnM1k0bkNCb01MS3FwNTRwaFp0U2o3LUNEekVZclY4c29fd2ViNF9GY2xhRVE3MFJVTk9SREMxSEdyazRMUU5iTjA3RXFwUXA3X2ZMcDNOMUhHSXQzNi1MV1oxamxXNDc3UlRDelZ6Wm00emUzbzBZQ1E?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-11T00:20:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
+      "published": "2026-12-14T13:16:19+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.32,
       "source": "Yahoo Finance",
       "themes": [
         "general market"
       ],
       "ticker": "AAPL",
-      "title": "Warren Buffett's Favorite Tech Stock Was Apple. Here's What Berkshire's $76 Billion Stake Says Heading Into 2027. - Yahoo Finance"
+      "title": "Apple Stock Could Outperform Again In 2027 Despite Smartphone Market Pressure, Citi Says \u2014 Raises AAPL Price Target - Yahoo Finance"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZlo2WnNYX3dQS3dmVkxfN2dDbFBORkFpU3V2V1lmRnNVanhoSnlMOF9rejNteDNCY2VoYVQ2NkNjRzJMN0t1Mm44UmNvcXZGVkdjcU5mdmFTbjV1dTdWTUtpNHhHakpueWZVeWhHeGo5dlh3dnl4bFRERmppOU1BMEVvRFZjV0ZiRFR3a1l4Tm51dnJSYzFSZl80dXdDNURGb0hmeVZQbndHdjFmS2NwaWstTWE5TE1YLXpQZEUtV3FuRGI0QW1FbGJzQU8?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8yMGI5RU9kdUNLbEtXNE5rVDE1RTZnY1BDcVhlZGtkSFNlaUdXSzdWSnozX0hlNVFTQXYtLXBqMkNXdl9SblhmV2lwVWtNWkhDaDVkLWowMGtQTHF3NkgydU9ZTG1HRXZEQUR6N0VR?oc=5",
       "matched_terms": [],
-      "published": "2026-12-11T21:03:00+00:00",
+      "published": "2026-12-14T05:07:01+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "Investor's Business Daily",
+      "source": "BeInCrypto",
       "themes": [
         "general market"
       ],
       "ticker": "AAPL",
-      "title": "Funds Sink Their Teeth Into Apple, But The Big Gusher Is Here - Investor's Business Daily"
+      "title": "Why Wall Street Sees Just 1.3% Upside in Apple's Largest-Ever Product Cycle - BeInCrypto"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNSEtnR3dJVXYwalkycnJuTUNXNHFkcnJ5ajFxZ29nbXJqQWlPNEl2NS1ZZnNmZDdSRlJiTUZpNTlrUEE0bFVkTWZjSTRXa2dYcmhWSlJISVlMekFfWVU0VzZWR25HQ0loMnVqdURlQXJZNzhjbUpieVFzRm14eHJ3MWVfWkxSN05yN0ttTmZEUURjOGE3eHp1WDNWWGc2V2ExTS16Sk91UUNVc1IzV3A4NGFfX0txNmh6RXoyUzIxQTFPUzREMmpCamp2Qm5IUnNzazNLbGdXLTU1RzEzMGhnZmFkV1BlQWl3b2k2VU8tdzVOUF9WMGtoOHlvUWlKV2g2OUtrbzF4M1VrOTZaeFZsZklDV3BBekpGSHc?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-12T20:30:03+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Barchart.com",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "AAPL",
+      "title": "Warren Buffett Called Apple \u2018a Better Business Than Any We Own,\u2019 Then Sold 75% of It. Here\u2019s What That Sale Cost Berkshire as AAPL Stock Hits $5 Trillion. - Barchart.com"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUm9ZZGMwWmphVUNDaElOd3lZRjFOa0t2VkdMNlFaVGdubzVERzZGQU9yV1lkb0dvWjNjNllBb2ZlZmU3M3VLRFhQbmRNaFZjWTlNRzFYQVVzN2RSTTdfV1ZpZFBHTHYxMVZSZXZLOTd1Rk4xWlFibk1jUDJZRnNZanluQUcyRnlzbXdnd09ZWWZ6djk1bUNEemZwSWJ2a3dVSlc4NVJvNUJvdE9kcDFEaUp0NlJNbUk?oc=5",
+      "matched_terms": [
+        "ai"
+      ],
+      "published": "2026-12-13T12:00:08+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.16,
+      "source": "Benzinga",
+      "themes": [
+        "AI / semiconductors"
+      ],
+      "ticker": "AAPL",
+      "title": "Apple Weekly Recap: AI Apps, Chip Competition, Insider Buying And Rising Short Interest - Apple (NASDAQ:A - Benzinga"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNemZXWEs2U0VITC1mVmpzNFJTQWJjaXdoMXhtaEs1Zkowd1VqcjNjZTdIUVVLNVhUMkhDZ0thS0UxT082N3RoRGhDZ1U5ZTNtcDQwellwYkpMWGo2TWQ0czVvVDZqZXFwX0xHQVRPUEdPUlBJbFJYRlZXOWxYWWkxeHdNMjFGS0xxTzljVWg1emp1RVdxc1dwMWlLQ2tfcVJvN09CSjFLbGlRdG5ZZnFoLVdBeGE3TEF4QjZLc3R0WWVTTnNmRTRLQVlabzVqc3c?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-12T12:37:32+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "TIKR.com",
+      "themes": [
+        "earnings"
+      ],
+      "ticker": "AAPL",
+      "title": "Bad News: Memory Prices Are \u201cUp About 350% in a Year,\u201d per CNBC. Apple\u2019s CFO Pins Most of Its Margin Pressure on It - TIKR.com"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPWWpwaENfWEdPQXZYZFpzTi1aWVI5WWN0dW5TZEl5ZFdsdzJxMkNfTi1qUWVDejNVRnhYOU5LU25LdXNTS0lkNzFtNFJiZUpQMVVmV2MtQ3BjTGFGT3doS0djcmVsOE92djF3Q1VGYW5qdG5ydW0zQUZhd3h1ODdOTzRnYnRNUGREWEE?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-11T04:05:56+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "FourWeekMBA",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "AAPL",
+      "title": "Berkshire Ranks Apple 1st of 27 Stocks; Alphabet Is 3rd - FourWeekMBA"
     }
   ],
-  "generated_at": "2026-12-12T02:59:46.406928+00:00",
+  "generated_at": "2026-12-14T13:42:58.049867+00:00",
   "market": "us",
   "mode": "real",
   "summary": {
     "ai_layer": {
-      "analysis": "```json\n{\n  \"sentiment\": \"cautious\",\n  \"risks\": [\n    \"Elevated volatility in tech and AI-related sectors due to uncertainty around AI capex slowdown and regulatory developments.\",\n    \"Potential for further declines in bank stocks, given the bear market status of several major institutions.\",\n    \"Rising 10-Year Treasury yields may pressure equity valuations and increase borrowing costs.\",\n    \"Mixed signals from market liquidity and positioning suggest potential for abrupt shifts in market direction.\"\n  ],\n  \"watchlist\": [\n    \"Nasdaq Composite (tech sector performance and AI-related stocks)\",\n    \"S&P 500 (overall market direction and rate sensitivity)\",\n    \"10-Year Treasury Yield (impact on equity valuations and bond equity rotation)\",\n    \"Major bank stocks (continued weakness or stabilization)\",\n    \"AI-capex related sectors (semiconductors, cloud infrastructure, etc.)\"\n  ],\n  \"research-note-conflicts\": [\n    \"Private research overlay is empty, so no direct conflicts with public information signs.\",\n    \"Public information signs are informational only and do not override portfolio constraints or rule-based posture.\"\n  ],\n  \"recommended_posture\": \"balanced\",\n  \"rationale\": \"The current market environment is characterized by mixed signals, with some sectors showing resilience (e.g., Nasdaq) while others face headwinds (e.g., banking). Rising Treasury yields and liquidity concerns suggest a cautious approach is warranted. Given the rule-based posture of 'balanced,' the portfolio should remain diversified, avoiding overexposure to any single sector or asset class. Investors should monitor developments in AI capex, regulatory actions, and Fed policy closely, as these factors could influence near-term market sentiment and volatility.\"\n}\n```",
+      "analysis": "```json\n{\n  \"sentiment\": \"cautiously neutral\",\n  \"risks\": [\n    \"Central bank policy uncertainty from recent regulatory and FOMC-related announcements\",\n    \"Elevating 10-Year Treasury yields may pressure equity valuations and increase borrowing costs\",\n    \"Mixed macroeconomic commentary raises questions about the sustainability of current market trends\",\n    \"Potential volatility from AI sector positioning and broader tech sector dynamics\",\n    \"Long-term concerns about market structure and liquidity, as highlighted by historical data analysis\"\n  ],\n  \"watchlist\": [\n    \"10-Year Treasury Yield (FRED)\",\n    \"AI sector performance and positioning\",\n    \"FOMC policy statements and economic projections\",\n    \"Market liquidity indicators and trading volume trends\",\n    \"SPY support levels and broader equity market sentiment\"\n  ],\n  \"research-note-conflicts\": [\n    \"No private research notes provided to assess conflicts or overlays\",\n    \"Public commentary from Lance Roberts / RIA raises questions but does not provide actionable signals for portfolio allocation\"\n  ],\n  \"recommended_posture\": \"balanced\",\n  \"rationale\": \"The current market environment is shaped by a mix of central bank policy developments, mixed macroeconomic commentary, and technical indicators suggesting potential volatility. While there are no immediate signals for aggressive action, the combination of rising yields, liquidity concerns, and uncertainty around AI sector dynamics warrants a cautious, balanced posture. Portfolio allocations should remain aligned with the benchmark (SPY) and subject to ongoing monitoring of key risk factors and liquidity conditions.\"\n}\n```",
       "model": "qwen3:14b",
       "note": "LLM output is a research overlay and should not override rule, risk, and price evidence by itself.",
-      "prompt_template": "You are a cautious portfolio research agent. Use the headlines, market-regime facts, private research notes and public information signs when present, and rule-based portfolio constraints to explain market sentiment and produce a conditional, non-execution investment posture. Do not promise returns. Return JSON with sentiment, risks, watchlist, research-note conflicts, and recommended posture. Public information signs have zero decision weight: use them to explain and form questions, never to override price, allocation, or risk rules.\n\nBenchmark: SPY\nRule engine posture: balanced\nNews score: 0.008\nPrivate research overlay status: empty\nPrivate research notes: []\nPublic information signs: [{'title': 'Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve issues FOMC statement', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': '10-Year Treasury Yield', 'source': 'FRED / Federal Reserve Bank of St. Louis', 'signal': 'rising', 'why_it_matters': 'Long-term yields affect equity valuation, borrowing costs, and the relative appeal of bonds versus stocks. Latest change: +0.01 percentage points.', 'decision_use': 'information_only'}, {'title': 'Hyperscaler Free Cash Flow Is Nearing A Bottom. Now What?', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules.', 'decision_use': 'information_only'}, {'title': 'Stock Market Liquidity Is Draining. 36 Years Of Data.', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules.', 'decision_use': 'information_only'}, {'title': 'Santa Rally 2026: The Setup Is There. The Timing Isn\u2019t Yet.', 'source': 'Lance Roberts / RIA', 'signal': 'constructive', 'why_it_matters': \"Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity.\", 'decision_use': 'information_only'}, {'title': 'AI Capex Slowdown Risk: Is Your Portfolio Priced For It?', 'source': 'Lance Roberts / RIA', 'signal': 'cautionary', 'why_it_matters': 'Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights.', 'decision_use': 'information_only'}]\nHeadlines: ['Nasdaq jumps 1% Friday as tech stocks rally, but index notches losing week - CNBC', 'Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil - Reuters', \"Bank stocks are crashing. 8 of America's biggest banks are now in a bear market. - Yahoo Finance\", 'Stock Market News Dec. 11, 2026: Nasdaq bounces 1% as major indexes clinch another weekly loss - MarketWatch', 'How the Fed just crushed the stock market - Yahoo Finance', 'Stocks Plunge, Bonds Rally as AI Concerns Mount: Markets Wrap - Bloomberg', '2027 US Stock Market Outlook: The Year AI Makes It or Breaks It - Morningstar', \"Prediction: A Stock Market Crash Is Coming in 2027. Here's What Investors Should Do, According to History. - The Motley Fool\", \"Stock Market Outlook: Why a Violent End to 2026 Could Lead to a Solid 2027 - Barron's\", 'S&P 500 Forecast: SPX falls as AI worries weigh ahead of Fed rate decisions. - www.stonex.com']",
+      "prompt_template": "You are a cautious portfolio research agent. Use the headlines, market-regime facts, private research notes and public information signs when present, and rule-based portfolio constraints to explain market sentiment and produce a conditional, non-execution investment posture. Do not promise returns. Return JSON with sentiment, risks, watchlist, research-note conflicts, and recommended posture. Public information signs have zero decision weight: use them to explain and form questions, never to override price, allocation, or risk rules.\n\nBenchmark: SPY\nRule engine posture: balanced\nNews score: 0.020\nPrivate research overlay status: empty\nPrivate research notes: []\nPublic information signs: [{'title': 'Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve issues FOMC statement', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': '10-Year Treasury Yield', 'source': 'FRED / Federal Reserve Bank of St. Louis', 'signal': 'rising', 'why_it_matters': 'Long-term yields affect equity valuation, borrowing costs, and the relative appeal of bonds versus stocks. Latest change: +0.01 percentage points.', 'decision_use': 'information_only'}, {'title': 'Future Stock Market Returns Won\u2019t Look Like The Past', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights.', 'decision_use': 'information_only'}, {'title': 'This Fed Rate Hike May Be A Policy Mistake', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': \"Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity.\", 'decision_use': 'information_only'}, {'title': 'Hyperscaler Free Cash Flow Is Nearing A Bottom. Now What?', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules.', 'decision_use': 'information_only'}, {'title': 'Stock Market Liquidity Is Draining. 36 Years Of Data.', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules.', 'decision_use': 'information_only'}]\nHeadlines: ['Stock market today: Dow, S&P 500, Nasdaq futures waver with AI trade in focus - Yahoo Finance', 'Stock futures rise following a losing week for traders: Live updates - CNBC', 'US Stock Futures Rise as Fragile Recovery Holds: Markets Wrap - Bloomberg', 'US stock futures muted as AI stocks steady after selloff - Reuters', 'Stock Market Today: Dow Jones, S&P 500 Futures Rise as Trump Hints at Renewed US Offensive Against Iran - Benzinga', 'Stock market today: Dow, S&P 500, Nasdaq post weekly losses after volatile sell-off - Yahoo Finance', 'Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil - Reuters', 'If a Stock Market Crash Is Coming in 2027, Here Is the Best Move Investors Can Make Right Now, According to Warren Buffett. - The Motley Fool', 'S&P 500, Nasdaq, Dow Forecast: Wall Street Rebound Falters\u2014Critical Support Tests Ahead - www.stonex.com', 'The S&P 500 Outlook 2027: Recessionary Bear Market With The AI Bubble Burst (SPY) - Seeking Alpha']",
       "provider": "ollama",
       "status": "llm_generated"
     },
     "article_count": 36,
-    "confidence": 0.8011666666666667,
+    "confidence": 0.803,
     "forecast_bias": "neutral",
     "information_signs": {
       "commentary_signs": [
+        {
+          "category": "market commentary",
+          "decision_use": "information_only",
+          "portfolio_weight": 0.0,
+          "published": "2026-12-14T09:26:07+00:00",
+          "signal": "mixed",
+          "source": "Lance Roberts / RIA",
+          "source_tier": "commentary",
+          "title": "Future Stock Market Returns Won\u2019t Look Like The Past",
+          "unit": null,
+          "url": "https://realinvestmentadvice.com/resources/blog/future-stock-market-returns-why-the-next-decade-wont-look-like-the-last/",
+          "value": null,
+          "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
+        },
+        {
+          "category": "market commentary",
+          "decision_use": "information_only",
+          "portfolio_weight": 0.0,
+          "published": "2026-12-12T09:44:20+00:00",
+          "signal": "mixed",
+          "source": "Lance Roberts / RIA",
+          "source_tier": "commentary",
+          "title": "This Fed Rate Hike May Be A Policy Mistake",
+          "unit": null,
+          "url": "https://realinvestmentadvice.com/resources/blog/this-fed-rate-hike-may-be-a-policy-mistake/",
+          "value": null,
+          "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
+        },
         {
           "category": "market commentary",
           "decision_use": "information_only",
@@ -550,41 +589,13 @@
           "url": "https://realinvestmentadvice.com/resources/blog/santa-rally-2026-the-setup-is-there-the-timing-isnt-yet/",
           "value": null,
           "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
-        },
-        {
-          "category": "market commentary",
-          "decision_use": "information_only",
-          "portfolio_weight": 0.0,
-          "published": "2026-12-04T09:21:51+00:00",
-          "signal": "cautionary",
-          "source": "Lance Roberts / RIA",
-          "source_tier": "commentary",
-          "title": "AI Capex Slowdown Risk: Is Your Portfolio Priced For It?",
-          "unit": null,
-          "url": "https://realinvestmentadvice.com/resources/blog/ai-capex-slowdown-risk-is-your-portfolio-priced-for-it/",
-          "value": null,
-          "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
-        },
-        {
-          "category": "market commentary",
-          "decision_use": "information_only",
-          "portfolio_weight": 0.0,
-          "published": "2026-11-30T09:14:51+00:00",
-          "signal": "cautionary",
-          "source": "Lance Roberts / RIA",
-          "source_tier": "commentary",
-          "title": "Enron Vs. Nvidia. How Much Risk Is Already Priced In?",
-          "unit": null,
-          "url": "https://realinvestmentadvice.com/resources/blog/enron-vs-nvidia-how-much-risk-is-already-priced-in/",
-          "value": null,
-          "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
         }
       ],
       "decision_policy": {
         "portfolio_weight": 0.0,
         "rule": "Information signs may explain conditions and create review questions, but they do not change target weights, trade instructions, or risk limits. Any future influence must be explicit, bounded, and recorded with a reason."
       },
-      "generated_at": "2026-12-12T02:59:08.613913+00:00",
+      "generated_at": "2026-12-14T13:42:46.632036+00:00",
       "market": "us",
       "primary_signs": [
         {
@@ -719,7 +730,7 @@
       "source_status": [
         {
           "item_count": 5,
-          "latest_published": "2026-12-11T09:38:00+00:00",
+          "latest_published": "2026-12-14T09:26:07+00:00",
           "source": "Lance Roberts / RIA",
           "status": "ok",
           "url": "https://realinvestmentadvice.com/feed/"
@@ -743,15 +754,15 @@
     },
     "investment_posture": "balanced",
     "label": "neutral",
-    "negative_count": 3,
-    "neutral_count": 29,
-    "overall_score": 0.007777777777777782,
-    "positive_count": 4,
+    "negative_count": 4,
+    "neutral_count": 22,
+    "overall_score": 0.02,
+    "positive_count": 10,
     "rationale": "News and price evidence are mixed or not strong enough for a directional overlay.",
     "recommended_action": "follow target weights and rule-based trims/adds; do not override price evidence with headlines alone",
     "research_overlay": {
       "decision_use": "No private research overlay was applied.",
-      "generated_at": "2026-12-12T02:59:07.050058+00:00",
+      "generated_at": "2026-12-14T13:42:45.100826+00:00",
       "note": "No supported research notes were found in the configured directory.",
       "note_count": 0,
       "notes": [],
@@ -764,57 +775,48 @@
     "source_mode": "rss",
     "top_themes": [
       {
-        "count": 25,
+        "count": 21,
         "theme": "general market"
       },
       {
         "count": 7,
-        "theme": "rates / inflation"
-      },
-      {
-        "count": 5,
         "theme": "AI / semiconductors"
       },
       {
-        "count": 2,
+        "count": 6,
+        "theme": "rates / inflation"
+      },
+      {
+        "count": 4,
         "theme": "earnings"
       },
       {
         "count": 1,
-        "theme": "macro risk"
+        "theme": "China / policy"
       }
     ]
   },
   "ticker_sentiment": [
     {
-      "article_count": 1,
-      "label": "negative",
-      "score": -0.32,
-      "ticker": "NVDA",
-      "top_headlines": [
-        "Nvidia Got Cut in Half. The S&P 500 Barely Flinched - ETF.com"
-      ]
-    },
-    {
       "article_count": 7,
       "label": "neutral",
-      "score": 0.0,
+      "score": 0.10285714285714286,
       "ticker": "SPY",
       "top_headlines": [
-        "The Best S&P 500 ETFs to Buy - Morningstar",
-        "Prediction: This S&P 500 ETF Will Outperform the S&P 500 Over the Next Decade. Here's Why. - Nasdaq",
-        "Goldman Sachs Sells a Four-Factor Stock ETF for 0.09%, About What SPY Charges for the Plain S&P 500 - Yahoo Finance"
+        "The S&P 500 Outlook 2027: Recessionary Bear Market With The AI Bubble Burst (SPY) - Seeking Alpha",
+        "State Street SPDR Portfolio S&P 500 ETF (SPYM) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+        "2 Vanguard Index Funds to Buy Now to Beat the S&P 500 in 2027, According to Wall Street - Nasdaq"
       ]
     },
     {
-      "article_count": 4,
+      "article_count": 6,
       "label": "neutral",
-      "score": 0.0,
+      "score": 0.08,
       "ticker": "AAPL",
       "top_headlines": [
-        "Prediction: 2 Stocks That Will Be Worth More Than Apple by the End of 2027 - The Motley Fool",
-        "$10,000 in Apple Stock vs. $10,000 in Alphabet: Which Could Be Worth More by 2030? - 24/7 Wall St.",
-        "Warren Buffett's Favorite Tech Stock Was Apple. Here's What Berkshire's $76 Billion Stake Says Heading Into 2027. - Yahoo Finance"
+        "Apple Stock Could Outperform Again In 2027 Despite Smartphone Market Pressure, Citi Says \u2014 Raises AAPL Price Target - Yahoo Finance",
+        "Why Wall Street Sees Just 1.3% Upside in Apple's Largest-Ever Product Cycle - BeInCrypto",
+        "Warren Buffett Called Apple \u2018a Better Business Than Any We Own,\u2019 Then Sold 75% of It. Here\u2019s What That Sale Cost Berkshire as AAPL Stock Hits $5 Trillion. - Barchart.com"
       ]
     }
   ]
