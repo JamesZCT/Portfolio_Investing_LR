@@ -1,8 +1,8 @@
 {
   "config_name": "example_config.yaml",
-  "days_since_price": 1,
+  "days_since_price": 0,
   "forecast_bias": "fragile",
-  "generated_at": "2026-12-15T13:41:28.479476+00:00",
+  "generated_at": "2026-12-15T22:37:56.399549+00:00",
   "information_sign_count": 14,
   "information_signs_status": "available",
   "investment_posture": "defensive",
@@ -23,15 +23,15 @@
     "private_research": "empty",
     "public_information_signs": "available",
     "rss_news": "ok",
-    "sec_fundamentals": "available"
+    "sec_fundamentals": "partial"
   },
-  "price_as_of": "2026-12-14",
-  "quote_latest_as_of": "2026-12-14",
+  "price_as_of": "2026-12-15",
+  "quote_latest_as_of": "2026-12-15",
   "research_overlay_note_count": 0,
   "research_overlay_status": "empty",
-  "sec_research_failed_count": 0,
-  "sec_research_status": "available",
-  "sec_researched_count": 15,
+  "sec_research_failed_count": 1,
+  "sec_research_status": "partial",
+  "sec_researched_count": 14,
   "sentiment_label": "neutral",
   "stale_price": false
 }
