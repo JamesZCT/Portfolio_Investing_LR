@@ -5,7 +5,7 @@
       "decision_use": "information_only",
       "portfolio_weight": 0.0,
       "published": "2026-12-14T09:26:07+00:00",
-      "signal": "mixed",
+      "signal": "constructive",
       "source": "Lance Roberts / RIA",
       "source_tier": "commentary",
       "title": "Future Stock Market Returns Won\u2019t Look Like The Past",
@@ -68,16 +68,72 @@
       "unit": null,
       "url": "https://realinvestmentadvice.com/resources/blog/santa-rally-2026-the-setup-is-there-the-timing-isnt-yet/",
       "value": null,
-      "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
+      "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
     }
   ],
   "decision_policy": {
     "portfolio_weight": 0.0,
     "rule": "Information signs may explain conditions and create review questions, but they do not change target weights, trade instructions, or risk limits. Any future influence must be explicit, bounded, and recorded with a reason."
   },
-  "generated_at": "2026-12-16T22:36:23.632205+00:00",
+  "generated_at": "2026-12-17T13:38:43.146754+00:00",
   "market": "hk",
   "primary_signs": [
+    {
+      "category": "monetary policy / regulation",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
+      "published": "2026-12-11T16:00:00+00:00",
+      "signal": "event",
+      "source": "Federal Reserve",
+      "source_tier": "primary",
+      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "unit": null,
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+      "value": null,
+      "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
+    },
+    {
+      "category": "monetary policy / regulation",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
+      "published": "2026-12-10T16:45:00+00:00",
+      "signal": "event",
+      "source": "Federal Reserve",
+      "source_tier": "primary",
+      "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+      "unit": null,
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+      "value": null,
+      "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
+    },
+    {
+      "category": "monetary policy / regulation",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
+      "published": "2026-12-09T19:00:00+00:00",
+      "signal": "event",
+      "source": "Federal Reserve",
+      "source_tier": "primary",
+      "title": "Federal Reserve issues FOMC statement",
+      "unit": null,
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "value": null,
+      "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
+    },
+    {
+      "category": "monetary policy / regulation",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
+      "published": "2026-12-09T19:00:00+00:00",
+      "signal": "event",
+      "source": "Federal Reserve",
+      "source_tier": "primary",
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "unit": null,
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "value": null,
+      "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
+    },
     {
       "category": "rates / financial conditions",
       "decision_use": "information_only",
@@ -149,7 +205,7 @@
       "why_it_matters": "The yield-curve shape is a macro context indicator for expected growth and policy, not a market-timing rule."
     }
   ],
-  "sign_count": 10,
+  "sign_count": 14,
   "source_mode": "public_information_only",
   "source_status": [
     {
@@ -160,9 +216,10 @@
       "url": "https://realinvestmentadvice.com/feed/"
     },
     {
-      "detail": "HTTP Error 404: Not Found",
+      "item_count": 4,
+      "latest_published": "2026-12-11T16:00:00+00:00",
       "source": "Federal Reserve",
-      "status": "unavailable",
+      "status": "ok",
       "url": "https://www.federalreserve.gov/feeds/press_all.xml"
     },
     {
@@ -173,5 +230,5 @@
       "url": "https://fred.stlouisfed.org/"
     }
   ],
-  "status": "partial"
+  "status": "available"
 }
