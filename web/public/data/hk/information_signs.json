@@ -75,7 +75,7 @@
     "portfolio_weight": 0.0,
     "rule": "Information signs may explain conditions and create review questions, but they do not change target weights, trade instructions, or risk limits. Any future influence must be explicit, bounded, and recorded with a reason."
   },
-  "generated_at": "2026-12-18T13:41:52.980653+00:00",
+  "generated_at": "2026-12-18T22:37:04.052481+00:00",
   "market": "hk",
   "primary_signs": [
     {
@@ -133,9 +133,23 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
       "value": null,
       "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
+    },
+    {
+      "category": "labor market",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
+      "published": "2026-11-01",
+      "signal": "falling",
+      "source": "FRED / Federal Reserve Bank of St. Louis",
+      "source_tier": "primary",
+      "title": "US Unemployment Rate",
+      "unit": "%",
+      "url": "https://fred.stlouisfed.org/series/UNRATE",
+      "value": 4.0,
+      "why_it_matters": "Labor-market cooling can affect earnings, consumer demand, recession risk, and the path of policy rates. Latest change: -0.10 percentage points."
     }
   ],
-  "sign_count": 9,
+  "sign_count": 10,
   "source_mode": "public_information_only",
   "source_status": [
     {
@@ -156,12 +170,11 @@
       "failed_series": [
         "DGS10",
         "DGS2",
-        "UNRATE",
         "CPIAUCSL"
       ],
-      "item_count": 0,
+      "item_count": 1,
       "source": "FRED",
-      "status": "unavailable",
+      "status": "partial",
       "url": "https://fred.stlouisfed.org/"
     }
   ],
