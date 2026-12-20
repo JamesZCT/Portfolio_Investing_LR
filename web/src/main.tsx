@@ -61,8 +61,10 @@ import {
   IS_STATIC_DATA_MODE
 } from "./api";
 import { ArchitectureExplorer } from "./ArchitectureExplorer";
+import { MarketRuleChart } from "./MarketRuleChart";
 import { MarketTimingPanel } from "./MarketTimingPanel";
 import "./styles.css";
+import "./marketRuleChart.css";
 
 type MarketProfileInfo = {
   label: string;
@@ -599,7 +601,6 @@ function App() {
   const [history, setHistory] = useState<HistoryPayload | null>(null);
   const [marketOpportunities, setMarketOpportunities] = useState<MarketOpportunitiesPayload | null>(null);
   const [researchPositions, setResearchPositions] = useState<Record<string, number>>({});
-  const [hoverCandle, setHoverCandle] = useState<OhlcPoint | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -626,7 +627,6 @@ function App() {
         setMarketOpportunities(opportunitiesPayload);
         setHistoricalValidation(validationPayload);
         applyResearchPositions(bootstrap.dashboard.positions);
-        setHoverCandle(null);
         return;
       }
 
@@ -655,7 +655,6 @@ function App() {
       setMarketOpportunities(opportunitiesPayload);
       setHistoricalValidation(validationPayload);
       applyResearchPositions(dash.positions);
-      setHoverCandle(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -739,7 +738,20 @@ function App() {
 
           <RunHealthPanel health={health} history={history} sentiment={sentiment} />
 
-          <section className="portfolio-comparison-row">
+          <section id="market-rules" className="portfolio-comparison-row">
+            <Panel title={tr("Market Chart & Rules", "市场 K 线与规则")} icon={<Activity size={18} />} className="wide-panel">
+              <MarketRuleChart
+                key={dashboard.universe.benchmark + ":" + dashboard.mode}
+                rows={ohlc}
+                ticker={dashboard.universe.benchmark}
+                mode={dashboard.mode}
+                timing={dashboard.market_timing}
+                language={language}
+              />
+            </Panel>
+          </section>
+
+          <section id="market-timing" className="portfolio-comparison-row">
             <Panel title={tr("DCA & Tactical Market Timing", "定投与战术择时")} icon={<TrendingUp size={18} />} className="wide-panel">
               {dashboard.market_timing ? (
                 <MarketTimingPanel payload={dashboard.market_timing} language={language} />
@@ -840,10 +852,6 @@ function App() {
 
             <Panel title={tr("Latest Market Data", "最新市场数据")} icon={<Activity size={18} />}>
               <QuotesTable quotes={quotes} market={market} />
-            </Panel>
-
-            <Panel title={`${tickerLabel(dashboard.universe.benchmark, market)} ${tr("K-Line", "K 线")}`} icon={<Activity size={18} />} className="wide-panel">
-              <CandlestickChart rows={ohlc} hover={hoverCandle} setHover={setHoverCandle} />
             </Panel>
 
             <Panel title={tr("Allocation Pie", "配置比例")} icon={<Gauge size={18} />}>
@@ -1238,69 +1246,6 @@ function BenchmarkArea({ points }: { points: Array<{ date: string; value: number
           <Area dataKey="value" name={tr("Close", "收盘")} type="monotone" stroke="#1f6f5b" fill="url(#benchmarkGradient)" strokeWidth={2.5} />
         </AreaChart>
       </ResponsiveContainer>
-    </div>
-  );
-}
-
-function CandlestickChart({
-  rows,
-  hover,
-  setHover
-}: {
-  rows: OhlcPoint[];
-  hover: OhlcPoint | null;
-  setHover: (row: OhlcPoint | null) => void;
-}) {
-  const { tr } = useI18n();
-  const visible = rows.slice(-120);
-  if (visible.length < 2) return <EmptyState label={tr("No OHLC data available.", "暂无开高低收数据。")}/>;
-
-  const width = 720;
-  const height = 260;
-  const pad = 16;
-  const lows = visible.map((row) => row.low);
-  const highs = visible.map((row) => row.high);
-  const min = Math.min(...lows);
-  const max = Math.max(...highs);
-  const range = Math.max(0.001, max - min);
-  const candleWidth = Math.max(2, (width - pad * 2) / visible.length * 0.55);
-  const y = (value: number) => height - pad - ((value - min) / range) * (height - pad * 2);
-
-  return (
-    <div className="kline-wrap">
-      <div className="kline-meta">
-        {hover ? (
-          <>
-            <strong>{hover.date}</strong>
-            <span>O {money(hover.open)}</span>
-            <span>H {money(hover.high)}</span>
-            <span>L {money(hover.low)}</span>
-            <span>C {money(hover.close)}</span>
-          </>
-        ) : (
-          <span>{tr("Hover over candles for OHLC detail", "将鼠标移到 K 线上查看开高低收详情")}</span>
-        )}
-      </div>
-      <svg className="kline-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={tr("Candlestick chart", "K 线图")}>
-        {visible.map((row, index) => {
-          const x = pad + (index / Math.max(1, visible.length - 1)) * (width - pad * 2);
-          const up = row.close >= row.open;
-          const bodyTop = y(Math.max(row.open, row.close));
-          const bodyHeight = Math.max(1.5, Math.abs(y(row.open) - y(row.close)));
-          return (
-            <g
-              key={`${row.date}-${index}`}
-              onMouseEnter={() => setHover(row)}
-              onMouseLeave={() => setHover(null)}
-              className={up ? "candle up" : "candle down"}
-            >
-              <line x1={x} x2={x} y1={y(row.high)} y2={y(row.low)} />
-              <rect x={x - candleWidth / 2} y={bodyTop} width={candleWidth} height={bodyHeight} rx={1} />
-              <rect className="hitbox" x={x - candleWidth} y={0} width={candleWidth * 2} height={height} />
-            </g>
-          );
-        })}
-      </svg>
     </div>
   );
 }

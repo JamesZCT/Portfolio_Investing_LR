@@ -105,7 +105,7 @@ function TimingCard({ row, language }: { row: MarketTimingRow; language: Languag
   );
 }
 
-function actionLabel(value: string, language: Language) {
+export function actionLabel(value: string, language: Language) {
   const labels = ACTIONS[value] ?? [value.replaceAll("_", " "), value.replaceAll("_", " ")];
   return labels[language === "zh" ? 1 : 0];
 }
@@ -115,7 +115,7 @@ function regimeLabel(value: string, language: Language) {
   return labels[language === "zh" ? 1 : 0];
 }
 
-function localizeHeadline(value: string, language: Language) {
+export function localizeHeadline(value: string, language: Language) {
   if (language === "en") return value;
   const headlines: Record<string, string> = {
     "Reduce tactical risk; keep long-term contributions tied to the written plan": "降低战术风险；长期投入仍按书面计划执行",
