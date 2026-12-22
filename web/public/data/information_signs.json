@@ -4,6 +4,34 @@
       "category": "market commentary",
       "decision_use": "information_only",
       "portfolio_weight": 0.0,
+      "published": "2026-12-21T09:38:39+00:00",
+      "signal": "mixed",
+      "source": "Lance Roberts / RIA",
+      "source_tier": "commentary",
+      "title": "Do Dividend Stocks Protect You When Liquidity Drains?",
+      "unit": null,
+      "url": "https://realinvestmentadvice.com/resources/blog/do-dividend-stocks-protect-you-when-liquidity-drains/",
+      "value": null,
+      "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
+    },
+    {
+      "category": "market commentary",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
+      "published": "2026-12-19T09:44:00+00:00",
+      "signal": "cautionary",
+      "source": "Lance Roberts / RIA",
+      "source_tier": "commentary",
+      "title": "The Market Correction Is Pricing A Slowdown, Not A Recession",
+      "unit": null,
+      "url": "https://realinvestmentadvice.com/resources/blog/the-market-correction-is-pricing-a-slowdown-not-a-recession/",
+      "value": null,
+      "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
+    },
+    {
+      "category": "market commentary",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
       "published": "2026-12-18T09:03:00+00:00",
       "signal": "mixed",
       "source": "Lance Roberts / RIA",
@@ -41,43 +69,29 @@
       "url": "https://realinvestmentadvice.com/resources/blog/this-fed-rate-hike-may-be-a-policy-mistake/",
       "value": null,
       "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
-    },
-    {
-      "category": "market commentary",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-11T09:38:00+00:00",
-      "signal": "mixed",
-      "source": "Lance Roberts / RIA",
-      "source_tier": "commentary",
-      "title": "Hyperscaler Free Cash Flow Is Nearing A Bottom. Now What?",
-      "unit": null,
-      "url": "https://realinvestmentadvice.com/resources/blog/hyperscaler-free-cash-flow-is-nearing-a-bottom-now-what/",
-      "value": null,
-      "why_it_matters": "Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules."
-    },
-    {
-      "category": "market commentary",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-07T09:44:00+00:00",
-      "signal": "mixed",
-      "source": "Lance Roberts / RIA",
-      "source_tier": "commentary",
-      "title": "Stock Market Liquidity Is Draining. 36 Years Of Data.",
-      "unit": null,
-      "url": "https://realinvestmentadvice.com/resources/blog/stock-market-liquidity-is-draining-what-does-it-mean/",
-      "value": null,
-      "why_it_matters": "Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules."
     }
   ],
   "decision_policy": {
     "portfolio_weight": 0.0,
     "rule": "Information signs may explain conditions and create review questions, but they do not change target weights, trade instructions, or risk limits. Any future influence must be explicit, bounded, and recorded with a reason."
   },
-  "generated_at": "2026-12-18T22:36:20.390304+00:00",
+  "generated_at": "2026-12-22T05:32:54.493822+00:00",
   "market": "us",
   "primary_signs": [
+    {
+      "category": "monetary policy / regulation",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
+      "published": "2026-12-21T21:00:00+00:00",
+      "signal": "event",
+      "source": "Federal Reserve",
+      "source_tier": "primary",
+      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement ta",
+      "unit": null,
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "value": null,
+      "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
+    },
     {
       "category": "monetary policy / regulation",
       "decision_use": "information_only",
@@ -119,102 +133,35 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
       "value": null,
       "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
-    },
-    {
-      "category": "monetary policy / regulation",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-11T16:00:00+00:00",
-      "signal": "event",
-      "source": "Federal Reserve",
-      "source_tier": "primary",
-      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-      "unit": null,
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
-      "value": null,
-      "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
-    },
-    {
-      "category": "rates / financial conditions",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-17",
-      "signal": "rising",
-      "source": "FRED / Federal Reserve Bank of St. Louis",
-      "source_tier": "primary",
-      "title": "10-Year Treasury Yield",
-      "unit": "%",
-      "url": "https://fred.stlouisfed.org/series/DGS10",
-      "value": 4.99,
-      "why_it_matters": "Long-term yields affect equity valuation, borrowing costs, and the relative appeal of bonds versus stocks. Latest change: +0.09 percentage points."
-    },
-    {
-      "category": "rates / policy expectations",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-17",
-      "signal": "rising",
-      "source": "FRED / Federal Reserve Bank of St. Louis",
-      "source_tier": "primary",
-      "title": "2-Year Treasury Yield",
-      "unit": "%",
-      "url": "https://fred.stlouisfed.org/series/DGS2",
-      "value": 4.81,
-      "why_it_matters": "The 2-year yield is sensitive to expected Federal Reserve policy and near-term financial conditions. Latest change: +0.10 percentage points."
-    },
-    {
-      "category": "labor market",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-11-01",
-      "signal": "falling",
-      "source": "FRED / Federal Reserve Bank of St. Louis",
-      "source_tier": "primary",
-      "title": "US Unemployment Rate",
-      "unit": "%",
-      "url": "https://fred.stlouisfed.org/series/UNRATE",
-      "value": 4.0,
-      "why_it_matters": "Labor-market cooling can affect earnings, consumer demand, recession risk, and the path of policy rates. Latest change: -0.10 percentage points."
-    },
-    {
-      "category": "rates / growth expectations",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-17",
-      "signal": "positive",
-      "source": "FRED / U.S. Treasury",
-      "source_tier": "primary",
-      "title": "10Y minus 2Y Treasury Curve",
-      "unit": "percentage points",
-      "url": "https://fred.stlouisfed.org/graph/?g=1K7YE",
-      "value": 0.18,
-      "why_it_matters": "The yield-curve shape is a macro context indicator for expected growth and policy, not a market-timing rule."
     }
   ],
-  "sign_count": 13,
+  "sign_count": 9,
   "source_mode": "public_information_only",
   "source_status": [
     {
       "item_count": 5,
-      "latest_published": "2026-12-18T09:03:00+00:00",
+      "latest_published": "2026-12-21T09:38:39+00:00",
       "source": "Lance Roberts / RIA",
       "status": "ok",
       "url": "https://realinvestmentadvice.com/feed/"
     },
     {
       "item_count": 4,
-      "latest_published": "2026-12-17T20:30:00+00:00",
+      "latest_published": "2026-12-21T21:00:00+00:00",
       "source": "Federal Reserve",
       "status": "ok",
       "url": "https://www.federalreserve.gov/feeds/press_all.xml"
     },
     {
       "failed_series": [
+        "DGS10",
+        "DGS2",
+        "UNRATE",
         "CPIAUCSL"
       ],
-      "item_count": 4,
+      "item_count": 0,
       "source": "FRED",
-      "status": "partial",
+      "status": "unavailable",
       "url": "https://fred.stlouisfed.org/"
     }
   ],
