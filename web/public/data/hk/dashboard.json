@@ -1100,7 +1100,7 @@
     },
     {
       "date": "2026-12-22",
-      "value": 22.459999084472656
+      "value": 22.440000534057617
     }
   ],
   "execution_results": [
@@ -1110,7 +1110,7 @@
       "status": "simulated",
       "target_weight_delta": 0.29270000000000007,
       "ticker": "CASH",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1118,7 +1118,7 @@
       "status": "simulated",
       "target_weight_delta": -0.05280000000000001,
       "ticker": "0700.HK",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1126,7 +1126,7 @@
       "status": "simulated",
       "target_weight_delta": -0.05,
       "ticker": "3690.HK",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1134,7 +1134,7 @@
       "status": "simulated",
       "target_weight_delta": -0.046200000000000005,
       "ticker": "9988.HK",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1142,7 +1142,7 @@
       "status": "simulated",
       "target_weight_delta": -0.0297,
       "ticker": "0388.HK",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1150,7 +1150,7 @@
       "status": "simulated",
       "target_weight_delta": -0.0297,
       "ticker": "1299.HK",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1158,7 +1158,7 @@
       "status": "simulated",
       "target_weight_delta": -0.026400000000000003,
       "ticker": "0005.HK",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1166,7 +1166,7 @@
       "status": "simulated",
       "target_weight_delta": -0.026400000000000003,
       "ticker": "1810.HK",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1174,7 +1174,7 @@
       "status": "simulated",
       "target_weight_delta": -0.012,
       "ticker": "0823.HK",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1182,7 +1182,7 @@
       "status": "simulated",
       "target_weight_delta": -0.012,
       "ticker": "0939.HK",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     },
     {
       "message": "sandbox only; no brokerage order was placed",
@@ -1190,19 +1190,19 @@
       "status": "simulated",
       "target_weight_delta": -0.0075,
       "ticker": "0001.HK",
-      "timestamp": "2026-12-22T05:33:40"
+      "timestamp": "2026-12-22T13:43:38"
     }
   ],
   "lookback_days": 900,
   "market_regime": {
     "benchmark": "2800.HK",
-    "drawdown": -0.17727168370252155,
-    "momentum": -0.028906014775000877,
-    "price": 22.459999084472656,
-    "realized_vol": 0.13722987079799345,
-    "trend_ma": 24.48455991744995,
+    "drawdown": -0.17800424712113405,
+    "momentum": -0.02977068408991146,
+    "price": 22.440000534057617,
+    "realized_vol": 0.13629994507756132,
+    "trend_ma": 24.484459924697877,
     "trend_state": "bearish",
-    "z": -1.1584713326114018
+    "z": -1.1814477498498985
   },
   "market_timing": {
     "as_of": "2026-12-22",
@@ -1244,29 +1244,29 @@
           "sessions_ago": 52
         },
         "dca_action": "continue_core_dca",
-        "distance_ma200_pct": -8.27,
-        "distance_ma50_pct": -3.42,
+        "distance_ma200_pct": -8.35,
+        "distance_ma50_pct": -3.5,
         "evidence": [
           "Price is below the 50-day average and below the 200-day average.",
           "50-day slope over 20 sessions: -3.4%; 200-day slope: -1.4%.",
-          "RSI(14): 44.2; weekly MACD is below its signal line.",
+          "RSI(14): 43.7; weekly MACD is below its signal line.",
           "Most recent death cross occurred on 2026-10-07.",
           "Sector ETF breadth: 11% above 50-day and 11% above 200-day averages."
         ],
         "headline": "Reduce tactical risk; keep long-term contributions tied to the written plan",
-        "ma200": 24.4846,
+        "ma200": 24.4845,
         "ma200_slope_20d_pct": -1.45,
-        "ma50": 23.2544,
-        "ma50_slope_20d_pct": -3.41,
-        "price": 22.46,
+        "ma50": 23.254,
+        "ma50_slope_20d_pct": -3.42,
+        "price": 22.44,
         "recent_50dma_touch": false,
         "regime": "risk_off",
-        "rsi14": 44.2,
+        "rsi14": 43.7,
         "tactical_action": "reduce_tactical",
         "ticker": "2800.HK",
-        "weekly_macd": -0.6494,
+        "weekly_macd": -0.651,
         "weekly_macd_positive": false,
-        "weekly_macd_signal": -0.4704
+        "weekly_macd_signal": -0.4707
       }
     ],
     "status": "available",
@@ -1304,17 +1304,17 @@
           "basis_en": "Trailing in-sample daily returns; review with walk-forward validation.",
           "basis_zh": "\u57fa\u4e8e\u5386\u53f2\u6837\u672c\u5185\u65e5\u6536\u76ca\uff1b\u8fd8\u9700\u7ed3\u5408\u6eda\u52a8\u6837\u672c\u5916\u9a8c\u8bc1\u3002",
           "end_date": "2026-12-22",
-          "observations": 609,
-          "start_date": "2024-07-05"
+          "observations": 608,
+          "start_date": "2024-07-08"
         },
         "fallback_reason": null,
         "id": "defensive",
         "metrics": {
-          "annualized_return": 0.1581282872097578,
-          "annualized_volatility": 0.17518903955776732,
+          "annualized_return": 0.16302795141017196,
+          "annualized_volatility": 0.1751558939519586,
           "estimated_transaction_cost": 0.0007,
-          "max_drawdown": -0.15263631152131885,
-          "sharpe_ratio": 0.9026151841971606,
+          "max_drawdown": -0.15263633893187534,
+          "sharpe_ratio": 0.930759152500383,
           "turnover": 0.7
         },
         "missing_assets": [],
@@ -1329,7 +1329,7 @@
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.46749999999997766,
+            "delta_weight": 0.4674999999999767,
             "group": "BroadMarket",
             "priority": 1,
             "reason_en": "Increase toward the constrained Defensive solution; minimize expected tail loss (cvar).",
@@ -1340,7 +1340,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.46749999999997766,
+            "target_weight": 0.4674999999999767,
             "ticker": "2800.HK"
           },
           {
@@ -1491,7 +1491,7 @@
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.04750000000000741,
+            "delta_weight": 0.04750000000000772,
             "group": "Banks",
             "priority": 10,
             "reason_en": "Increase toward the constrained Defensive solution; minimize expected tail loss (cvar).",
@@ -1502,14 +1502,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.1275000000000074,
+            "target_weight": 0.12750000000000772,
             "ticker": "0005.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.04750000000000708,
+            "delta_weight": 0.04750000000000744,
             "group": "Property",
             "priority": 11,
             "reason_en": "Increase toward the constrained Defensive solution; minimize expected tail loss (cvar).",
@@ -1520,14 +1520,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.12750000000000708,
+            "target_weight": 0.12750000000000744,
             "ticker": "0823.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.09,
-            "delta_weight": 0.03750000000000778,
+            "delta_weight": 0.03750000000000808,
             "group": "Insurance",
             "priority": 12,
             "reason_en": "Increase toward the constrained Defensive solution; minimize expected tail loss (cvar).",
@@ -1538,7 +1538,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.12750000000000777,
+            "target_weight": 0.12750000000000808,
             "ticker": "1299.HK"
           }
         ],
@@ -1568,18 +1568,18 @@
           "basis_en": "Trailing in-sample daily returns; review with walk-forward validation.",
           "basis_zh": "\u57fa\u4e8e\u5386\u53f2\u6837\u672c\u5185\u65e5\u6536\u76ca\uff1b\u8fd8\u9700\u7ed3\u5408\u6eda\u52a8\u6837\u672c\u5916\u9a8c\u8bc1\u3002",
           "end_date": "2026-12-22",
-          "observations": 609,
-          "start_date": "2024-07-05"
+          "observations": 608,
+          "start_date": "2024-07-08"
         },
         "fallback_reason": null,
         "id": "balanced",
         "metrics": {
-          "annualized_return": 0.19819998399723643,
-          "annualized_volatility": 0.2015621098234851,
-          "estimated_transaction_cost": 0.00027612959033395225,
-          "max_drawdown": -0.16795464776795366,
-          "sharpe_ratio": 0.983319653534124,
-          "turnover": 0.2761295903339523
+          "annualized_return": 0.2040248839807097,
+          "annualized_volatility": 0.20144880504174043,
+          "estimated_transaction_cost": 0.00027649221214174523,
+          "max_drawdown": -0.16789191452832974,
+          "sharpe_ratio": 1.012787759840201,
+          "turnover": 0.27649221214174524
         },
         "missing_assets": [],
         "name_en": "Balanced",
@@ -1593,7 +1593,7 @@
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.16,
-            "delta_weight": -0.08881794044408114,
+            "delta_weight": -0.08891234431812235,
             "group": "Technology",
             "priority": 1,
             "reason_en": "Reduce concentration so the Technology exposure fits the Balanced risk budget.",
@@ -1604,14 +1604,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.07118205955591886,
+            "target_weight": 0.07108765568187765,
             "ticker": "0700.HK"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.14,
-            "delta_weight": -0.0886761044755543,
+            "delta_weight": -0.0887684203299107,
             "group": "Ecommerce",
             "priority": 2,
             "reason_en": "Reduce concentration so the Ecommerce exposure fits the Balanced risk budget.",
@@ -1622,14 +1622,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.05132389552444572,
+            "target_weight": 0.051231579670089324,
             "ticker": "9988.HK"
           },
           {
             "action": "ADD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 0.08315353992708988,
+            "delta_weight": 0.08310415844482717,
             "group": "BroadMarket",
             "priority": 3,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1640,14 +1640,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.08315353992708988,
+            "target_weight": 0.08310415844482717,
             "ticker": "2800.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.062499918485994135,
+            "delta_weight": 0.06249994245290243,
             "group": "Property",
             "priority": 4,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1658,14 +1658,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.14249991848599414,
+            "target_weight": 0.14249994245290243,
             "ticker": "0823.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.05,
-            "delta_weight": 0.05198957297757015,
+            "delta_weight": 0.051913333012726576,
             "group": "Conglomerates",
             "priority": 5,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1676,14 +1676,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.10198957297757015,
+            "target_weight": 0.10191333301272658,
             "ticker": "0001.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.047189465275804296,
+            "delta_weight": 0.04765253114623978,
             "group": "Banks",
             "priority": 6,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1694,14 +1694,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.1271894652758043,
+            "target_weight": 0.12765253114623978,
             "ticker": "0939.HK"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.1,
-            "delta_weight": -0.0459822846559146,
+            "delta_weight": -0.04608124375364943,
             "group": "ConsumerServices",
             "priority": 7,
             "reason_en": "Reduce concentration so the ConsumerServices exposure fits the Balanced risk budget.",
@@ -1712,14 +1712,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.05401771534408541,
+            "target_weight": 0.05391875624635058,
             "ticker": "3690.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.03129709366749375,
+            "delta_weight": 0.03132224708504927,
             "group": "Banks",
             "priority": 8,
             "reason_en": "Increase toward the constrained Balanced solution; spread risk contributions across assets.",
@@ -1730,14 +1730,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.11129709366749375,
+            "target_weight": 0.11132224708504927,
             "ticker": "0005.HK"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.09,
-            "delta_weight": -0.02062942334264084,
+            "delta_weight": -0.020644125057084517,
             "group": "Exchanges",
             "priority": 9,
             "reason_en": "Reduce concentration so the Exchanges exposure fits the Balanced risk budget.",
@@ -1748,14 +1748,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.06937057665735916,
+            "target_weight": 0.06935587494291548,
             "ticker": "0388.HK"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": -0.02005735908327594,
+            "delta_weight": -0.02011624331170403,
             "group": "Technology",
             "priority": 10,
             "reason_en": "Reduce concentration so the Technology exposure fits the Balanced risk budget.",
@@ -1766,14 +1766,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.05994264091672406,
+            "target_weight": 0.05988375668829597,
             "ticker": "1810.HK"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.09,
-            "delta_weight": -0.011966478332485556,
+            "delta_weight": -0.011969835371274273,
             "group": "Insurance",
             "priority": 11,
             "reason_en": "Reduce concentration so the Insurance exposure fits the Balanced risk budget.",
@@ -1784,7 +1784,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.07803352166751444,
+            "target_weight": 0.07803016462872572,
             "ticker": "1299.HK"
           },
           {
@@ -1832,18 +1832,18 @@
           "basis_en": "Trailing in-sample daily returns; review with walk-forward validation.",
           "basis_zh": "\u57fa\u4e8e\u5386\u53f2\u6837\u672c\u5185\u65e5\u6536\u76ca\uff1b\u8fd8\u9700\u7ed3\u5408\u6eda\u52a8\u6837\u672c\u5916\u9a8c\u8bc1\u3002",
           "end_date": "2026-12-22",
-          "observations": 609,
-          "start_date": "2024-07-05"
+          "observations": 608,
+          "start_date": "2024-07-08"
         },
         "fallback_reason": null,
         "id": "aggressive",
         "metrics": {
-          "annualized_return": 0.25946827246248744,
-          "annualized_volatility": 0.1966553748237254,
-          "estimated_transaction_cost": 0.00042999998614856653,
-          "max_drawdown": -0.1709034990005357,
-          "sharpe_ratio": 1.3194059541727003,
-          "turnover": 0.42999998614856655
+          "annualized_return": 0.26668987239422465,
+          "annualized_volatility": 0.19623354392640444,
+          "estimated_transaction_cost": 0.00042999996580661575,
+          "max_drawdown": -0.17058507006335144,
+          "sharpe_ratio": 1.359043245400716,
+          "turnover": 0.42999996580661576
         },
         "missing_assets": [],
         "name_en": "Aggressive",
@@ -1857,7 +1857,7 @@
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.16,
-            "delta_weight": -0.1599999951239821,
+            "delta_weight": -0.15999998804726812,
             "group": "Technology",
             "priority": 1,
             "reason_en": "Reduce concentration so the Technology exposure fits the Aggressive risk budget.",
@@ -1868,14 +1868,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 4.87601788718173e-09,
+            "target_weight": 1.1952731891229531e-08,
             "ticker": "0700.HK"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.14,
-            "delta_weight": -0.13999999289336712,
+            "delta_weight": -0.139999982486306,
             "group": "Ecommerce",
             "priority": 2,
             "reason_en": "Reduce concentration so the Ecommerce exposure fits the Aggressive risk budget.",
@@ -1886,14 +1886,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 7.10663289447629e-09,
+            "target_weight": 1.7513694032464184e-08,
             "ticker": "9988.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.05,
-            "delta_weight": 0.10679999434888147,
+            "delta_weight": 0.10679998494644437,
             "group": "Conglomerates",
             "priority": 3,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
@@ -1904,14 +1904,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.15679999434888148,
+            "target_weight": 0.15679998494644437,
             "ticker": "0001.HK"
           },
           {
             "action": "TRIM",
             "asset_type": "stock",
             "current_weight": 0.1,
-            "delta_weight": -0.09999999813121728,
+            "delta_weight": -0.09999999527304174,
             "group": "ConsumerServices",
             "priority": 4,
             "reason_en": "Reduce concentration so the ConsumerServices exposure fits the Aggressive risk budget.",
@@ -1922,14 +1922,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 1.8687827309770535e-09,
+            "target_weight": 4.726958265866441e-09,
             "ticker": "3690.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.07679999640435127,
+            "delta_weight": 0.07679999175277362,
             "group": "Banks",
             "priority": 5,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
@@ -1940,14 +1940,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.15679999640435127,
+            "target_weight": 0.15679999175277362,
             "ticker": "0939.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.07679999530759073,
+            "delta_weight": 0.07679998850489071,
             "group": "Banks",
             "priority": 6,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
@@ -1958,14 +1958,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.15679999530759073,
+            "target_weight": 0.1567999885048907,
             "ticker": "0005.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.08,
-            "delta_weight": 0.07679999232457514,
+            "delta_weight": 0.0767999787781473,
             "group": "Property",
             "priority": 7,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
@@ -1976,14 +1976,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.15679999232457514,
+            "target_weight": 0.1567999787781473,
             "ticker": "0823.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
             "current_weight": 0.09,
-            "delta_weight": 0.0667999369206892,
+            "delta_weight": 0.06679972890973923,
             "group": "Exchanges",
             "priority": 8,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
@@ -1994,7 +1994,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.1567999369206892,
+            "target_weight": 0.15679972890973923,
             "ticker": "0388.HK"
           },
           {
@@ -2018,9 +2018,9 @@
           {
             "action": "ADD",
             "asset_type": "stock",
-            "current_weight": 0.08,
-            "delta_weight": 0.015183452951103266,
-            "group": "Technology",
+            "current_weight": 0.09,
+            "delta_weight": 0.015955250639249186,
+            "group": "Insurance",
             "priority": 10,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
             "reason_zh": "\u63d0\u9ad8\u81f3\u53d7\u7ea6\u675f\u7684\u8fdb\u53d6\u578b\u76ee\u6807\uff1b\u6700\u5927\u5316\u6bcf\u5355\u4f4d\u6ce2\u52a8\u7387\u7684\u4f30\u8ba1\u6536\u76ca\u3002",
@@ -2030,15 +2030,15 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.09518345295110327,
-            "ticker": "1810.HK"
+            "target_weight": 0.10595525063924918,
+            "ticker": "1299.HK"
           },
           {
             "action": "ADD",
             "asset_type": "stock",
-            "current_weight": 0.09,
-            "delta_weight": 0.010816572504022737,
-            "group": "Insurance",
+            "current_weight": 0.08,
+            "delta_weight": 0.010044945216924756,
+            "group": "Technology",
             "priority": 11,
             "reason_en": "Increase toward the constrained Aggressive solution; maximize estimated return per unit of volatility.",
             "reason_zh": "\u63d0\u9ad8\u81f3\u53d7\u7ea6\u675f\u7684\u8fdb\u53d6\u578b\u76ee\u6807\uff1b\u6700\u5927\u5316\u6bcf\u5355\u4f4d\u6ce2\u52a8\u7387\u7684\u4f30\u8ba1\u6536\u76ca\u3002",
@@ -2048,14 +2048,14 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 0.10081657250402273,
-            "ticker": "1299.HK"
+            "target_weight": 0.09004494521692476,
+            "ticker": "1810.HK"
           },
           {
             "action": "HOLD",
             "asset_type": "fund",
             "current_weight": 0.0,
-            "delta_weight": 4.5387352723854816e-08,
+            "delta_weight": 9.705844651179774e-08,
             "group": "BroadMarket",
             "priority": 12,
             "reason_en": "Current weight is already close to the constrained target.",
@@ -2066,7 +2066,7 @@
               "POSITION_CAP",
               "TRANSACTION_COST_REVIEW"
             ],
-            "target_weight": 4.5387352723854816e-08,
+            "target_weight": 9.705844651179774e-08,
             "ticker": "2800.HK"
           }
         ],
@@ -2261,172 +2261,172 @@
   "risk_predictions": [
     {
       "features": {
-        "drawdown_252": -0.4454299028125378,
-        "ma_gap": -0.2111224118195888,
-        "ret_126": -0.19076490233591858,
-        "ret_21": 0.008720930232558155,
-        "ret_252": -0.4301252236422862,
-        "ret_63": -0.23162091383926875,
-        "vol_21": 0.25758975423508684,
-        "vol_63": 0.3264814874943725,
-        "z_60": -1.0476678955438146
+        "drawdown_252": -0.44926553638147915,
+        "ma_gap": -0.21655723870816324,
+        "ret_126": -0.19636190318668145,
+        "ret_21": 0.0017442037892896334,
+        "ret_252": -0.43406671063081337,
+        "ret_63": -0.23693533780748777,
+        "vol_21": 0.260986262077345,
+        "vol_63": 0.3270101331725219,
+        "z_60": -1.1163215450958746
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.3346655647168587,
+      "risk_probability": 0.3309033011465144,
       "ticker": "0700.HK"
     },
     {
       "features": {
-        "drawdown_252": -0.5251161079336921,
-        "ma_gap": -0.26393711586038915,
-        "ret_126": -0.1720321751672116,
-        "ret_21": -0.009030704063100248,
-        "ret_252": -0.4653319095642271,
-        "ret_63": -0.28310103777041984,
-        "vol_21": 0.3468904900850482,
-        "vol_63": 0.42990378567513987,
-        "z_60": -1.2368960653493615
+        "drawdown_252": -0.5297322506894191,
+        "ma_gap": -0.2710659902051812,
+        "ret_126": -0.18008049548388205,
+        "ret_21": -0.01866349180976945,
+        "ret_252": -0.4705291888857982,
+        "ret_63": -0.2900697052834087,
+        "vol_21": 0.35651322052477075,
+        "vol_63": 0.43212075292210067,
+        "z_60": -1.3139763180996045
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.4484529418787826,
+      "risk_probability": 0.44239480306084433,
       "ticker": "9988.HK"
     },
     {
       "features": {
-        "drawdown_252": -0.35438264858497737,
-        "ma_gap": -0.12085937458230389,
-        "ret_126": 0.011070110701107083,
-        "ret_21": 0.031626482317212545,
-        "ret_252": -0.3310546974680618,
-        "ret_63": -0.06420761125940255,
-        "vol_21": 0.4963346949254863,
-        "vol_63": 0.44335935152235845,
-        "z_60": -0.5380958154348541
+        "drawdown_252": -0.3557964235900307,
+        "ma_gap": -0.1227760757063755,
+        "ret_126": 0.008856066038687826,
+        "ret_21": 0.029367423244443636,
+        "ret_252": -0.3325195560973949,
+        "ret_63": -0.06625681251804427,
+        "vol_21": 0.4970582193704083,
+        "vol_63": 0.44357874675531167,
+        "z_60": -0.5763378410164448
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.25891797402342,
+      "risk_probability": 0.25853420372671637,
       "ticker": "3690.HK"
     },
     {
       "features": {
         "drawdown_252": -0.19291942660062422,
-        "ma_gap": -0.06719383317073435,
+        "ma_gap": -0.06719383270747226,
         "ret_126": -0.020324341150417036,
         "ret_21": -0.031756736136771546,
-        "ret_252": -0.07083578000576818,
+        "ret_252": -0.07083568807542773,
         "ret_63": -0.06032784884093234,
-        "vol_21": 0.2477493147766342,
-        "vol_63": 0.2646404387616751,
-        "z_60": -0.6691207256604011
+        "vol_21": 0.24774931477663464,
+        "vol_63": 0.26464043876167415,
+        "z_60": -0.6691207256603775
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.1278244022186859,
+      "risk_probability": 0.1278062018817565,
       "ticker": "1299.HK"
     },
     {
       "features": {
-        "drawdown_252": -0.17459542717433407,
-        "ma_gap": -0.08480640787787719,
-        "ret_126": -0.027730296606056637,
-        "ret_21": 0.009106466313638872,
-        "ret_252": -0.0874944968680641,
-        "ret_63": -0.1077000212640098,
-        "vol_21": 0.1957925135517263,
-        "vol_63": 0.19667688157353191,
-        "z_60": -1.3511243433360833
+        "drawdown_252": -0.17738876126097325,
+        "ma_gap": -0.08788941580584364,
+        "ret_126": -0.031020582822968823,
+        "ret_21": 0.005691519734599471,
+        "ret_252": -0.09058253331446475,
+        "ret_63": -0.110719679606893,
+        "vol_21": 0.19540928100036484,
+        "vol_63": 0.196398752627625,
+        "z_60": -1.4505707432399468
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.1291923732599012,
+      "risk_probability": 0.12832651507900295,
       "ticker": "0388.HK"
     },
     {
       "features": {
         "drawdown_252": -0.27823255073335895,
-        "ma_gap": -0.16117089290680375,
-        "ret_126": -0.17976536781299823,
+        "ma_gap": -0.16117088535832091,
+        "ret_126": -0.17976545272516486,
         "ret_21": -0.06712966178942725,
         "ret_252": 0.07044503711693673,
         "ret_63": -0.24062633907216957,
-        "vol_21": 0.21002766006064558,
-        "vol_63": 0.2949159683236144,
-        "z_60": -1.5367923727406212
+        "vol_21": 0.21002766006064472,
+        "vol_63": 0.2949159683236141,
+        "z_60": -1.5367923727405133
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.23587481522224238,
+      "risk_probability": 0.23575283837684374,
       "ticker": "0005.HK"
     },
     {
       "features": {
-        "drawdown_252": -0.020743544108061673,
-        "ma_gap": 0.15537724380631057,
-        "ret_126": 0.2686835636682463,
-        "ret_21": 0.014399498841667802,
-        "ret_252": 0.4098329642586862,
-        "ret_63": 0.07321287865829551,
-        "vol_21": 0.2045460188623346,
-        "vol_63": 0.18821493276055776,
-        "z_60": 1.1454353401613777
+        "drawdown_252": -0.01882723853248147,
+        "ma_gap": 0.15762511320524664,
+        "ret_126": 0.27116624874229056,
+        "ret_21": 0.016384575788365385,
+        "ret_252": 0.4125918643954076,
+        "ret_63": 0.0753130474248973,
+        "vol_21": 0.20629524782349806,
+        "vol_63": 0.18883355220378972,
+        "z_60": 1.210155042330047
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.07458299358772992,
+      "risk_probability": 0.0749179279366634,
       "ticker": "0939.HK"
     },
     {
       "features": {
-        "drawdown_252": -0.41395792618688465,
-        "ma_gap": -0.12359709481856629,
-        "ret_126": 0.06794431339267826,
-        "ret_21": -0.10901162609369319,
-        "ret_252": -0.42923647624969075,
-        "ret_63": -0.09852942022072786,
-        "vol_21": 0.38225828056717365,
-        "vol_63": 0.48509823989216294,
-        "z_60": -0.9322343247600838
+        "drawdown_252": -0.4153919934209237,
+        "ma_gap": -0.12573231131146434,
+        "ret_126": 0.06533101305802824,
+        "ret_21": -0.11119190851712935,
+        "ret_252": -0.4306331562908853,
+        "ret_63": -0.10073535300043457,
+        "vol_21": 0.3825061543296308,
+        "vol_63": 0.4852443791808631,
+        "z_60": -0.9606425242143469
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.22128375810301867,
+      "risk_probability": 0.22183681349486709,
       "ticker": "1810.HK"
     },
     {
       "features": {
-        "drawdown_252": -0.04174854400729067,
-        "ma_gap": 0.051531730558468825,
-        "ret_126": 0.13484682352228505,
-        "ret_21": -0.004274310487689448,
-        "ret_252": 0.19881008050386106,
-        "ret_63": 0.07089475437550652,
-        "vol_21": 0.14803665757254741,
-        "vol_63": 0.17802594474077288,
-        "z_60": 0.43528663523639105
+        "drawdown_252": -0.04027503291956236,
+        "ma_gap": 0.0531401661993256,
+        "ret_126": 0.13659188674851408,
+        "ret_21": -0.002743174965111672,
+        "ret_252": 0.20065364126776775,
+        "ret_63": 0.07254147798285837,
+        "vol_21": 0.14885763908415656,
+        "vol_63": 0.17820934504989264,
+        "z_60": 0.47391668560933903
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.07516321831683351,
+      "risk_probability": 0.0753347015604088,
       "ticker": "0823.HK"
     },
     {
       "features": {
-        "drawdown_252": -0.13796330218812103,
-        "ma_gap": -0.049562640232514776,
-        "ret_126": -0.05843960166097928,
-        "ret_21": -0.026234637308255593,
-        "ret_252": 0.17821091825995916,
-        "ret_63": -0.06587719284375249,
-        "vol_21": 0.20327542289467035,
-        "vol_63": 0.2255931125320977,
-        "z_60": -1.4321294003193143
+        "drawdown_252": -0.13249870626376792,
+        "ma_gap": -0.04356647008900505,
+        "ret_126": -0.052470891595206015,
+        "ret_21": -0.02006177454527991,
+        "ret_252": 0.1856797958591314,
+        "ret_63": -0.059955630922098435,
+        "vol_21": 0.20995487719909614,
+        "vol_63": 0.2276116902339459,
+        "z_60": -1.2678764543329597
       },
       "model_version": "logistic_price_risk_v1",
       "risk_level": "low",
-      "risk_probability": 0.12484376388716777,
+      "risk_probability": 0.12548721966665796,
       "ticker": "0001.HK"
     }
   ],
@@ -2443,134 +2443,134 @@
   "signals": [
     {
       "etf": "0005.HK",
-      "ma": 144.129478225708,
-      "momentum": -0.17976536781299823,
-      "pct_from_ma": -0.16117089290680375,
+      "ma": 144.12947692871094,
+      "momentum": -0.17976545272516486,
+      "pct_from_ma": -0.16117088535832091,
       "price": 120.9000015258789,
       "realized_vol": 0.21002766006064533,
       "sector": "Banks",
       "status": "cool",
-      "std": 10.343742060395426,
-      "trend_ma": 144.129478225708,
+      "std": 10.343742060396153,
+      "trend_ma": 144.12947692871094,
       "trend_state": "bearish",
-      "z": -1.5367923727406212
-    },
-    {
-      "etf": "0001.HK",
-      "ma": 66.39048625946045,
-      "momentum": -0.05843960166097928,
-      "pct_from_ma": -0.049562640232514776,
-      "price": 63.099998474121094,
-      "realized_vol": 0.2032754228946712,
-      "sector": "Conglomerates",
-      "status": "cool",
-      "std": 2.3252096265691944,
-      "trend_ma": 66.39048625946045,
-      "trend_state": "bearish",
-      "z": -1.4321294003193143
+      "z": -1.5367923727405133
     },
     {
       "etf": "0388.HK",
-      "ma": 387.45901321411134,
-      "momentum": -0.027730296606056637,
-      "pct_from_ma": -0.08480640787787719,
-      "price": 354.6000061035156,
-      "realized_vol": 0.19579251355172703,
+      "ma": 387.45301284790037,
+      "momentum": -0.031020582822968823,
+      "pct_from_ma": -0.08788941580584364,
+      "price": 353.3999938964844,
+      "realized_vol": 0.1954092810003645,
       "sector": "Exchanges",
       "status": "cool",
-      "std": 11.457119214919448,
-      "trend_ma": 387.45901321411134,
+      "std": 11.485137665296309,
+      "trend_ma": 387.45301284790037,
       "trend_state": "bearish",
-      "z": -1.3511243433360833
+      "z": -1.4505707432399468
     },
     {
       "etf": "9988.HK",
-      "ma": 111.81110313415527,
-      "momentum": -0.1720321751672116,
-      "pct_from_ma": -0.26393711586038915,
-      "price": 82.30000305175781,
-      "realized_vol": 0.34689049008504863,
+      "ma": 111.80710311889648,
+      "momentum": -0.18008049548388205,
+      "pct_from_ma": -0.2710659902051812,
+      "price": 81.5,
+      "realized_vol": 0.35651322052477075,
       "sector": "Ecommerce",
-      "status": "cool",
-      "std": 9.915947823031253,
-      "trend_ma": 111.81110313415527,
+      "status": "undervalued",
+      "std": 9.932954144071118,
+      "trend_ma": 111.80710311889648,
       "trend_state": "bearish",
-      "z": -1.2368960653493615
+      "z": -1.3139763180996045
+    },
+    {
+      "etf": "0001.HK",
+      "ma": 66.39248626708985,
+      "momentum": -0.052470891595206015,
+      "pct_from_ma": -0.04356647008900505,
+      "price": 63.5,
+      "realized_vol": 0.2099548771990969,
+      "sector": "Conglomerates",
+      "status": "cool",
+      "std": 2.3162085109304402,
+      "trend_ma": 66.39248626708985,
+      "trend_state": "bearish",
+      "z": -1.2678764543329597
     },
     {
       "etf": "2800.HK",
-      "ma": 24.48455991744995,
-      "momentum": -0.028906014775000877,
-      "pct_from_ma": -0.08268724615852319,
-      "price": 22.459999084472656,
-      "realized_vol": 0.13722987079799345,
+      "ma": 24.484459924697877,
+      "momentum": -0.02977068408991146,
+      "pct_from_ma": -0.08350028536173593,
+      "price": 22.440000534057617,
+      "realized_vol": 0.13629994507756132,
       "sector": "BroadMarket",
       "status": "cool",
-      "std": 0.8358363574430698,
-      "trend_ma": 24.48455991744995,
+      "std": 0.836226316584129,
+      "trend_ma": 24.484459924697877,
       "trend_state": "bearish",
-      "z": -1.1584713326114018
+      "z": -1.1814477498498985
     },
     {
       "etf": "0700.HK",
-      "ma": 439.8654559326172,
-      "momentum": -0.19076490233591858,
-      "pct_from_ma": -0.2111224118195888,
-      "price": 347.0,
-      "realized_vol": 0.257589754235087,
+      "ma": 439.85345596313476,
+      "momentum": -0.19636190318668145,
+      "pct_from_ma": -0.21655723870816324,
+      "price": 344.6000061035156,
+      "realized_vol": 0.26098626207734515,
       "sector": "Technology",
       "status": "cool",
-      "std": 33.67161091905771,
-      "trend_ma": 439.8654559326172,
+      "std": 33.7148914796915,
+      "trend_ma": 439.85345596313476,
       "trend_state": "bearish",
-      "z": -1.0476678955438146
+      "z": -1.1163215450958746
     },
     {
       "etf": "1299.HK",
-      "ma": 76.81124340057373,
+      "ma": 76.81124336242675,
       "momentum": -0.020324341150417036,
-      "pct_from_ma": -0.06719383317073435,
+      "pct_from_ma": -0.06719383270747226,
       "price": 71.6500015258789,
       "realized_vol": 0.2477493147766347,
       "sector": "Insurance",
       "status": "neutral",
-      "std": 2.995222413896781,
-      "trend_ma": 76.81124340057373,
+      "std": 2.9952224138968866,
+      "trend_ma": 76.81124336242675,
       "trend_state": "bearish",
-      "z": -0.6691207256604011
+      "z": -0.6691207256603775
     },
     {
       "etf": "3690.HK",
-      "ma": 77.91699987411499,
-      "momentum": 0.011070110701107083,
-      "pct_from_ma": -0.12085937458230389,
-      "price": 68.5,
-      "realized_vol": 0.4963346949254861,
+      "ma": 77.9162498664856,
+      "momentum": 0.008856066038687826,
+      "pct_from_ma": -0.1227760757063755,
+      "price": 68.3499984741211,
+      "realized_vol": 0.49705821937040806,
       "sector": "ConsumerServices",
       "status": "neutral",
-      "std": 3.836057901965877,
-      "trend_ma": 77.91699987411499,
+      "std": 3.837450966885458,
+      "trend_ma": 77.9162498664856,
       "trend_state": "bearish",
-      "z": -0.5380958154348541
+      "z": -0.5763378410164448
     },
     {
       "etf": "0823.HK",
-      "ma": 37.10777271270752,
-      "momentum": 0.13484682352228505,
-      "pct_from_ma": 0.051531730558468825,
-      "price": 39.02000045776367,
-      "realized_vol": 0.14803665757254728,
+      "ma": 37.108072681427004,
+      "momentum": 0.13659188674851408,
+      "pct_from_ma": 0.0531401661993256,
+      "price": 39.08000183105469,
+      "realized_vol": 0.14885763908415575,
       "sector": "Property",
       "status": "neutral",
-      "std": 1.5217660920688796,
-      "trend_ma": 37.10777271270752,
+      "std": 1.5222207070189495,
+      "trend_ma": 37.108072681427004,
       "trend_state": "bullish",
-      "z": 0.43528663523639105
+      "z": 0.47391668560933903
     }
   ],
   "snapshot": {
     "config_name": "example_hk_config.yaml",
-    "generated_at": "2026-12-22T05:33:41.039929+00:00",
+    "generated_at": "2026-12-22T13:43:38.891308+00:00",
     "is_example_config": true,
     "lookback_days": 900,
     "mode": "real"
