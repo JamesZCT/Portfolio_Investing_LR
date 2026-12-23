@@ -1,16 +1,99 @@
 {
   "action_counts": {
-    "buy_candidate": 190,
-    "hold_watch": 789,
-    "sell_avoid": 278
+    "buy_candidate": 189,
+    "hold_watch": 791,
+    "sell_avoid": 277
   },
   "buy_candidates": [
     {
       "action": "buy_candidate",
+      "analyst_rating": "1.4 - Strong Buy",
+      "average_volume_3m": 3183958.0,
+      "distance_ma200_pct": 22.32,
+      "distance_ma50_pct": 12.98,
+      "earnings_date_is_estimate": true,
+      "entry_label": "Wait for pullback",
+      "entry_posture": "wait_for_pullback",
+      "eps_forward": 0.9,
+      "eps_forward_growth_pct": 80.0,
+      "eps_ttm": 0.5,
+      "exchange": "NYSE",
+      "forward_pe": 72.27,
+      "market_cap": 15093731328.0,
+      "name": "American Healthcare REIT, Inc.",
+      "next_earnings_date": "2026-11-05",
+      "price": 65.04,
+      "price_to_book": 2.72,
+      "profitable": true,
+      "range_position": 0.99,
+      "range_width_pct": 31.3,
+      "reason": "Profitable momentum screen passed; 1Y return +31.3% and price +13.0% vs 50-day average.",
+      "research": {
+        "business_model": "reit",
+        "confidence": "medium",
+        "decision": "specialist_review",
+        "decision_label": "Specialist review",
+        "decision_score": 63.8,
+        "earnings": {
+          "assessment": "Mixed earnings report",
+          "filed_at": "2026-11-06",
+          "latest_report_form": "10-Q",
+          "net_income_growth_yoy_pct": -44.2,
+          "next_earnings_date": "2026-11-05",
+          "period_end": "2026-09-30",
+          "report_url": "https://www.sec.gov/Archives/edgar/data/1632970/000119312526451865/ahr-20260930.htm",
+          "revenue_growth_yoy_pct": 31.8
+        },
+        "industry": "Real Estate Investment Trusts",
+        "key_takeaways": [
+          "Mixed earnings report",
+          "Latest comparable period: revenue +31.8% YoY, net income -44.2% YoY.",
+          "Cash-return lens: FCF yield n/a%, ROIC proxy 10.2%."
+        ],
+        "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
+        "metrics": {
+          "debt_to_equity": 0.0,
+          "equity_to_assets_pct": 61.2,
+          "fcf_margin_pct": null,
+          "fcf_yield_pct": null,
+          "net_debt_to_fcf": null,
+          "normalized_fcf_yield_pct": null,
+          "operating_margin_pct": 19.8,
+          "roe_pct": 2.1,
+          "roic_proxy_pct": 10.2
+        },
+        "risks": [
+          "Confirm FFO/AFFO, occupancy and debt maturities before acting.",
+          "Valuation is demanding at approximately 72.3x earnings."
+        ],
+        "scorecard": {
+          "earnings": 71.2,
+          "financial_strength": 100.0,
+          "quality": 76.7,
+          "trend": 88.5,
+          "value": 0.0
+        },
+        "sector": "Real Estate",
+        "sic": 6798,
+        "source": {
+          "as_of": "2026-11-06",
+          "name": "SEC EDGAR company facts and filings",
+          "url": "https://www.sec.gov/edgar/browse/?CIK=0001632970"
+        },
+        "status": "sec_fundamentals",
+        "valuation_model": "P/FFO, AFFO growth, leverage and occupancy; SEC score is preliminary"
+      },
+      "return_1y_pct": 31.3,
+      "score": 88.5,
+      "ticker": "AHR",
+      "trailing_pe": 130.08
+    },
+    {
+      "action": "buy_candidate",
       "analyst_rating": "2.8 - Hold",
       "average_volume_3m": 1489230.0,
-      "distance_ma200_pct": 22.46,
-      "distance_ma50_pct": 11.67,
+      "distance_ma200_pct": 22.35,
+      "distance_ma50_pct": 11.57,
       "earnings_date_is_estimate": true,
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
@@ -19,15 +102,15 @@
       "eps_ttm": 7.01,
       "exchange": "NYSE",
       "forward_pe": 3.89,
-      "market_cap": 4062254080.0,
+      "market_cap": 4058634752.0,
       "name": "ZIM Integrated Shipping Service",
       "next_earnings_date": "2026-11-18",
-      "price": 33.67,
+      "price": 33.64,
       "price_to_book": 0.86,
       "profitable": true,
       "range_position": 0.99,
-      "range_width_pct": 40.61,
-      "reason": "Profitable momentum screen passed; 1Y return +57.2% and price +11.7% vs 50-day average.",
+      "range_width_pct": 40.65,
+      "reason": "Profitable momentum screen passed; 1Y return +57.2% and price +11.6% vs 50-day average.",
       "research": {
         "business_model": "operating_company",
         "confidence": "low",
@@ -68,7 +151,7 @@
           "earnings": 67.7,
           "financial_strength": 100.0,
           "quality": null,
-          "trend": 88.3,
+          "trend": 88.2,
           "value": 100.0
         },
         "sector": "Other",
@@ -82,99 +165,16 @@
         "valuation_model": "ROIC, FCF yield, margins, growth and balance-sheet resilience"
       },
       "return_1y_pct": 57.19,
-      "score": 88.3,
+      "score": 88.2,
       "ticker": "ZIM",
       "trailing_pe": 4.8
     },
     {
       "action": "buy_candidate",
-      "analyst_rating": "1.4 - Strong Buy",
-      "average_volume_3m": 3183958.0,
-      "distance_ma200_pct": 22.19,
-      "distance_ma50_pct": 12.86,
-      "earnings_date_is_estimate": true,
-      "entry_label": "Wait for pullback",
-      "entry_posture": "wait_for_pullback",
-      "eps_forward": 0.9,
-      "eps_forward_growth_pct": 80.0,
-      "eps_ttm": 0.5,
-      "exchange": "NYSE",
-      "forward_pe": 72.19,
-      "market_cap": 15077486592.0,
-      "name": "American Healthcare REIT, Inc.",
-      "next_earnings_date": "2026-11-05",
-      "price": 64.97,
-      "price_to_book": 2.72,
-      "profitable": true,
-      "range_position": 0.99,
-      "range_width_pct": 31.34,
-      "reason": "Profitable momentum screen passed; 1Y return +31.3% and price +12.9% vs 50-day average.",
-      "research": {
-        "business_model": "reit",
-        "confidence": "medium",
-        "decision": "specialist_review",
-        "decision_label": "Specialist review",
-        "decision_score": 63.8,
-        "earnings": {
-          "assessment": "Mixed earnings report",
-          "filed_at": "2026-11-06",
-          "latest_report_form": "10-Q",
-          "net_income_growth_yoy_pct": -44.2,
-          "next_earnings_date": "2026-11-05",
-          "period_end": "2026-09-30",
-          "report_url": "https://www.sec.gov/Archives/edgar/data/1632970/000119312526451865/ahr-20260930.htm",
-          "revenue_growth_yoy_pct": 31.8
-        },
-        "industry": "Real Estate Investment Trusts",
-        "key_takeaways": [
-          "Mixed earnings report",
-          "Latest comparable period: revenue +31.8% YoY, net income -44.2% YoY.",
-          "Cash-return lens: FCF yield n/a%, ROIC proxy 10.2%."
-        ],
-        "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
-        "metrics": {
-          "debt_to_equity": 0.0,
-          "equity_to_assets_pct": 61.2,
-          "fcf_margin_pct": null,
-          "fcf_yield_pct": null,
-          "net_debt_to_fcf": null,
-          "normalized_fcf_yield_pct": null,
-          "operating_margin_pct": 19.8,
-          "roe_pct": 2.1,
-          "roic_proxy_pct": 10.2
-        },
-        "risks": [
-          "Confirm FFO/AFFO, occupancy and debt maturities before acting.",
-          "Valuation is demanding at approximately 72.2x earnings."
-        ],
-        "scorecard": {
-          "earnings": 71.2,
-          "financial_strength": 100.0,
-          "quality": 76.7,
-          "trend": 88.3,
-          "value": 0.0
-        },
-        "sector": "Real Estate",
-        "sic": 6798,
-        "source": {
-          "as_of": "2026-11-06",
-          "name": "SEC EDGAR company facts and filings",
-          "url": "https://www.sec.gov/edgar/browse/?CIK=0001632970"
-        },
-        "status": "sec_fundamentals",
-        "valuation_model": "P/FFO, AFFO growth, leverage and occupancy; SEC score is preliminary"
-      },
-      "return_1y_pct": 31.3,
-      "score": 88.3,
-      "ticker": "AHR",
-      "trailing_pe": 129.94
-    },
-    {
-      "action": "buy_candidate",
       "analyst_rating": "2.0 - Buy",
       "average_volume_3m": 1070280.0,
-      "distance_ma200_pct": 23.62,
-      "distance_ma50_pct": 9.46,
+      "distance_ma200_pct": 23.42,
+      "distance_ma50_pct": 9.28,
       "earnings_date_is_estimate": true,
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
@@ -182,16 +182,16 @@
       "eps_forward_growth_pct": 55.52,
       "eps_ttm": 12.57,
       "exchange": "NYSE",
-      "forward_pe": 28.93,
-      "market_cap": 93499654144.0,
+      "forward_pe": 28.88,
+      "market_cap": 93344235520.0,
       "name": "Motorola Solutions, Inc.",
       "next_earnings_date": "2026-11-04",
-      "price": 565.52,
-      "price_to_book": 30.5,
+      "price": 564.58,
+      "price_to_book": 30.45,
       "profitable": true,
       "range_position": 0.95,
-      "range_width_pct": 35.28,
-      "reason": "Profitable momentum screen passed; 1Y return +48.8% and price +9.5% vs 50-day average.",
+      "range_width_pct": 35.34,
+      "reason": "Profitable momentum screen passed; 1Y return +48.8% and price +9.3% vs 50-day average.",
       "research": {
         "business_model": "operating_company",
         "confidence": "high",
@@ -233,8 +233,8 @@
           "earnings": 72.1,
           "financial_strength": 1.7,
           "quality": 93.9,
-          "trend": 88.2,
-          "value": 13.2
+          "trend": 88.0,
+          "value": 13.4
         },
         "sector": "Other",
         "sic": 3663,
@@ -247,16 +247,16 @@
         "valuation_model": "ROIC, FCF yield, margins, growth and balance-sheet resilience"
       },
       "return_1y_pct": 48.8,
-      "score": 88.2,
+      "score": 88.0,
       "ticker": "MSI",
-      "trailing_pe": 44.99
+      "trailing_pe": 44.91
     },
     {
       "action": "buy_candidate",
       "analyst_rating": "1.8 - Buy",
       "average_volume_3m": 1366111.0,
-      "distance_ma200_pct": 39.18,
-      "distance_ma50_pct": 14.75,
+      "distance_ma200_pct": 38.99,
+      "distance_ma50_pct": 14.58,
       "earnings_date_is_estimate": false,
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
@@ -264,16 +264,16 @@
       "eps_forward_growth_pct": 500.0,
       "eps_ttm": 2.33,
       "exchange": "NasdaqGS",
-      "forward_pe": 18.52,
-      "market_cap": 44502757376.0,
+      "forward_pe": 18.49,
+      "market_cap": 44439195648.0,
       "name": "Biogen Inc.",
       "next_earnings_date": "2027-02-04",
-      "price": 301.06,
+      "price": 300.63,
       "price_to_book": 2.35,
       "profitable": true,
-      "range_position": 0.94,
-      "range_width_pct": 49.98,
-      "reason": "Profitable momentum screen passed; 1Y return +68.6% and price +14.7% vs 50-day average.",
+      "range_position": 0.93,
+      "range_width_pct": 50.05,
+      "reason": "Profitable momentum screen passed; 1Y return +68.6% and price +14.6% vs 50-day average.",
       "research": {
         "business_model": "healthcare",
         "confidence": "high",
@@ -315,7 +315,7 @@
           "earnings": 63.4,
           "financial_strength": 60.2,
           "quality": 91.2,
-          "trend": 88.0,
+          "trend": 87.9,
           "value": 43.9
         },
         "sector": "Healthcare",
@@ -329,53 +329,53 @@
         "valuation_model": "Pipeline/product durability, margins, FCF and balance-sheet runway"
       },
       "return_1y_pct": 68.65,
-      "score": 88.0,
+      "score": 87.9,
       "ticker": "BIIB",
-      "trailing_pe": 129.21
+      "trailing_pe": 129.03
     },
     {
       "action": "buy_candidate",
-      "analyst_rating": "1.7 - Buy",
-      "average_volume_3m": 1533404.0,
-      "distance_ma200_pct": 19.97,
-      "distance_ma50_pct": 16.38,
+      "analyst_rating": null,
+      "average_volume_3m": 1107648.0,
+      "distance_ma200_pct": 26.02,
+      "distance_ma50_pct": 13.7,
       "earnings_date_is_estimate": true,
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
-      "eps_forward": 0.45,
-      "eps_forward_growth_pct": 456.31,
-      "eps_ttm": 0.08,
+      "eps_forward": 2.16,
+      "eps_forward_growth_pct": -49.18,
+      "eps_ttm": 4.25,
       "exchange": "NYSE",
-      "forward_pe": 35.13,
-      "market_cap": 4945350656.0,
-      "name": "TransAlta Corporation",
-      "next_earnings_date": "2026-11-03",
-      "price": 15.64,
-      "price_to_book": 7.48,
+      "forward_pe": 9.5,
+      "market_cap": 5951382016.0,
+      "name": "CMB.TECH NV",
+      "next_earnings_date": "2026-11-24",
+      "price": 20.51,
+      "price_to_book": 1.7,
       "profitable": true,
-      "range_position": 0.99,
-      "range_width_pct": 27.44,
-      "reason": "Profitable momentum screen passed; 1Y return +21.0% and price +16.4% vs 50-day average.",
+      "range_position": 0.94,
+      "range_width_pct": 57.63,
+      "reason": "Profitable momentum screen passed; 1Y return +109.3% and price +13.7% vs 50-day average.",
       "research": {
-        "business_model": "utility",
+        "business_model": "operating_company",
         "confidence": "low",
         "decision": "wait_for_earnings",
         "decision_label": "Wait for earnings",
-        "decision_score": 58.4,
+        "decision_score": 77.6,
         "earnings": {
           "assessment": "Insufficient comparable filing history",
-          "filed_at": "2026-02-27",
-          "latest_report_form": "40-F",
+          "filed_at": "2026-04-21",
+          "latest_report_form": "20-F",
           "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-11-03",
+          "next_earnings_date": "2026-11-24",
           "period_end": "2025-12-31",
-          "report_url": "https://www.sec.gov/Archives/edgar/data/1144800/000114480026000015/tac-20251231_d2.htm",
+          "report_url": "https://www.sec.gov/Archives/edgar/data/1604481/000160448126000004/eurn-20251231.htm",
           "revenue_growth_yoy_pct": null
         },
-        "industry": "Electric Services",
+        "industry": "Deep Sea Foreign Transportation of  Freight",
         "key_takeaways": [
           "Insufficient comparable filing history",
-          "Earnings stability, leverage, dividend capacity and rate-base economics."
+          "ROIC, FCF yield, margins, growth and balance-sheet resilience."
         ],
         "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
         "metrics": {
@@ -393,163 +393,33 @@
           "Review company-specific competition, management and concentration before sizing a position."
         ],
         "scorecard": {
-          "earnings": 70.0,
+          "earnings": 20.0,
           "financial_strength": 100.0,
           "quality": null,
           "trend": 87.0,
-          "value": 0.0
-        },
-        "sector": "Utilities",
-        "sic": 4911,
-        "source": {
-          "as_of": "2026-02-27",
-          "name": "SEC EDGAR company facts and filings",
-          "url": "https://www.sec.gov/edgar/browse/?CIK=0001144800"
-        },
-        "status": "sec_fundamentals",
-        "valuation_model": "Earnings stability, leverage, dividend capacity and rate-base economics"
-      },
-      "return_1y_pct": 20.97,
-      "score": 87.0,
-      "ticker": "TAC",
-      "trailing_pe": 195.44
-    },
-    {
-      "action": "buy_candidate",
-      "analyst_rating": "1.3 - Strong Buy",
-      "average_volume_3m": 3419977.0,
-      "distance_ma200_pct": 24.5,
-      "distance_ma50_pct": 15.83,
-      "earnings_date_is_estimate": true,
-      "entry_label": "Wait for pullback",
-      "entry_posture": "wait_for_pullback",
-      "eps_forward": 1.64,
-      "eps_forward_growth_pct": -0.35,
-      "eps_ttm": 1.65,
-      "exchange": "NasdaqGS",
-      "forward_pe": 16.72,
-      "market_cap": 5883205632.0,
-      "name": "Remitly Global, Inc.",
-      "next_earnings_date": "2026-11-04",
-      "price": 27.49,
-      "price_to_book": 4.8,
-      "profitable": true,
-      "range_position": 0.97,
-      "range_width_pct": 57.84,
-      "reason": "Profitable momentum screen passed; 1Y return +92.2% and price +15.8% vs 50-day average.",
-      "research": {
-        "business_model": "quote_only",
-        "confidence": "low",
-        "decision": "research_buy",
-        "decision_label": "Research-qualified",
-        "decision_score": 73.6,
-        "earnings": {
-          "assessment": "Filing review pending",
-          "filed_at": null,
-          "latest_report_form": null,
-          "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-11-04",
-          "period_end": null,
-          "revenue_growth_yoy_pct": null
-        },
-        "industry": "SEC classification pending",
-        "key_takeaways": [
-          "Profitable momentum screen passed; 1Y return +92.2% and price +15.8% vs 50-day average."
-        ],
-        "risks": [
-          "Low-confidence decision until SEC filing facts are available."
-        ],
-        "scorecard": {
-          "earnings": 48.8,
-          "financial_strength": null,
-          "quality": null,
-          "trend": 86.9,
-          "value": 79.3
-        },
-        "sector": "Unclassified",
-        "source": {
-          "name": "Market quote snapshot",
-          "url": "https://finance.yahoo.com/"
-        },
-        "status": "quote_only",
-        "valuation_model": "P/E and forward earnings; filing evidence pending"
-      },
-      "return_1y_pct": 92.24,
-      "score": 86.9,
-      "ticker": "RELY",
-      "trailing_pe": 16.66
-    },
-    {
-      "action": "buy_candidate",
-      "analyst_rating": null,
-      "average_volume_3m": 1107648.0,
-      "distance_ma200_pct": 25.72,
-      "distance_ma50_pct": 13.42,
-      "earnings_date_is_estimate": true,
-      "entry_label": "Wait for pullback",
-      "entry_posture": "wait_for_pullback",
-      "eps_forward": 2.16,
-      "eps_forward_growth_pct": -49.18,
-      "eps_ttm": 4.25,
-      "exchange": "NYSE",
-      "forward_pe": 9.47,
-      "market_cap": 5936872960.0,
-      "name": "CMB.TECH NV",
-      "next_earnings_date": "2026-11-24",
-      "price": 20.46,
-      "price_to_book": 1.7,
-      "profitable": true,
-      "range_position": 0.94,
-      "range_width_pct": 57.77,
-      "reason": "Profitable momentum screen passed; 1Y return +109.3% and price +13.4% vs 50-day average.",
-      "research": {
-        "business_model": "quote_only",
-        "confidence": "low",
-        "decision": "research_buy",
-        "decision_label": "Research-qualified",
-        "decision_score": 74.6,
-        "earnings": {
-          "assessment": "Filing review pending",
-          "filed_at": null,
-          "latest_report_form": null,
-          "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-11-24",
-          "period_end": null,
-          "revenue_growth_yoy_pct": null
-        },
-        "industry": "SEC classification pending",
-        "key_takeaways": [
-          "Profitable momentum screen passed; 1Y return +109.3% and price +13.4% vs 50-day average."
-        ],
-        "risks": [
-          "Low-confidence decision until SEC filing facts are available."
-        ],
-        "scorecard": {
-          "earnings": 35.0,
-          "financial_strength": null,
-          "quality": null,
-          "trend": 86.8,
           "value": 100.0
         },
-        "sector": "Unclassified",
+        "sector": "Other",
+        "sic": 4412,
         "source": {
-          "name": "Market quote snapshot",
-          "url": "https://finance.yahoo.com/"
+          "as_of": "2026-04-21",
+          "name": "SEC EDGAR company facts and filings",
+          "url": "https://www.sec.gov/edgar/browse/?CIK=0001604481"
         },
-        "status": "quote_only",
-        "valuation_model": "P/E and forward earnings; filing evidence pending"
+        "status": "sec_fundamentals",
+        "valuation_model": "ROIC, FCF yield, margins, growth and balance-sheet resilience"
       },
       "return_1y_pct": 109.28,
-      "score": 86.8,
+      "score": 87.0,
       "ticker": "CMBT",
-      "trailing_pe": 4.81
+      "trailing_pe": 4.83
     },
     {
       "action": "buy_candidate",
       "analyst_rating": "1.2 - Strong Buy",
       "average_volume_3m": 1086472.0,
-      "distance_ma200_pct": 41.48,
-      "distance_ma50_pct": 8.27,
+      "distance_ma200_pct": 42.17,
+      "distance_ma50_pct": 8.79,
       "earnings_date_is_estimate": true,
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
@@ -557,22 +427,22 @@
       "eps_forward_growth_pct": 12.89,
       "eps_ttm": 1.69,
       "exchange": "NYSE",
-      "forward_pe": 23.73,
-      "market_cap": 5691241984.0,
+      "forward_pe": 23.84,
+      "market_cap": 5718900224.0,
       "name": "Concentra Group Holdings Parent",
       "next_earnings_date": "2026-11-05",
-      "price": 45.27,
-      "price_to_book": 11.3,
+      "price": 45.49,
+      "price_to_book": 11.35,
       "profitable": true,
-      "range_position": 0.98,
-      "range_width_pct": 59.0,
-      "reason": "Profitable momentum screen passed; 1Y return +124.4% and price +8.3% vs 50-day average.",
+      "range_position": 0.99,
+      "range_width_pct": 58.72,
+      "reason": "Profitable momentum screen passed; 1Y return +124.4% and price +8.8% vs 50-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
         "decision": "research_buy",
         "decision_label": "Research-qualified",
-        "decision_score": 72.6,
+        "decision_score": 72.7,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -584,7 +454,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Profitable momentum screen passed; 1Y return +124.4% and price +8.3% vs 50-day average."
+          "Profitable momentum screen passed; 1Y return +124.4% and price +8.8% vs 50-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -593,8 +463,8 @@
           "earnings": 67.7,
           "financial_strength": null,
           "quality": null,
-          "trend": 86.7,
-          "value": 53.1
+          "trend": 87.0,
+          "value": 52.8
         },
         "sector": "Unclassified",
         "source": {
@@ -605,61 +475,61 @@
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
       "return_1y_pct": 124.38,
-      "score": 86.7,
+      "score": 87.0,
       "ticker": "CON",
-      "trailing_pe": 26.79
+      "trailing_pe": 26.92
     },
     {
       "action": "buy_candidate",
-      "analyst_rating": "1.5 - Buy",
-      "average_volume_3m": 1726945.0,
-      "distance_ma200_pct": 63.06,
-      "distance_ma50_pct": 14.45,
+      "analyst_rating": "1.3 - Strong Buy",
+      "average_volume_3m": 3419977.0,
+      "distance_ma200_pct": 24.04,
+      "distance_ma50_pct": 15.41,
       "earnings_date_is_estimate": true,
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
-      "eps_forward": 3.27,
-      "eps_forward_growth_pct": -11.34,
-      "eps_ttm": 3.69,
-      "exchange": "NYSE",
-      "forward_pe": 40.21,
-      "market_cap": 10690426880.0,
-      "name": "Hinge Health, Inc.",
-      "next_earnings_date": "2026-11-02",
-      "price": 131.54,
-      "price_to_book": 35.68,
+      "eps_forward": 1.64,
+      "eps_forward_growth_pct": -0.35,
+      "eps_ttm": 1.65,
+      "exchange": "NasdaqGS",
+      "forward_pe": 16.66,
+      "market_cap": 5861804544.0,
+      "name": "Remitly Global, Inc.",
+      "next_earnings_date": "2026-11-04",
+      "price": 27.39,
+      "price_to_book": 4.78,
       "profitable": true,
-      "range_position": 0.98,
-      "range_width_pct": 78.63,
-      "reason": "Profitable momentum screen passed; 1Y return +176.0% and price +14.5% vs 50-day average.",
+      "range_position": 0.96,
+      "range_width_pct": 58.05,
+      "reason": "Profitable momentum screen passed; 1Y return +92.2% and price +15.4% vs 50-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
-        "decision": "wait_watch",
-        "decision_label": "Wait / watch",
-        "decision_score": 52.9,
+        "decision": "research_buy",
+        "decision_label": "Research-qualified",
+        "decision_score": 73.5,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
           "latest_report_form": null,
           "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-11-02",
+          "next_earnings_date": "2026-11-04",
           "period_end": null,
           "revenue_growth_yoy_pct": null
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Profitable momentum screen passed; 1Y return +176.0% and price +14.5% vs 50-day average."
+          "Profitable momentum screen passed; 1Y return +92.2% and price +15.4% vs 50-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
         ],
         "scorecard": {
-          "earnings": 35.0,
+          "earnings": 48.8,
           "financial_strength": null,
           "quality": null,
           "trend": 86.7,
-          "value": 13.4
+          "value": 79.5
         },
         "sector": "Unclassified",
         "source": {
@@ -669,17 +539,17 @@
         "status": "quote_only",
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
-      "return_1y_pct": 176.04,
+      "return_1y_pct": 92.24,
       "score": 86.7,
-      "ticker": "HNGE",
-      "trailing_pe": 35.65
+      "ticker": "RELY",
+      "trailing_pe": 16.6
     },
     {
       "action": "buy_candidate",
       "analyst_rating": "1.5 - Buy",
       "average_volume_3m": 3002388.0,
-      "distance_ma200_pct": 15.35,
-      "distance_ma50_pct": 7.58,
+      "distance_ma200_pct": 15.68,
+      "distance_ma50_pct": 7.88,
       "earnings_date_is_estimate": true,
       "entry_label": "Trend candidate",
       "entry_posture": "trend_candidate",
@@ -687,22 +557,22 @@
       "eps_forward_growth_pct": 26.06,
       "eps_ttm": 2.36,
       "exchange": "NYSE",
-      "forward_pe": 88.09,
-      "market_cap": 192264454144.0,
+      "forward_pe": 88.34,
+      "market_cap": 192799997952.0,
       "name": "Welltower Inc.",
       "next_earnings_date": "2026-10-26",
-      "price": 262.08,
-      "price_to_book": 3.95,
+      "price": 262.81,
+      "price_to_book": 3.96,
       "profitable": true,
-      "range_position": 0.99,
-      "range_width_pct": 30.93,
-      "reason": "Profitable momentum screen passed; 1Y return +36.2% and price +7.6% vs 50-day average.",
+      "range_position": 1.0,
+      "range_width_pct": 31.02,
+      "reason": "Profitable momentum screen passed; 1Y return +36.2% and price +7.9% vs 50-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
         "decision": "research_buy",
         "decision_label": "Research-qualified",
-        "decision_score": 64.4,
+        "decision_score": 64.5,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -714,7 +584,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Profitable momentum screen passed; 1Y return +36.2% and price +7.6% vs 50-day average."
+          "Profitable momentum screen passed; 1Y return +36.2% and price +7.9% vs 50-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -723,7 +593,7 @@
           "earnings": 85.0,
           "financial_strength": null,
           "quality": null,
-          "trend": 86.5,
+          "trend": 86.6,
           "value": 0.0
         },
         "sector": "Unclassified",
@@ -735,51 +605,51 @@
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
       "return_1y_pct": 36.15,
-      "score": 86.5,
+      "score": 86.6,
       "ticker": "WELL",
-      "trailing_pe": 111.05
+      "trailing_pe": 111.36
     },
     {
       "action": "buy_candidate",
-      "analyst_rating": "2.9 - Hold",
-      "average_volume_3m": 1551283.0,
-      "distance_ma200_pct": 31.25,
-      "distance_ma50_pct": 12.04,
+      "analyst_rating": "1.7 - Buy",
+      "average_volume_3m": 1533404.0,
+      "distance_ma200_pct": 19.55,
+      "distance_ma50_pct": 15.97,
       "earnings_date_is_estimate": true,
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
-      "eps_forward": 1.02,
-      "eps_forward_growth_pct": 499.12,
-      "eps_ttm": 0.17,
+      "eps_forward": 0.45,
+      "eps_forward_growth_pct": 456.31,
+      "eps_ttm": 0.08,
       "exchange": "NYSE",
-      "forward_pe": 16.51,
-      "market_cap": 2223059712.0,
-      "name": "Vestis Corporation",
-      "next_earnings_date": "2026-12-01",
-      "price": 16.82,
-      "price_to_book": 2.48,
+      "forward_pe": 35.01,
+      "market_cap": 4927953920.0,
+      "name": "TransAlta Corporation",
+      "next_earnings_date": "2026-11-03",
+      "price": 15.58,
+      "price_to_book": 7.45,
       "profitable": true,
-      "range_position": 0.95,
-      "range_width_pct": 67.35,
-      "reason": "Profitable momentum screen passed; 1Y return +149.7% and price +12.0% vs 50-day average.",
+      "range_position": 0.98,
+      "range_width_pct": 27.63,
+      "reason": "Profitable momentum screen passed; 1Y return +21.0% and price +16.0% vs 50-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
         "decision": "research_buy",
         "decision_label": "Research-qualified",
-        "decision_score": 74.1,
+        "decision_score": 66.5,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
           "latest_report_form": null,
           "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-12-01",
+          "next_earnings_date": "2026-11-03",
           "period_end": null,
           "revenue_growth_yoy_pct": null
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Profitable momentum screen passed; 1Y return +149.7% and price +12.0% vs 50-day average."
+          "Profitable momentum screen passed; 1Y return +21.0% and price +16.0% vs 50-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -788,8 +658,8 @@
           "earnings": 85.0,
           "financial_strength": null,
           "quality": null,
-          "trend": 86.3,
-          "value": 39.1
+          "trend": 86.6,
+          "value": 8.3
         },
         "sector": "Unclassified",
         "source": {
@@ -799,17 +669,82 @@
         "status": "quote_only",
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
-      "return_1y_pct": 149.7,
-      "score": 86.3,
-      "ticker": "VSTS",
-      "trailing_pe": 98.94
+      "return_1y_pct": 20.97,
+      "score": 86.6,
+      "ticker": "TAC",
+      "trailing_pe": 194.75
+    },
+    {
+      "action": "buy_candidate",
+      "analyst_rating": "1.5 - Buy",
+      "average_volume_3m": 1726945.0,
+      "distance_ma200_pct": 62.56,
+      "distance_ma50_pct": 14.11,
+      "earnings_date_is_estimate": true,
+      "entry_label": "Wait for pullback",
+      "entry_posture": "wait_for_pullback",
+      "eps_forward": 3.27,
+      "eps_forward_growth_pct": -11.34,
+      "eps_ttm": 3.69,
+      "exchange": "NYSE",
+      "forward_pe": 40.09,
+      "market_cap": 10657918976.0,
+      "name": "Hinge Health, Inc.",
+      "next_earnings_date": "2026-11-02",
+      "price": 131.14,
+      "price_to_book": 35.57,
+      "profitable": true,
+      "range_position": 0.98,
+      "range_width_pct": 78.87,
+      "reason": "Profitable momentum screen passed; 1Y return +176.0% and price +14.1% vs 50-day average.",
+      "research": {
+        "business_model": "quote_only",
+        "confidence": "low",
+        "decision": "wait_watch",
+        "decision_label": "Wait / watch",
+        "decision_score": 52.8,
+        "earnings": {
+          "assessment": "Filing review pending",
+          "filed_at": null,
+          "latest_report_form": null,
+          "net_income_growth_yoy_pct": null,
+          "next_earnings_date": "2026-11-02",
+          "period_end": null,
+          "revenue_growth_yoy_pct": null
+        },
+        "industry": "SEC classification pending",
+        "key_takeaways": [
+          "Profitable momentum screen passed; 1Y return +176.0% and price +14.1% vs 50-day average."
+        ],
+        "risks": [
+          "Low-confidence decision until SEC filing facts are available."
+        ],
+        "scorecard": {
+          "earnings": 35.0,
+          "financial_strength": null,
+          "quality": null,
+          "trend": 86.5,
+          "value": 13.5
+        },
+        "sector": "Unclassified",
+        "source": {
+          "name": "Market quote snapshot",
+          "url": "https://finance.yahoo.com/"
+        },
+        "status": "quote_only",
+        "valuation_model": "P/E and forward earnings; filing evidence pending"
+      },
+      "return_1y_pct": 176.04,
+      "score": 86.5,
+      "ticker": "HNGE",
+      "trailing_pe": 35.54
     },
     {
       "action": "buy_candidate",
       "analyst_rating": "2.6 - Hold",
       "average_volume_3m": 3546717.0,
-      "distance_ma200_pct": 65.02,
-      "distance_ma50_pct": 18.18,
+      "distance_ma200_pct": 65.05,
+      "distance_ma50_pct": 18.2,
       "earnings_date_is_estimate": true,
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
@@ -818,21 +753,21 @@
       "eps_ttm": 0.13,
       "exchange": "NasdaqGS",
       "forward_pe": 22.38,
-      "market_cap": 5775091200.0,
+      "market_cap": 5776136192.0,
       "name": "Tenable Holdings, Inc.",
       "next_earnings_date": "2026-10-28",
-      "price": 55.26,
-      "price_to_book": -219.29,
+      "price": 55.27,
+      "price_to_book": -219.33,
       "profitable": true,
       "range_position": 0.92,
-      "range_width_pct": 77.8,
+      "range_width_pct": 77.78,
       "reason": "Profitable momentum screen passed; 1Y return +130.2% and price +18.2% vs 50-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
         "decision": "research_buy",
         "decision_label": "Research-qualified",
-        "decision_score": 71.6,
+        "decision_score": 71.5,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -853,7 +788,7 @@
           "earnings": 85.0,
           "financial_strength": null,
           "quality": null,
-          "trend": 86.1,
+          "trend": 86.0,
           "value": 29.4
         },
         "sector": "Unclassified",
@@ -865,9 +800,74 @@
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
       "return_1y_pct": 130.2,
-      "score": 86.1,
+      "score": 86.0,
       "ticker": "TENB",
-      "trailing_pe": 425.08
+      "trailing_pe": 425.15
+    },
+    {
+      "action": "buy_candidate",
+      "analyst_rating": "1.4 - Strong Buy",
+      "average_volume_3m": 3186159.0,
+      "distance_ma200_pct": 34.93,
+      "distance_ma50_pct": 8.84,
+      "earnings_date_is_estimate": true,
+      "entry_label": "Wait for pullback",
+      "entry_posture": "wait_for_pullback",
+      "eps_forward": 1.25,
+      "eps_forward_growth_pct": 197.68,
+      "eps_ttm": 0.42,
+      "exchange": "NasdaqGS",
+      "forward_pe": 18.39,
+      "market_cap": 8010008576.0,
+      "name": "Amneal Pharmaceuticals, Inc.",
+      "next_earnings_date": "2026-11-03",
+      "price": 22.99,
+      "price_to_book": 15.08,
+      "profitable": true,
+      "range_position": 0.93,
+      "range_width_pct": 52.94,
+      "reason": "Profitable momentum screen passed; 1Y return +69.7% and price +8.8% vs 50-day average.",
+      "research": {
+        "business_model": "quote_only",
+        "confidence": "low",
+        "decision": "research_buy",
+        "decision_label": "Research-qualified",
+        "decision_score": 73.1,
+        "earnings": {
+          "assessment": "Filing review pending",
+          "filed_at": null,
+          "latest_report_form": null,
+          "net_income_growth_yoy_pct": null,
+          "next_earnings_date": "2026-11-03",
+          "period_end": null,
+          "revenue_growth_yoy_pct": null
+        },
+        "industry": "SEC classification pending",
+        "key_takeaways": [
+          "Profitable momentum screen passed; 1Y return +69.7% and price +8.8% vs 50-day average."
+        ],
+        "risks": [
+          "Low-confidence decision until SEC filing facts are available."
+        ],
+        "scorecard": {
+          "earnings": 85.0,
+          "financial_strength": null,
+          "quality": null,
+          "trend": 85.8,
+          "value": 36.0
+        },
+        "sector": "Unclassified",
+        "source": {
+          "name": "Market quote snapshot",
+          "url": "https://finance.yahoo.com/"
+        },
+        "status": "quote_only",
+        "valuation_model": "P/E and forward earnings; filing evidence pending"
+      },
+      "return_1y_pct": 69.7,
+      "score": 85.8,
+      "ticker": "AMRX",
+      "trailing_pe": 54.74
     }
   ],
   "deep_research": {
@@ -877,14 +877,14 @@
     "researched_count": 15,
     "status": "available"
   },
-  "generated_at": "2026-12-23T19:47:56.534678+00:00",
+  "generated_at": "2026-12-23T22:37:33.298483+00:00",
   "hold_watch": [
     {
       "action": "hold_watch",
       "analyst_rating": "1.7 - Buy",
       "average_volume_3m": 2704575.0,
-      "distance_ma200_pct": 25.51,
-      "distance_ma50_pct": 13.95,
+      "distance_ma200_pct": 25.41,
+      "distance_ma50_pct": 13.86,
       "earnings_date_is_estimate": true,
       "entry_label": "No entry signal",
       "entry_posture": "not_applicable",
@@ -892,16 +892,16 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -0.33,
       "exchange": "NYSE",
-      "forward_pe": 358.0,
-      "market_cap": 12383817728.0,
+      "forward_pe": 357.71,
+      "market_cap": 12373591040.0,
       "name": "Janus Living, Inc.",
       "next_earnings_date": "2026-11-02",
-      "price": 36.33,
-      "price_to_book": 2.74,
+      "price": 36.3,
+      "price_to_book": 2.73,
       "profitable": false,
       "range_position": 0.98,
-      "range_width_pct": 38.18,
-      "reason": "Mixed or extended setup; score 89.2/100 and price +14.0% vs 50-day average.",
+      "range_width_pct": 38.21,
+      "reason": "Mixed or extended setup; score 89.1/100 and price +13.9% vs 50-day average.",
       "research": {
         "business_model": "reit",
         "confidence": "low",
@@ -937,13 +937,13 @@
         },
         "risks": [
           "Confirm FFO/AFFO, occupancy and debt maturities before acting.",
-          "Valuation is demanding at approximately 358.0x earnings."
+          "Valuation is demanding at approximately 357.7x earnings."
         ],
         "scorecard": {
           "earnings": 85.0,
           "financial_strength": 100.0,
           "quality": null,
-          "trend": 89.2,
+          "trend": 89.1,
           "value": 0.0
         },
         "sector": "Real Estate",
@@ -957,98 +957,16 @@
         "valuation_model": "P/FFO, AFFO growth, leverage and occupancy; SEC score is preliminary"
       },
       "return_1y_pct": 51.36,
-      "score": 89.2,
+      "score": 89.1,
       "ticker": "JAN",
-      "trailing_pe": null
-    },
-    {
-      "action": "hold_watch",
-      "analyst_rating": null,
-      "average_volume_3m": 1677579.0,
-      "distance_ma200_pct": 44.9,
-      "distance_ma50_pct": 17.07,
-      "earnings_date_is_estimate": true,
-      "entry_label": "No entry signal",
-      "entry_posture": "not_applicable",
-      "eps_forward": 0.41,
-      "eps_forward_growth_pct": null,
-      "eps_ttm": -0.96,
-      "exchange": "NasdaqGS",
-      "forward_pe": 26.28,
-      "market_cap": 2007382400.0,
-      "name": "Liberty Latin America Ltd.",
-      "next_earnings_date": "2026-11-04",
-      "price": 10.78,
-      "price_to_book": 4.6,
-      "profitable": false,
-      "range_position": 0.96,
-      "range_width_pct": 59.34,
-      "reason": "Mixed or extended setup; score 88.2/100 and price +17.1% vs 50-day average.",
-      "research": {
-        "business_model": "operating_company",
-        "confidence": "medium",
-        "decision": "avoid_review",
-        "decision_label": "Avoid / sell review",
-        "decision_score": 26.7,
-        "earnings": {
-          "assessment": "Loss-making; thesis requires stronger evidence",
-          "filed_at": "2026-11-04",
-          "latest_report_form": "10-Q",
-          "net_income_growth_yoy_pct": -2248.5,
-          "next_earnings_date": "2026-11-04",
-          "period_end": "2026-09-30",
-          "report_url": "https://www.sec.gov/Archives/edgar/data/1712184/000171218426000162/lila-20260930.htm",
-          "revenue_growth_yoy_pct": null
-        },
-        "industry": "Cable & Other Pay Television Services",
-        "key_takeaways": [
-          "Loss-making; thesis requires stronger evidence",
-          "Latest comparable period: net income -2248.5% YoY.",
-          "Cash-return lens: FCF yield -0.5%, ROIC proxy 1.1%."
-        ],
-        "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
-        "metrics": {
-          "debt_to_equity": 15.02,
-          "equity_to_assets_pct": 4.5,
-          "fcf_margin_pct": null,
-          "fcf_yield_pct": -0.5,
-          "net_debt_to_fcf": null,
-          "normalized_fcf_yield_pct": 5.3,
-          "operating_margin_pct": null,
-          "roe_pct": -110.0,
-          "roic_proxy_pct": 1.1
-        },
-        "risks": [
-          "Debt-to-equity is elevated at 15.0x."
-        ],
-        "scorecard": {
-          "earnings": 42.5,
-          "financial_strength": 0.0,
-          "quality": 5.5,
-          "trend": 88.2,
-          "value": 19.0
-        },
-        "sector": "Other",
-        "sic": 4841,
-        "source": {
-          "as_of": "2026-11-04",
-          "name": "SEC EDGAR company facts and filings",
-          "url": "https://www.sec.gov/edgar/browse/?CIK=0001712184"
-        },
-        "status": "sec_fundamentals",
-        "valuation_model": "ROIC, FCF yield, margins, growth and balance-sheet resilience"
-      },
-      "return_1y_pct": 109.46,
-      "score": 88.2,
-      "ticker": "LILAK",
       "trailing_pe": null
     },
     {
       "action": "hold_watch",
       "analyst_rating": "3.0 - Hold",
       "average_volume_3m": 3559748.0,
-      "distance_ma200_pct": 67.59,
-      "distance_ma50_pct": 17.92,
+      "distance_ma200_pct": 68.23,
+      "distance_ma50_pct": 18.36,
       "earnings_date_is_estimate": true,
       "entry_label": "No entry signal",
       "entry_posture": "not_applicable",
@@ -1056,16 +974,16 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -0.66,
       "exchange": "NasdaqGS",
-      "forward_pe": 91.55,
-      "market_cap": 3629990912.0,
+      "forward_pe": 91.89,
+      "market_cap": 3643733248.0,
       "name": "Surgery Partners, Inc.",
       "next_earnings_date": null,
-      "price": 27.74,
-      "price_to_book": 2.16,
+      "price": 27.84,
+      "price_to_book": 2.17,
       "profitable": false,
       "range_position": 1.0,
-      "range_width_pct": 59.13,
-      "reason": "Mixed or extended setup; score 88.1/100 and price +17.9% vs 50-day average.",
+      "range_width_pct": 58.98,
+      "reason": "Mixed or extended setup; score 88.3/100 and price +18.4% vs 50-day average.",
       "research": {
         "business_model": "healthcare",
         "confidence": "high",
@@ -1101,14 +1019,14 @@
           "roic_proxy_pct": 5.9
         },
         "risks": [
-          "Valuation is demanding at approximately 91.5x earnings.",
+          "Valuation is demanding at approximately 91.9x earnings.",
           "Debt-to-equity is elevated at 2.2x."
         ],
         "scorecard": {
           "earnings": 61.7,
           "financial_strength": 0.3,
           "quality": 71.7,
-          "trend": 88.1,
+          "trend": 88.3,
           "value": 36.7
         },
         "sector": "Healthcare",
@@ -1122,7 +1040,7 @@
         "valuation_model": "Pipeline/product durability, margins, FCF and balance-sheet runway"
       },
       "return_1y_pct": 74.28,
-      "score": 88.1,
+      "score": 88.3,
       "ticker": "SGRY",
       "trailing_pe": null
     },
@@ -1130,8 +1048,8 @@
       "action": "hold_watch",
       "analyst_rating": "1.9 - Buy",
       "average_volume_3m": 1471483.0,
-      "distance_ma200_pct": 27.94,
-      "distance_ma50_pct": 14.53,
+      "distance_ma200_pct": 28.98,
+      "distance_ma50_pct": 15.47,
       "earnings_date_is_estimate": true,
       "entry_label": "No entry signal",
       "entry_posture": "not_applicable",
@@ -1139,22 +1057,22 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -10.43,
       "exchange": "NYSE",
-      "forward_pe": 21.78,
-      "market_cap": 8859333632.0,
+      "forward_pe": 21.95,
+      "market_cap": 8931405824.0,
       "name": "Ralliant Corporation",
       "next_earnings_date": "2026-11-04",
-      "price": 79.9,
-      "price_to_book": 5.48,
+      "price": 80.55,
+      "price_to_book": 5.52,
       "profitable": false,
-      "range_position": 0.99,
-      "range_width_pct": 53.67,
-      "reason": "Mixed or extended setup; score 86.5/100 and price +14.5% vs 50-day average.",
+      "range_position": 1.0,
+      "range_width_pct": 53.72,
+      "reason": "Mixed or extended setup; score 86.6/100 and price +15.5% vs 50-day average.",
       "research": {
         "business_model": "operating_company",
         "confidence": "high",
         "decision": "hold_watch",
         "decision_label": "Hold / watch",
-        "decision_score": 57.2,
+        "decision_score": 57.1,
         "earnings": {
           "assessment": "Loss-making; thesis requires stronger evidence",
           "filed_at": "2026-11-04",
@@ -1190,8 +1108,8 @@
           "earnings": 91.9,
           "financial_strength": 44.4,
           "quality": 28.8,
-          "trend": 86.5,
-          "value": 53.7
+          "trend": 86.6,
+          "value": 53.4
         },
         "sector": "Other",
         "sic": 3823,
@@ -1204,164 +1122,16 @@
         "valuation_model": "ROIC, FCF yield, margins, growth and balance-sheet resilience"
       },
       "return_1y_pct": 54.44,
-      "score": 86.5,
+      "score": 86.6,
       "ticker": "RAL",
-      "trailing_pe": null
-    },
-    {
-      "action": "hold_watch",
-      "analyst_rating": "1.6 - Buy",
-      "average_volume_3m": 2557229.0,
-      "distance_ma200_pct": 13.68,
-      "distance_ma50_pct": 8.25,
-      "earnings_date_is_estimate": true,
-      "entry_label": "No entry signal",
-      "entry_posture": "not_applicable",
-      "eps_forward": 1.9,
-      "eps_forward_growth_pct": null,
-      "eps_ttm": -0.11,
-      "exchange": "NYSE",
-      "forward_pe": 103.49,
-      "market_cap": 46238945280.0,
-      "name": "Live Nation Entertainment, Inc.",
-      "next_earnings_date": "2026-11-05",
-      "price": 196.18,
-      "price_to_book": 99.28,
-      "profitable": false,
-      "range_position": 0.98,
-      "range_width_pct": 31.17,
-      "reason": "Mixed or extended setup; score 85.2/100 and price +8.3% vs 50-day average.",
-      "research": {
-        "business_model": "operating_company",
-        "confidence": "high",
-        "decision": "hold_watch",
-        "decision_label": "Hold / watch",
-        "decision_score": 49.5,
-        "earnings": {
-          "assessment": "Mixed earnings report",
-          "filed_at": "2026-11-05",
-          "latest_report_form": "10-Q",
-          "net_income_growth_yoy_pct": 3.8,
-          "next_earnings_date": "2026-11-05",
-          "period_end": "2026-09-30",
-          "report_url": "https://www.sec.gov/Archives/edgar/data/1335258/000133525826000053/lyv-20260930.htm",
-          "revenue_growth_yoy_pct": 18.9
-        },
-        "industry": "Services-Amusement & Recreation Services",
-        "key_takeaways": [
-          "Mixed earnings report",
-          "Latest comparable period: revenue +18.9% YoY, net income +3.8% YoY.",
-          "Cash-return lens: FCF yield 0.7%, ROIC proxy n/a%."
-        ],
-        "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
-        "metrics": {
-          "debt_to_equity": 6.33,
-          "equity_to_assets_pct": 1.2,
-          "fcf_margin_pct": 1.3,
-          "fcf_yield_pct": 0.7,
-          "net_debt_to_fcf": 0.0,
-          "normalized_fcf_yield_pct": 2.0,
-          "operating_margin_pct": 5.0,
-          "roe_pct": 183.0,
-          "roic_proxy_pct": null
-        },
-        "risks": [
-          "Valuation is demanding at approximately 103.5x earnings.",
-          "Debt-to-equity is elevated at 6.3x."
-        ],
-        "scorecard": {
-          "earnings": 77.9,
-          "financial_strength": 66.7,
-          "quality": 42.2,
-          "trend": 85.2,
-          "value": 0.0
-        },
-        "sector": "Other",
-        "sic": 7900,
-        "source": {
-          "as_of": "2026-11-05",
-          "name": "SEC EDGAR company facts and filings",
-          "url": "https://www.sec.gov/edgar/browse/?CIK=0001335258"
-        },
-        "status": "sec_fundamentals",
-        "valuation_model": "ROIC, FCF yield, margins, growth and balance-sheet resilience"
-      },
-      "return_1y_pct": 31.34,
-      "score": 85.2,
-      "ticker": "LYV",
-      "trailing_pe": null
-    },
-    {
-      "action": "hold_watch",
-      "analyst_rating": "1.3 - Strong Buy",
-      "average_volume_3m": 2109537.0,
-      "distance_ma200_pct": 45.03,
-      "distance_ma50_pct": 11.33,
-      "earnings_date_is_estimate": true,
-      "entry_label": "No entry signal",
-      "entry_posture": "not_applicable",
-      "eps_forward": -0.05,
-      "eps_forward_growth_pct": null,
-      "eps_ttm": -0.45,
-      "exchange": "NasdaqGS",
-      "forward_pe": -678.38,
-      "market_cap": 5125016064.0,
-      "name": "Adaptive Biotechnologies Corpor",
-      "next_earnings_date": "2026-11-04",
-      "price": 31.66,
-      "price_to_book": 29.02,
-      "profitable": false,
-      "range_position": 0.91,
-      "range_width_pct": 68.29,
-      "reason": "Mixed or extended setup; score 84.9/100 and price +11.3% vs 50-day average.",
-      "research": {
-        "business_model": "quote_only",
-        "confidence": "low",
-        "decision": "wait_watch",
-        "decision_label": "Wait / watch",
-        "decision_score": 60.9,
-        "earnings": {
-          "assessment": "Filing review pending",
-          "filed_at": null,
-          "latest_report_form": null,
-          "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-11-04",
-          "period_end": null,
-          "revenue_growth_yoy_pct": null
-        },
-        "industry": "SEC classification pending",
-        "key_takeaways": [
-          "Mixed or extended setup; score 84.9/100 and price +11.3% vs 50-day average."
-        ],
-        "risks": [
-          "Low-confidence decision until SEC filing facts are available."
-        ],
-        "scorecard": {
-          "earnings": 25.0,
-          "financial_strength": null,
-          "quality": null,
-          "trend": 84.9,
-          "value": null
-        },
-        "sector": "Unclassified",
-        "source": {
-          "name": "Market quote snapshot",
-          "url": "https://finance.yahoo.com/"
-        },
-        "status": "quote_only",
-        "valuation_model": "P/E and forward earnings; filing evidence pending"
-      },
-      "return_1y_pct": 97.06,
-      "score": 84.9,
-      "ticker": "ADPT",
       "trailing_pe": null
     },
     {
       "action": "hold_watch",
       "analyst_rating": null,
       "average_volume_3m": 24199470.0,
-      "distance_ma200_pct": 58.85,
-      "distance_ma50_pct": 15.16,
+      "distance_ma200_pct": 62.74,
+      "distance_ma50_pct": 17.97,
       "earnings_date_is_estimate": true,
       "entry_label": "No entry signal",
       "entry_posture": "not_applicable",
@@ -1369,16 +1139,180 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -0.28,
       "exchange": "NYSE",
-      "forward_pe": 40.89,
-      "market_cap": 3284784896.0,
+      "forward_pe": 41.89,
+      "market_cap": 3365119232.0,
       "name": "AMC Entertainment Holdings, Inc",
       "next_earnings_date": "2026-11-04",
-      "price": 3.68,
-      "price_to_book": -2.45,
+      "price": 3.77,
+      "price_to_book": -2.5,
       "profitable": false,
-      "range_position": 0.92,
-      "range_width_pct": 81.25,
-      "reason": "Mixed or extended setup; score 84.9/100 and price +15.2% vs 50-day average.",
+      "range_position": 0.95,
+      "range_width_pct": 79.31,
+      "reason": "Mixed or extended setup; score 85.8/100 and price +18.0% vs 50-day average.",
+      "research": {
+        "business_model": "operating_company",
+        "confidence": "high",
+        "decision": "avoid_review",
+        "decision_label": "Avoid / sell review",
+        "decision_score": 29.6,
+        "earnings": {
+          "assessment": "Loss-making; thesis requires stronger evidence",
+          "filed_at": "2026-11-04",
+          "latest_report_form": "10-Q",
+          "net_income_growth_yoy_pct": null,
+          "next_earnings_date": "2026-11-04",
+          "period_end": "2026-09-30",
+          "report_url": "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000075/amc-20260930x10q.htm",
+          "revenue_growth_yoy_pct": 31.6
+        },
+        "industry": "Services-Motion Picture Theaters",
+        "key_takeaways": [
+          "Loss-making; thesis requires stronger evidence",
+          "Latest comparable period: revenue +31.6% YoY.",
+          "Cash-return lens: FCF yield n/a%, ROIC proxy -0.8%."
+        ],
+        "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
+        "metrics": {
+          "debt_to_equity": null,
+          "equity_to_assets_pct": -23.6,
+          "fcf_margin_pct": null,
+          "fcf_yield_pct": null,
+          "net_debt_to_fcf": null,
+          "normalized_fcf_yield_pct": null,
+          "operating_margin_pct": -0.4,
+          "roe_pct": null,
+          "roic_proxy_pct": -0.8
+        },
+        "risks": [
+          "Review company-specific competition, management and concentration before sizing a position."
+        ],
+        "scorecard": {
+          "earnings": 92.5,
+          "financial_strength": 0.6,
+          "quality": 0.0,
+          "trend": 85.8,
+          "value": 0.0
+        },
+        "sector": "Other",
+        "sic": 7830,
+        "source": {
+          "as_of": "2026-11-04",
+          "name": "SEC EDGAR company facts and filings",
+          "url": "https://www.sec.gov/edgar/browse/?CIK=0001411579"
+        },
+        "status": "sec_fundamentals",
+        "valuation_model": "ROIC, FCF yield, margins, growth and balance-sheet resilience"
+      },
+      "return_1y_pct": 110.12,
+      "score": 85.8,
+      "ticker": "AMC",
+      "trailing_pe": null
+    },
+    {
+      "action": "hold_watch",
+      "analyst_rating": "1.3 - Strong Buy",
+      "average_volume_3m": 2109537.0,
+      "distance_ma200_pct": 44.94,
+      "distance_ma50_pct": 11.26,
+      "earnings_date_is_estimate": true,
+      "entry_label": "No entry signal",
+      "entry_posture": "not_applicable",
+      "eps_forward": -0.05,
+      "eps_forward_growth_pct": null,
+      "eps_ttm": -0.45,
+      "exchange": "NasdaqGS",
+      "forward_pe": -677.95,
+      "market_cap": 5121778176.0,
+      "name": "Adaptive Biotechnologies Corpor",
+      "next_earnings_date": "2026-11-04",
+      "price": 31.64,
+      "price_to_book": 29.0,
+      "profitable": false,
+      "range_position": 0.91,
+      "range_width_pct": 68.33,
+      "reason": "Mixed or extended setup; score 85.0/100 and price +11.3% vs 50-day average.",
+      "research": {
+        "business_model": "healthcare",
+        "confidence": "high",
+        "decision": "avoid_review",
+        "decision_label": "Avoid / sell review",
+        "decision_score": 28.0,
+        "earnings": {
+          "assessment": "Loss-making; thesis requires stronger evidence",
+          "filed_at": "2026-11-04",
+          "latest_report_form": "10-Q",
+          "net_income_growth_yoy_pct": -69.9,
+          "next_earnings_date": "2026-11-04",
+          "period_end": "2026-09-30",
+          "report_url": "https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/adpt-20260930.htm",
+          "revenue_growth_yoy_pct": -10.7
+        },
+        "industry": "Biological Products, (No Diagnostic Substances)",
+        "key_takeaways": [
+          "Loss-making; thesis requires stronger evidence",
+          "Latest comparable period: revenue -10.7% YoY, net income -69.9% YoY.",
+          "Cash-return lens: FCF yield -1.0%, ROIC proxy -16.1%."
+        ],
+        "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
+        "metrics": {
+          "debt_to_equity": 0.6,
+          "equity_to_assets_pct": 42.7,
+          "fcf_margin_pct": -17.7,
+          "fcf_yield_pct": -1.0,
+          "net_debt_to_fcf": null,
+          "normalized_fcf_yield_pct": -1.9,
+          "operating_margin_pct": -20.6,
+          "roe_pct": -27.2,
+          "roic_proxy_pct": -16.1
+        },
+        "risks": [
+          "Review company-specific competition, management and concentration before sizing a position."
+        ],
+        "scorecard": {
+          "earnings": 28.3,
+          "financial_strength": 59.9,
+          "quality": 0.0,
+          "trend": 85.0,
+          "value": 0.0
+        },
+        "sector": "Healthcare",
+        "sic": 2836,
+        "source": {
+          "as_of": "2026-11-04",
+          "name": "SEC EDGAR company facts and filings",
+          "url": "https://www.sec.gov/edgar/browse/?CIK=0001478320"
+        },
+        "status": "sec_fundamentals",
+        "valuation_model": "Pipeline/product durability, margins, FCF and balance-sheet runway"
+      },
+      "return_1y_pct": 97.06,
+      "score": 85.0,
+      "ticker": "ADPT",
+      "trailing_pe": null
+    },
+    {
+      "action": "hold_watch",
+      "analyst_rating": "1.6 - Buy",
+      "average_volume_3m": 2557229.0,
+      "distance_ma200_pct": 13.51,
+      "distance_ma50_pct": 8.09,
+      "earnings_date_is_estimate": true,
+      "entry_label": "No entry signal",
+      "entry_posture": "not_applicable",
+      "eps_forward": 1.9,
+      "eps_forward_growth_pct": null,
+      "eps_ttm": -0.11,
+      "exchange": "NYSE",
+      "forward_pe": 103.34,
+      "market_cap": 46170595328.0,
+      "name": "Live Nation Entertainment, Inc.",
+      "next_earnings_date": "2026-11-05",
+      "price": 195.89,
+      "price_to_book": 99.13,
+      "profitable": false,
+      "range_position": 0.97,
+      "range_width_pct": 31.21,
+      "reason": "Mixed or extended setup; score 84.9/100 and price +8.1% vs 50-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
@@ -1390,13 +1324,13 @@
           "filed_at": null,
           "latest_report_form": null,
           "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-11-04",
+          "next_earnings_date": "2026-11-05",
           "period_end": null,
           "revenue_growth_yoy_pct": null
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Mixed or extended setup; score 84.9/100 and price +15.2% vs 50-day average."
+          "Mixed or extended setup; score 84.9/100 and price +8.1% vs 50-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -1416,82 +1350,17 @@
         "status": "quote_only",
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
-      "return_1y_pct": 110.12,
+      "return_1y_pct": 31.34,
       "score": 84.9,
-      "ticker": "AMC",
-      "trailing_pe": null
-    },
-    {
-      "action": "hold_watch",
-      "analyst_rating": "2.2 - Buy",
-      "average_volume_3m": 1277822.0,
-      "distance_ma200_pct": 11.49,
-      "distance_ma50_pct": 16.01,
-      "earnings_date_is_estimate": true,
-      "entry_label": "No entry signal",
-      "entry_posture": "not_applicable",
-      "eps_forward": -1.57,
-      "eps_forward_growth_pct": null,
-      "eps_ttm": -0.73,
-      "exchange": "NYSE",
-      "forward_pe": -23.0,
-      "market_cap": 24706353152.0,
-      "name": "Brookfield Renewable Partners L",
-      "next_earnings_date": "2026-11-04",
-      "price": 36.14,
-      "price_to_book": 2.79,
-      "profitable": false,
-      "range_position": 0.83,
-      "range_width_pct": 31.57,
-      "reason": "Mixed or extended setup; score 84.7/100 and price +16.0% vs 50-day average.",
-      "research": {
-        "business_model": "quote_only",
-        "confidence": "low",
-        "decision": "wait_watch",
-        "decision_label": "Wait / watch",
-        "decision_score": 60.8,
-        "earnings": {
-          "assessment": "Filing review pending",
-          "filed_at": null,
-          "latest_report_form": null,
-          "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-11-04",
-          "period_end": null,
-          "revenue_growth_yoy_pct": null
-        },
-        "industry": "SEC classification pending",
-        "key_takeaways": [
-          "Mixed or extended setup; score 84.7/100 and price +16.0% vs 50-day average."
-        ],
-        "risks": [
-          "Low-confidence decision until SEC filing facts are available."
-        ],
-        "scorecard": {
-          "earnings": 25.0,
-          "financial_strength": null,
-          "quality": null,
-          "trend": 84.7,
-          "value": null
-        },
-        "sector": "Unclassified",
-        "source": {
-          "name": "Market quote snapshot",
-          "url": "https://finance.yahoo.com/"
-        },
-        "status": "quote_only",
-        "valuation_model": "P/E and forward earnings; filing evidence pending"
-      },
-      "return_1y_pct": 32.3,
-      "score": 84.7,
-      "ticker": "BEP",
+      "ticker": "LYV",
       "trailing_pe": null
     },
     {
       "action": "hold_watch",
       "analyst_rating": "1.3 - Strong Buy",
       "average_volume_3m": 3228722.0,
-      "distance_ma200_pct": 45.44,
-      "distance_ma50_pct": 18.62,
+      "distance_ma200_pct": 44.5,
+      "distance_ma50_pct": 17.85,
       "earnings_date_is_estimate": true,
       "entry_label": "No entry signal",
       "entry_posture": "not_applicable",
@@ -1499,22 +1368,22 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -1.38,
       "exchange": "NasdaqGS",
-      "forward_pe": 80.87,
-      "market_cap": 8604150784.0,
+      "forward_pe": 80.35,
+      "market_cap": 8548648448.0,
       "name": "Navan, Inc.",
       "next_earnings_date": "2026-12-08",
-      "price": 32.57,
-      "price_to_book": 6.43,
+      "price": 32.36,
+      "price_to_book": 6.39,
       "profitable": false,
-      "range_position": 0.91,
-      "range_width_pct": 82.36,
-      "reason": "Mixed or extended setup; score 84.5/100 and price +18.6% vs 50-day average.",
+      "range_position": 0.9,
+      "range_width_pct": 82.9,
+      "reason": "Mixed or extended setup; score 84.3/100 and price +17.9% vs 50-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
         "decision": "wait_watch",
         "decision_label": "Wait / watch",
-        "decision_score": 45.5,
+        "decision_score": 45.4,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -1526,7 +1395,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Mixed or extended setup; score 84.5/100 and price +18.6% vs 50-day average."
+          "Mixed or extended setup; score 84.3/100 and price +17.9% vs 50-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -1535,7 +1404,7 @@
           "earnings": 25.0,
           "financial_strength": null,
           "quality": null,
-          "trend": 84.5,
+          "trend": 84.3,
           "value": 0.0
         },
         "sector": "Unclassified",
@@ -1547,16 +1416,81 @@
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
       "return_1y_pct": 100.69,
-      "score": 84.5,
+      "score": 84.3,
       "ticker": "NAVN",
+      "trailing_pe": null
+    },
+    {
+      "action": "hold_watch",
+      "analyst_rating": "2.2 - Buy",
+      "average_volume_3m": 1277822.0,
+      "distance_ma200_pct": 10.75,
+      "distance_ma50_pct": 15.24,
+      "earnings_date_is_estimate": true,
+      "entry_label": "No entry signal",
+      "entry_posture": "not_applicable",
+      "eps_forward": -1.57,
+      "eps_forward_growth_pct": null,
+      "eps_ttm": -0.73,
+      "exchange": "NYSE",
+      "forward_pe": -22.84,
+      "market_cap": 24542283776.0,
+      "name": "Brookfield Renewable Partners L",
+      "next_earnings_date": "2026-11-04",
+      "price": 35.9,
+      "price_to_book": 2.78,
+      "profitable": false,
+      "range_position": 0.81,
+      "range_width_pct": 31.78,
+      "reason": "Mixed or extended setup; score 84.0/100 and price +15.2% vs 50-day average.",
+      "research": {
+        "business_model": "quote_only",
+        "confidence": "low",
+        "decision": "wait_watch",
+        "decision_label": "Wait / watch",
+        "decision_score": 60.4,
+        "earnings": {
+          "assessment": "Filing review pending",
+          "filed_at": null,
+          "latest_report_form": null,
+          "net_income_growth_yoy_pct": null,
+          "next_earnings_date": "2026-11-04",
+          "period_end": null,
+          "revenue_growth_yoy_pct": null
+        },
+        "industry": "SEC classification pending",
+        "key_takeaways": [
+          "Mixed or extended setup; score 84.0/100 and price +15.2% vs 50-day average."
+        ],
+        "risks": [
+          "Low-confidence decision until SEC filing facts are available."
+        ],
+        "scorecard": {
+          "earnings": 25.0,
+          "financial_strength": null,
+          "quality": null,
+          "trend": 84.0,
+          "value": null
+        },
+        "sector": "Unclassified",
+        "source": {
+          "name": "Market quote snapshot",
+          "url": "https://finance.yahoo.com/"
+        },
+        "status": "quote_only",
+        "valuation_model": "P/E and forward earnings; filing evidence pending"
+      },
+      "return_1y_pct": 32.3,
+      "score": 84.0,
+      "ticker": "BEP",
       "trailing_pe": null
     },
     {
       "action": "hold_watch",
       "analyst_rating": "1.4 - Strong Buy",
       "average_volume_3m": 2396756.0,
-      "distance_ma200_pct": 43.66,
-      "distance_ma50_pct": 13.16,
+      "distance_ma200_pct": 43.27,
+      "distance_ma50_pct": 12.85,
       "earnings_date_is_estimate": true,
       "entry_label": "No entry signal",
       "entry_posture": "not_applicable",
@@ -1564,16 +1498,16 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -0.18,
       "exchange": "NasdaqGS",
-      "forward_pe": 88.27,
-      "market_cap": 14676792320.0,
+      "forward_pe": 88.03,
+      "market_cap": 14636913664.0,
       "name": "JFrog Ltd.",
       "next_earnings_date": "2026-11-05",
-      "price": 117.77,
-      "price_to_book": 14.53,
+      "price": 117.45,
+      "price_to_book": 14.49,
       "profitable": false,
       "range_position": 0.93,
-      "range_width_pct": 76.48,
-      "reason": "Mixed or extended setup; score 84.1/100 and price +13.2% vs 50-day average.",
+      "range_width_pct": 76.69,
+      "reason": "Mixed or extended setup; score 84.0/100 and price +12.9% vs 50-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
@@ -1591,7 +1525,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Mixed or extended setup; score 84.1/100 and price +13.2% vs 50-day average."
+          "Mixed or extended setup; score 84.0/100 and price +12.9% vs 50-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -1600,7 +1534,7 @@
           "earnings": 25.0,
           "financial_strength": null,
           "quality": null,
-          "trend": 84.1,
+          "trend": 84.0,
           "value": 0.0
         },
         "sector": "Unclassified",
@@ -1612,7 +1546,7 @@
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
       "return_1y_pct": 80.81,
-      "score": 84.1,
+      "score": 84.0,
       "ticker": "FROG",
       "trailing_pe": null
     },
@@ -1620,8 +1554,8 @@
       "action": "hold_watch",
       "analyst_rating": "1.8 - Buy",
       "average_volume_3m": 2662101.0,
-      "distance_ma200_pct": 96.92,
-      "distance_ma50_pct": 18.94,
+      "distance_ma200_pct": 96.25,
+      "distance_ma50_pct": 18.53,
       "earnings_date_is_estimate": true,
       "entry_label": "No entry signal",
       "entry_posture": "not_applicable",
@@ -1629,16 +1563,16 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -2.74,
       "exchange": "NasdaqGS",
-      "forward_pe": -35.05,
-      "market_cap": 2228757504.0,
+      "forward_pe": -34.93,
+      "market_cap": 2221173504.0,
       "name": "Replimune Group, Inc.",
       "next_earnings_date": "2026-10-28",
-      "price": 23.51,
-      "price_to_book": 10.88,
+      "price": 23.43,
+      "price_to_book": 10.85,
       "profitable": false,
-      "range_position": 0.86,
-      "range_width_pct": 109.44,
-      "reason": "Mixed or extended setup; score 83.9/100 and price +18.9% vs 50-day average.",
+      "range_position": 0.85,
+      "range_width_pct": 109.82,
+      "reason": "Mixed or extended setup; score 83.9/100 and price +18.5% vs 50-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
@@ -1656,7 +1590,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Mixed or extended setup; score 83.9/100 and price +18.9% vs 50-day average."
+          "Mixed or extended setup; score 83.9/100 and price +18.5% vs 50-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -1685,8 +1619,8 @@
       "action": "hold_watch",
       "analyst_rating": "2.3 - Buy",
       "average_volume_3m": 1015951.0,
-      "distance_ma200_pct": 63.09,
-      "distance_ma50_pct": 15.75,
+      "distance_ma200_pct": 63.02,
+      "distance_ma50_pct": 15.7,
       "earnings_date_is_estimate": true,
       "entry_label": "No entry signal",
       "entry_posture": "not_applicable",
@@ -1694,22 +1628,22 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -3.4,
       "exchange": "NasdaqGS",
-      "forward_pe": 56.73,
-      "market_cap": 2109096320.0,
+      "forward_pe": 56.71,
+      "market_cap": 2108256128.0,
       "name": "Azenta, Inc.",
       "next_earnings_date": "2026-11-10",
-      "price": 50.21,
+      "price": 50.19,
       "price_to_book": 1.5,
       "profitable": false,
       "range_position": 0.95,
-      "range_width_pct": 71.8,
-      "reason": "Mixed or extended setup; score 83.8/100 and price +15.7% vs 50-day average.",
+      "range_width_pct": 71.83,
+      "reason": "Mixed or extended setup; score 83.9/100 and price +15.7% vs 50-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
         "decision": "wait_watch",
         "decision_label": "Wait / watch",
-        "decision_score": 45.2,
+        "decision_score": 45.3,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -1721,7 +1655,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Mixed or extended setup; score 83.8/100 and price +15.7% vs 50-day average."
+          "Mixed or extended setup; score 83.9/100 and price +15.7% vs 50-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -1730,7 +1664,7 @@
           "earnings": 25.0,
           "financial_strength": null,
           "quality": null,
-          "trend": 83.8,
+          "trend": 83.9,
           "value": 0.0
         },
         "sector": "Unclassified",
@@ -1742,8 +1676,73 @@
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
       "return_1y_pct": 48.8,
-      "score": 83.8,
+      "score": 83.9,
       "ticker": "AZTA",
+      "trailing_pe": null
+    },
+    {
+      "action": "hold_watch",
+      "analyst_rating": "3.0 - Hold",
+      "average_volume_3m": 13847582.0,
+      "distance_ma200_pct": 111.17,
+      "distance_ma50_pct": 9.7,
+      "earnings_date_is_estimate": true,
+      "entry_label": "No entry signal",
+      "entry_posture": "not_applicable",
+      "eps_forward": -4.05,
+      "eps_forward_growth_pct": null,
+      "eps_ttm": -7.04,
+      "exchange": "NasdaqGS",
+      "forward_pe": -62.22,
+      "market_cap": 102013034496.0,
+      "name": "Moderna, Inc.",
+      "next_earnings_date": "2026-11-06",
+      "price": 252.12,
+      "price_to_book": 14.9,
+      "profitable": false,
+      "range_position": 0.88,
+      "range_width_pct": 100.52,
+      "reason": "Mixed or extended setup; score 83.6/100 and price +9.7% vs 50-day average.",
+      "research": {
+        "business_model": "quote_only",
+        "confidence": "low",
+        "decision": "wait_watch",
+        "decision_label": "Wait / watch",
+        "decision_score": 60.2,
+        "earnings": {
+          "assessment": "Filing review pending",
+          "filed_at": null,
+          "latest_report_form": null,
+          "net_income_growth_yoy_pct": null,
+          "next_earnings_date": "2026-11-06",
+          "period_end": null,
+          "revenue_growth_yoy_pct": null
+        },
+        "industry": "SEC classification pending",
+        "key_takeaways": [
+          "Mixed or extended setup; score 83.6/100 and price +9.7% vs 50-day average."
+        ],
+        "risks": [
+          "Low-confidence decision until SEC filing facts are available."
+        ],
+        "scorecard": {
+          "earnings": 25.0,
+          "financial_strength": null,
+          "quality": null,
+          "trend": 83.6,
+          "value": null
+        },
+        "sector": "Unclassified",
+        "source": {
+          "name": "Market quote snapshot",
+          "url": "https://finance.yahoo.com/"
+        },
+        "status": "quote_only",
+        "valuation_model": "P/E and forward earnings; filing evidence pending"
+      },
+      "return_1y_pct": 650.11,
+      "score": 83.6,
+      "ticker": "MRNA",
       "trailing_pe": null
     }
   ],
@@ -1765,8 +1764,8 @@
       "action": "sell_avoid",
       "analyst_rating": "1.5 - Buy",
       "average_volume_3m": 68668037.0,
-      "distance_ma200_pct": -67.97,
-      "distance_ma50_pct": -36.31,
+      "distance_ma200_pct": -67.48,
+      "distance_ma50_pct": -35.34,
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
@@ -1774,22 +1773,22 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -4.1,
       "exchange": "NasdaqGS",
-      "forward_pe": 46.15,
-      "market_cap": 5287493120.0,
+      "forward_pe": 46.85,
+      "market_cap": 5368120832.0,
       "name": "IREN LIMITED",
       "next_earnings_date": "2026-11-05",
-      "price": 12.46,
-      "price_to_book": 0.99,
+      "price": 12.65,
+      "price_to_book": 1.01,
       "profitable": false,
-      "range_position": 0.02,
-      "range_width_pct": 478.63,
-      "reason": "Below both trend averages; 1Y return -67.8% and price -68.0% vs 200-day average.",
+      "range_position": 0.03,
+      "range_width_pct": 471.44,
+      "reason": "Below both trend averages; 1Y return -67.8% and price -67.5% vs 200-day average.",
       "research": {
         "business_model": "financial",
         "confidence": "high",
         "decision": "avoid_review",
         "decision_label": "Avoid / sell review",
-        "decision_score": 63.1,
+        "decision_score": 62.9,
         "earnings": {
           "assessment": "Loss-making; thesis requires stronger evidence",
           "filed_at": "2026-11-05",
@@ -1804,29 +1803,29 @@
         "key_takeaways": [
           "Loss-making; thesis requires stronger evidence",
           "Latest comparable period: revenue +2757.1% YoY, net income -168.3% YoY.",
-          "Financial lens: ROE -16.8%, P/B 0.99x."
+          "Financial lens: ROE -16.8%, P/B 1.01x."
         ],
         "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
         "metrics": {
           "debt_to_equity": 1.81,
           "equity_to_assets_pct": 26.5,
           "fcf_margin_pct": -127.0,
-          "fcf_yield_pct": -17.0,
+          "fcf_yield_pct": -16.7,
           "net_debt_to_fcf": null,
-          "normalized_fcf_yield_pct": -6.2,
+          "normalized_fcf_yield_pct": -6.1,
           "operating_margin_pct": -148.0,
           "roe_pct": -16.8,
           "roic_proxy_pct": -17.6
         },
         "risks": [
-          "Valuation is demanding at approximately 46.1x earnings."
+          "Valuation is demanding at approximately 46.9x earnings."
         ],
         "scorecard": {
           "earnings": 61.7,
           "financial_strength": 100.0,
           "quality": 50.0,
-          "trend": 0.5,
-          "value": 93.0
+          "trend": 0.4,
+          "value": 92.2
         },
         "sector": "Financials",
         "sic": 6199,
@@ -1839,7 +1838,7 @@
         "valuation_model": "P/B, P/E, ROE and balance-sheet resilience"
       },
       "return_1y_pct": -67.84,
-      "score": 0.5,
+      "score": 0.4,
       "ticker": "IREN",
       "trailing_pe": null
     },
@@ -1847,8 +1846,8 @@
       "action": "sell_avoid",
       "analyst_rating": "1.6 - Buy",
       "average_volume_3m": 3953483.0,
-      "distance_ma200_pct": -53.9,
-      "distance_ma50_pct": -22.21,
+      "distance_ma200_pct": -54.08,
+      "distance_ma50_pct": -22.5,
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
@@ -1856,16 +1855,16 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -3.35,
       "exchange": "NasdaqGS",
-      "forward_pe": -12.78,
-      "market_cap": 4436761600.0,
+      "forward_pe": -12.73,
+      "market_cap": 4420107264.0,
       "name": "Ionis Pharmaceuticals, Inc.",
       "next_earnings_date": "2026-11-09",
-      "price": 26.64,
-      "price_to_book": 11.26,
+      "price": 26.54,
+      "price_to_book": 11.22,
       "profitable": false,
       "range_position": 0.01,
-      "range_width_pct": 228.34,
-      "reason": "Below both trend averages; 1Y return -66.5% and price -53.9% vs 200-day average.",
+      "range_width_pct": 229.2,
+      "reason": "Below both trend averages; 1Y return -66.5% and price -54.1% vs 200-day average.",
       "research": {
         "business_model": "healthcare",
         "confidence": "high",
@@ -1907,7 +1906,7 @@
           "earnings": 92.5,
           "financial_strength": 5.1,
           "quality": 0.0,
-          "trend": 1.1,
+          "trend": 1.0,
           "value": 0.0
         },
         "sector": "Healthcare",
@@ -1921,16 +1920,98 @@
         "valuation_model": "Pipeline/product durability, margins, FCF and balance-sheet runway"
       },
       "return_1y_pct": -66.52,
-      "score": 1.1,
+      "score": 1.0,
       "ticker": "IONS",
+      "trailing_pe": null
+    },
+    {
+      "action": "sell_avoid",
+      "analyst_rating": "2.9 - Hold",
+      "average_volume_3m": 22590408.0,
+      "distance_ma200_pct": -51.21,
+      "distance_ma50_pct": -18.47,
+      "earnings_date_is_estimate": true,
+      "entry_label": "Avoid new entry",
+      "entry_posture": "avoid_entry",
+      "eps_forward": -0.65,
+      "eps_forward_growth_pct": null,
+      "eps_ttm": -0.66,
+      "exchange": "NYSE",
+      "forward_pe": -5.57,
+      "market_cap": 3680244736.0,
+      "name": "Joby Aviation, Inc.",
+      "next_earnings_date": "2026-11-04",
+      "price": 3.62,
+      "price_to_book": 2.1,
+      "profitable": false,
+      "range_position": 0.03,
+      "range_width_pct": 369.75,
+      "reason": "Below both trend averages; 1Y return -73.2% and price -51.2% vs 200-day average.",
+      "research": {
+        "business_model": "operating_company",
+        "confidence": "high",
+        "decision": "avoid_review",
+        "decision_label": "Avoid / sell review",
+        "decision_score": 33.8,
+        "earnings": {
+          "assessment": "Loss-making; thesis requires stronger evidence",
+          "filed_at": "2026-11-05",
+          "latest_report_form": "10-Q",
+          "net_income_growth_yoy_pct": null,
+          "next_earnings_date": "2026-11-04",
+          "period_end": "2026-09-30",
+          "report_url": "https://www.sec.gov/Archives/edgar/data/1819848/000181984826000533/joby-20260930.htm",
+          "revenue_growth_yoy_pct": 144.0
+        },
+        "industry": "Aircraft",
+        "key_takeaways": [
+          "Loss-making; thesis requires stronger evidence",
+          "Latest comparable period: revenue +144.0% YoY.",
+          "Cash-return lens: FCF yield -15.3%, ROIC proxy -48.6%."
+        ],
+        "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
+        "metrics": {
+          "debt_to_equity": 0.0,
+          "equity_to_assets_pct": 78.5,
+          "fcf_margin_pct": -1055.3,
+          "fcf_yield_pct": -15.3,
+          "net_debt_to_fcf": null,
+          "normalized_fcf_yield_pct": -13.0,
+          "operating_margin_pct": -1346.9,
+          "roe_pct": -66.0,
+          "roic_proxy_pct": -48.6
+        },
+        "risks": [
+          "Review company-specific competition, management and concentration before sizing a position."
+        ],
+        "scorecard": {
+          "earnings": 92.5,
+          "financial_strength": 100.0,
+          "quality": 0.0,
+          "trend": 1.2,
+          "value": 0.0
+        },
+        "sector": "Other",
+        "sic": 3721,
+        "source": {
+          "as_of": "2026-11-05",
+          "name": "SEC EDGAR company facts and filings",
+          "url": "https://www.sec.gov/edgar/browse/?CIK=0001819848"
+        },
+        "status": "sec_fundamentals",
+        "valuation_model": "ROIC, FCF yield, margins, growth and balance-sheet resilience"
+      },
+      "return_1y_pct": -73.23,
+      "score": 1.2,
+      "ticker": "JOBY",
       "trailing_pe": null
     },
     {
       "action": "sell_avoid",
       "analyst_rating": "1.4 - Strong Buy",
       "average_volume_3m": 27606959.0,
-      "distance_ma200_pct": -59.43,
-      "distance_ma50_pct": -27.73,
+      "distance_ma200_pct": -58.59,
+      "distance_ma50_pct": -26.23,
       "earnings_date_is_estimate": false,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
@@ -1938,22 +2019,22 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -1.72,
       "exchange": "NasdaqGS",
-      "forward_pe": -14.31,
-      "market_cap": 3430582016.0,
+      "forward_pe": -14.6,
+      "market_cap": 3501643008.0,
       "name": "Applied Digital Corporation",
       "next_earnings_date": "2027-01-07",
-      "price": 11.34,
-      "price_to_book": 2.1,
+      "price": 11.58,
+      "price_to_book": 2.15,
       "profitable": false,
-      "range_position": 0.03,
-      "range_width_pct": 357.91,
-      "reason": "Below both trend averages; 1Y return -55.8% and price -59.4% vs 200-day average.",
+      "range_position": 0.04,
+      "range_width_pct": 350.65,
+      "reason": "Below both trend averages; 1Y return -55.8% and price -58.6% vs 200-day average.",
       "research": {
         "business_model": "software",
         "confidence": "high",
         "decision": "avoid_review",
         "decision_label": "Avoid / sell review",
-        "decision_score": 45.7,
+        "decision_score": 45.8,
         "earnings": {
           "assessment": "Loss-making; thesis requires stronger evidence",
           "filed_at": "2026-10-07",
@@ -1989,7 +2070,7 @@
           "earnings": 92.5,
           "financial_strength": 100.0,
           "quality": 44.1,
-          "trend": 1.2,
+          "trend": 1.3,
           "value": 0.0
         },
         "sector": "Technology",
@@ -2003,7 +2084,7 @@
         "valuation_model": "Revenue growth, FCF margin and forward P/E; dilution remains a review gate"
       },
       "return_1y_pct": -55.75,
-      "score": 1.2,
+      "score": 1.3,
       "ticker": "APLD",
       "trailing_pe": null
     },
@@ -2011,8 +2092,8 @@
       "action": "sell_avoid",
       "analyst_rating": "1.4 - Strong Buy",
       "average_volume_3m": 8587669.0,
-      "distance_ma200_pct": -55.95,
-      "distance_ma50_pct": -28.63,
+      "distance_ma200_pct": -55.4,
+      "distance_ma50_pct": -27.75,
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
@@ -2020,22 +2101,22 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -1.1,
       "exchange": "NasdaqGS",
-      "forward_pe": 235.11,
-      "market_cap": 3745505792.0,
+      "forward_pe": 238.01,
+      "market_cap": 3791794176.0,
       "name": "Galaxy Digital Inc.",
       "next_earnings_date": "2026-10-27",
-      "price": 9.71,
-      "price_to_book": 0.97,
+      "price": 9.83,
+      "price_to_book": 0.99,
       "profitable": false,
-      "range_position": 0.04,
-      "range_width_pct": 284.04,
-      "reason": "Below both trend averages; 1Y return -57.4% and price -55.9% vs 200-day average.",
+      "range_position": 0.05,
+      "range_width_pct": 280.57,
+      "reason": "Below both trend averages; 1Y return -57.4% and price -55.4% vs 200-day average.",
       "research": {
         "business_model": "financial",
         "confidence": "high",
         "decision": "avoid_review",
         "decision_label": "Avoid / sell review",
-        "decision_score": 43.9,
+        "decision_score": 43.7,
         "earnings": {
           "assessment": "Loss-making; thesis requires stronger evidence",
           "filed_at": "2026-11-09",
@@ -2050,7 +2131,7 @@
         "key_takeaways": [
           "Loss-making; thesis requires stronger evidence",
           "Latest comparable period: revenue -22.6% YoY, net income -36.1% YoY.",
-          "Financial lens: ROE -12.3%, P/B 0.97x."
+          "Financial lens: ROE -12.3%, P/B 0.99x."
         ],
         "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
         "metrics": {
@@ -2065,14 +2146,14 @@
           "roic_proxy_pct": 0.0
         },
         "risks": [
-          "Valuation is demanding at approximately 235.1x earnings."
+          "Valuation is demanding at approximately 238.0x earnings."
         ],
         "scorecard": {
           "earnings": 28.3,
           "financial_strength": 100.0,
           "quality": 0.0,
           "trend": 1.4,
-          "value": 93.7
+          "value": 93.0
         },
         "sector": "Financials",
         "sic": 6211,
@@ -2091,92 +2172,10 @@
     },
     {
       "action": "sell_avoid",
-      "analyst_rating": "2.9 - Hold",
-      "average_volume_3m": 22590408.0,
-      "distance_ma200_pct": -51.11,
-      "distance_ma50_pct": -18.29,
-      "earnings_date_is_estimate": true,
-      "entry_label": "Avoid new entry",
-      "entry_posture": "avoid_entry",
-      "eps_forward": -0.65,
-      "eps_forward_growth_pct": null,
-      "eps_ttm": -0.66,
-      "exchange": "NYSE",
-      "forward_pe": -5.58,
-      "market_cap": 3688378112.0,
-      "name": "Joby Aviation, Inc.",
-      "next_earnings_date": "2026-11-04",
-      "price": 3.63,
-      "price_to_book": 2.1,
-      "profitable": false,
-      "range_position": 0.03,
-      "range_width_pct": 368.94,
-      "reason": "Below both trend averages; 1Y return -73.2% and price -51.1% vs 200-day average.",
-      "research": {
-        "business_model": "operating_company",
-        "confidence": "high",
-        "decision": "avoid_review",
-        "decision_label": "Avoid / sell review",
-        "decision_score": 33.9,
-        "earnings": {
-          "assessment": "Loss-making; thesis requires stronger evidence",
-          "filed_at": "2026-11-05",
-          "latest_report_form": "10-Q",
-          "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-11-04",
-          "period_end": "2026-09-30",
-          "report_url": "https://www.sec.gov/Archives/edgar/data/1819848/000181984826000533/joby-20260930.htm",
-          "revenue_growth_yoy_pct": 144.0
-        },
-        "industry": "Aircraft",
-        "key_takeaways": [
-          "Loss-making; thesis requires stronger evidence",
-          "Latest comparable period: revenue +144.0% YoY.",
-          "Cash-return lens: FCF yield -15.3%, ROIC proxy -48.6%."
-        ],
-        "methodology_note": "Scores use standardized filing facts and sector-aware thresholds; specialist bank, insurer, and REIT metrics remain review gates.",
-        "metrics": {
-          "debt_to_equity": 0.0,
-          "equity_to_assets_pct": 78.5,
-          "fcf_margin_pct": -1055.3,
-          "fcf_yield_pct": -15.3,
-          "net_debt_to_fcf": null,
-          "normalized_fcf_yield_pct": -12.9,
-          "operating_margin_pct": -1346.9,
-          "roe_pct": -66.0,
-          "roic_proxy_pct": -48.6
-        },
-        "risks": [
-          "Review company-specific competition, management and concentration before sizing a position."
-        ],
-        "scorecard": {
-          "earnings": 92.5,
-          "financial_strength": 100.0,
-          "quality": 0.0,
-          "trend": 1.5,
-          "value": 0.0
-        },
-        "sector": "Other",
-        "sic": 3721,
-        "source": {
-          "as_of": "2026-11-05",
-          "name": "SEC EDGAR company facts and filings",
-          "url": "https://www.sec.gov/edgar/browse/?CIK=0001819848"
-        },
-        "status": "sec_fundamentals",
-        "valuation_model": "ROIC, FCF yield, margins, growth and balance-sheet resilience"
-      },
-      "return_1y_pct": -73.23,
-      "score": 1.5,
-      "ticker": "JOBY",
-      "trailing_pe": null
-    },
-    {
-      "action": "sell_avoid",
       "analyst_rating": "1.3 - Strong Buy",
       "average_volume_3m": 25032912.0,
-      "distance_ma200_pct": -51.39,
-      "distance_ma50_pct": -41.95,
+      "distance_ma200_pct": -51.05,
+      "distance_ma50_pct": -41.54,
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
@@ -2184,16 +2183,16 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -55.52,
       "exchange": "NasdaqGS",
-      "forward_pe": 3.54,
-      "market_cap": 26562705408.0,
+      "forward_pe": 3.56,
+      "market_cap": 26752206848.0,
       "name": "Strategy Inc",
       "next_earnings_date": "2026-10-29",
-      "price": 60.98,
-      "price_to_book": 0.46,
+      "price": 61.41,
+      "price_to_book": 0.47,
       "profitable": false,
-      "range_position": 0.06,
-      "range_width_pct": 238.38,
-      "reason": "Below both trend averages; 1Y return -63.5% and price -51.4% vs 200-day average.",
+      "range_position": 0.07,
+      "range_width_pct": 236.69,
+      "reason": "Below both trend averages; 1Y return -63.5% and price -51.0% vs 200-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
@@ -2211,7 +2210,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Below both trend averages; 1Y return -63.5% and price -51.4% vs 200-day average."
+          "Below both trend averages; 1Y return -63.5% and price -51.0% vs 200-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -2238,10 +2237,75 @@
     },
     {
       "action": "sell_avoid",
+      "analyst_rating": "2.6 - Hold",
+      "average_volume_3m": 11323767.0,
+      "distance_ma200_pct": -34.37,
+      "distance_ma50_pct": -25.96,
+      "earnings_date_is_estimate": true,
+      "entry_label": "Avoid new entry",
+      "entry_posture": "avoid_entry",
+      "eps_forward": 0.4,
+      "eps_forward_growth_pct": null,
+      "eps_ttm": -0.66,
+      "exchange": "NYSE",
+      "forward_pe": 35.24,
+      "market_cap": 7557800448.0,
+      "name": "Figma, Inc.",
+      "next_earnings_date": "2026-11-04",
+      "price": 14.11,
+      "price_to_book": 4.89,
+      "profitable": false,
+      "range_position": 0.01,
+      "range_width_pct": 180.83,
+      "reason": "Below both trend averages; 1Y return -62.8% and price -34.4% vs 200-day average.",
+      "research": {
+        "business_model": "quote_only",
+        "confidence": "low",
+        "decision": "avoid_review",
+        "decision_label": "Avoid / sell review",
+        "decision_score": 12.3,
+        "earnings": {
+          "assessment": "Filing review pending",
+          "filed_at": null,
+          "latest_report_form": null,
+          "net_income_growth_yoy_pct": null,
+          "next_earnings_date": "2026-11-04",
+          "period_end": null,
+          "revenue_growth_yoy_pct": null
+        },
+        "industry": "SEC classification pending",
+        "key_takeaways": [
+          "Below both trend averages; 1Y return -62.8% and price -34.4% vs 200-day average."
+        ],
+        "risks": [
+          "Low-confidence decision until SEC filing facts are available."
+        ],
+        "scorecard": {
+          "earnings": 25.0,
+          "financial_strength": null,
+          "quality": null,
+          "trend": 1.9,
+          "value": 15.9
+        },
+        "sector": "Unclassified",
+        "source": {
+          "name": "Market quote snapshot",
+          "url": "https://finance.yahoo.com/"
+        },
+        "status": "quote_only",
+        "valuation_model": "P/E and forward earnings; filing evidence pending"
+      },
+      "return_1y_pct": -62.76,
+      "score": 1.9,
+      "ticker": "FIG",
+      "trailing_pe": null
+    },
+    {
+      "action": "sell_avoid",
       "analyst_rating": "2.7 - Hold",
       "average_volume_3m": 12297030.0,
-      "distance_ma200_pct": -49.41,
-      "distance_ma50_pct": -35.37,
+      "distance_ma200_pct": -49.01,
+      "distance_ma50_pct": -34.86,
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
@@ -2249,16 +2313,16 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -0.81,
       "exchange": "NYSE",
-      "forward_pe": 44.22,
-      "market_cap": 3109480704.0,
+      "forward_pe": 44.57,
+      "market_cap": 3134094080.0,
       "name": "Hims & Hers Health, Inc.",
       "next_earnings_date": "2026-11-09",
-      "price": 13.26,
-      "price_to_book": 8.75,
+      "price": 13.37,
+      "price_to_book": 8.82,
       "profitable": false,
       "range_position": 0.06,
-      "range_width_pct": 206.78,
-      "reason": "Below both trend averages; 1Y return -61.1% and price -49.4% vs 200-day average.",
+      "range_width_pct": 205.16,
+      "reason": "Below both trend averages; 1Y return -61.1% and price -49.0% vs 200-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
@@ -2276,7 +2340,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Below both trend averages; 1Y return -61.1% and price -49.4% vs 200-day average."
+          "Below both trend averages; 1Y return -61.1% and price -49.0% vs 200-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -2303,75 +2367,10 @@
     },
     {
       "action": "sell_avoid",
-      "analyst_rating": "2.6 - Hold",
-      "average_volume_3m": 11323767.0,
-      "distance_ma200_pct": -34.65,
-      "distance_ma50_pct": -26.28,
-      "earnings_date_is_estimate": true,
-      "entry_label": "Avoid new entry",
-      "entry_posture": "avoid_entry",
-      "eps_forward": 0.4,
-      "eps_forward_growth_pct": null,
-      "eps_ttm": -0.66,
-      "exchange": "NYSE",
-      "forward_pe": 35.09,
-      "market_cap": 7525662720.0,
-      "name": "Figma, Inc.",
-      "next_earnings_date": "2026-11-04",
-      "price": 14.05,
-      "price_to_book": 4.87,
-      "profitable": false,
-      "range_position": 0.01,
-      "range_width_pct": 181.6,
-      "reason": "Below both trend averages; 1Y return -62.8% and price -34.7% vs 200-day average.",
-      "research": {
-        "business_model": "quote_only",
-        "confidence": "low",
-        "decision": "avoid_review",
-        "decision_label": "Avoid / sell review",
-        "decision_score": 12.4,
-        "earnings": {
-          "assessment": "Filing review pending",
-          "filed_at": null,
-          "latest_report_form": null,
-          "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-11-04",
-          "period_end": null,
-          "revenue_growth_yoy_pct": null
-        },
-        "industry": "SEC classification pending",
-        "key_takeaways": [
-          "Below both trend averages; 1Y return -62.8% and price -34.7% vs 200-day average."
-        ],
-        "risks": [
-          "Low-confidence decision until SEC filing facts are available."
-        ],
-        "scorecard": {
-          "earnings": 25.0,
-          "financial_strength": null,
-          "quality": null,
-          "trend": 1.9,
-          "value": 16.4
-        },
-        "sector": "Unclassified",
-        "source": {
-          "name": "Market quote snapshot",
-          "url": "https://finance.yahoo.com/"
-        },
-        "status": "quote_only",
-        "valuation_model": "P/E and forward earnings; filing evidence pending"
-      },
-      "return_1y_pct": -62.76,
-      "score": 1.9,
-      "ticker": "FIG",
-      "trailing_pe": null
-    },
-    {
-      "action": "sell_avoid",
       "analyst_rating": "2.9 - Hold",
       "average_volume_3m": 42604738.0,
-      "distance_ma200_pct": -44.57,
-      "distance_ma50_pct": -17.87,
+      "distance_ma200_pct": -44.48,
+      "distance_ma50_pct": -17.74,
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
@@ -2380,21 +2379,21 @@
       "eps_ttm": -6.17,
       "exchange": "NYSE",
       "forward_pe": 2.85,
-      "market_cap": 9193048064.0,
+      "market_cap": 9207571456.0,
       "name": "Stellantis N.V.",
       "next_earnings_date": "2026-10-28",
-      "price": 3.16,
+      "price": 3.17,
       "price_to_book": 0.15,
       "profitable": false,
       "range_position": 0.05,
-      "range_width_pct": 277.09,
-      "reason": "Below both trend averages; 1Y return -72.0% and price -44.6% vs 200-day average.",
+      "range_width_pct": 276.66,
+      "reason": "Below both trend averages; 1Y return -72.0% and price -44.5% vs 200-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
         "decision": "avoid_review",
         "decision_label": "Avoid / sell review",
-        "decision_score": 33.5,
+        "decision_score": 33.4,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -2406,7 +2405,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Below both trend averages; 1Y return -72.0% and price -44.6% vs 200-day average."
+          "Below both trend averages; 1Y return -72.0% and price -44.5% vs 200-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -2415,7 +2414,7 @@
           "earnings": 25.0,
           "financial_strength": null,
           "quality": null,
-          "trend": 2.2,
+          "trend": 2.0,
           "value": 100.0
         },
         "sector": "Unclassified",
@@ -2427,7 +2426,7 @@
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
       "return_1y_pct": -71.99,
-      "score": 2.2,
+      "score": 2.0,
       "ticker": "STLA",
       "trailing_pe": null
     },
@@ -2435,8 +2434,8 @@
       "action": "sell_avoid",
       "analyst_rating": null,
       "average_volume_3m": 24888611.0,
-      "distance_ma200_pct": -42.31,
-      "distance_ma50_pct": -19.87,
+      "distance_ma200_pct": -42.9,
+      "distance_ma50_pct": -20.68,
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
@@ -2444,22 +2443,22 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -1.2,
       "exchange": "NYSE",
-      "forward_pe": -3.61,
-      "market_cap": 2836154368.0,
+      "forward_pe": -3.58,
+      "market_cap": 2807409664.0,
       "name": "Archer Aviation Inc.",
       "next_earnings_date": "2026-11-09",
-      "price": 2.96,
-      "price_to_book": 1.35,
+      "price": 2.93,
+      "price_to_book": 1.33,
       "profitable": false,
-      "range_position": 0.06,
-      "range_width_pct": 227.03,
-      "reason": "Below both trend averages; 1Y return -63.2% and price -42.3% vs 200-day average.",
+      "range_position": 0.05,
+      "range_width_pct": 229.35,
+      "reason": "Below both trend averages; 1Y return -63.2% and price -42.9% vs 200-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
         "decision": "avoid_review",
         "decision_label": "Avoid / sell review",
-        "decision_score": 11.5,
+        "decision_score": 11.3,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -2471,7 +2470,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Below both trend averages; 1Y return -63.2% and price -42.3% vs 200-day average."
+          "Below both trend averages; 1Y return -63.2% and price -42.9% vs 200-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -2480,7 +2479,7 @@
           "earnings": 25.0,
           "financial_strength": null,
           "quality": null,
-          "trend": 2.5,
+          "trend": 2.1,
           "value": null
         },
         "sector": "Unclassified",
@@ -2492,7 +2491,7 @@
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
       "return_1y_pct": -63.22,
-      "score": 2.5,
+      "score": 2.1,
       "ticker": "ACHR",
       "trailing_pe": null
     },
@@ -2500,8 +2499,8 @@
       "action": "sell_avoid",
       "analyst_rating": "2.2 - Buy",
       "average_volume_3m": 9643758.0,
-      "distance_ma200_pct": -54.37,
-      "distance_ma50_pct": -12.66,
+      "distance_ma200_pct": -54.22,
+      "distance_ma50_pct": -12.36,
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
@@ -2509,22 +2508,22 @@
       "eps_forward_growth_pct": null,
       "eps_ttm": -0.96,
       "exchange": "NYSE",
-      "forward_pe": -17.96,
-      "market_cap": 3985860608.0,
+      "forward_pe": -18.02,
+      "market_cap": 3999531008.0,
       "name": "Oklo Inc.",
       "next_earnings_date": "2026-11-06",
-      "price": 20.41,
-      "price_to_book": 1.09,
+      "price": 20.48,
+      "price_to_book": 1.1,
       "profitable": false,
       "range_position": 0.03,
-      "range_width_pct": 482.31,
-      "reason": "Below both trend averages; 1Y return -73.1% and price -54.4% vs 200-day average.",
+      "range_width_pct": 480.66,
+      "reason": "Below both trend averages; 1Y return -73.1% and price -54.2% vs 200-day average.",
       "research": {
         "business_model": "quote_only",
         "confidence": "low",
         "decision": "avoid_review",
         "decision_label": "Avoid / sell review",
-        "decision_score": 11.5,
+        "decision_score": 11.4,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -2536,7 +2535,7 @@
         },
         "industry": "SEC classification pending",
         "key_takeaways": [
-          "Below both trend averages; 1Y return -73.1% and price -54.4% vs 200-day average."
+          "Below both trend averages; 1Y return -73.1% and price -54.2% vs 200-day average."
         ],
         "risks": [
           "Low-confidence decision until SEC filing facts are available."
@@ -2545,7 +2544,7 @@
           "earnings": 25.0,
           "financial_strength": null,
           "quality": null,
-          "trend": 2.5,
+          "trend": 2.4,
           "value": null
         },
         "sector": "Unclassified",
@@ -2557,7 +2556,7 @@
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
       "return_1y_pct": -73.09,
-      "score": 2.5,
+      "score": 2.4,
       "ticker": "OKLO",
       "trailing_pe": null
     },
@@ -2565,8 +2564,8 @@
       "action": "sell_avoid",
       "analyst_rating": "2.7 - Hold",
       "average_volume_3m": 9136164.0,
-      "distance_ma200_pct": -37.33,
-      "distance_ma50_pct": -18.03,
+      "distance_ma200_pct": -37.29,
+      "distance_ma50_pct": -17.98,
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
@@ -2575,14 +2574,14 @@
       "eps_ttm": 6.75,
       "exchange": "NYSE",
       "forward_pe": 4.6,
-      "market_cap": 12672835584.0,
+      "market_cap": 12680567808.0,
       "name": "Fidelity National Information S",
       "next_earnings_date": "2026-11-04",
-      "price": 24.58,
+      "price": 24.6,
       "price_to_book": 0.78,
       "profitable": true,
       "range_position": 0.05,
-      "range_width_pct": 186.94,
+      "range_width_pct": 186.83,
       "reason": "Below both trend averages; 1Y return -63.5% and price -37.3% vs 200-day average.",
       "research": {
         "business_model": "quote_only",
@@ -2610,7 +2609,7 @@
           "earnings": 35.0,
           "financial_strength": null,
           "quality": null,
-          "trend": 2.9,
+          "trend": 2.8,
           "value": 100.0
         },
         "sector": "Unclassified",
@@ -2622,7 +2621,7 @@
         "valuation_model": "P/E and forward earnings; filing evidence pending"
       },
       "return_1y_pct": -63.45,
-      "score": 2.9,
+      "score": 2.8,
       "ticker": "FIS",
       "trailing_pe": 3.64
     }
