@@ -1,0 +1,32 @@
+name: Data Freshness Check
+
+# Opens an issue on the evening a refresh is missed, and closes it once the data is fresh again.
+on:
+  schedule:
+    - cron: "15 20 * * 1-5"
+      timezone: "America/New_York"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: data-freshness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout the published data
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Check both markets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: src
+        run: python3 scripts/check_data_freshness.py --issue
