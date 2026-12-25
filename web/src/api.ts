@@ -517,6 +517,31 @@ export type HistoryPayload = {
   }>;
 };
 
+export type SignalScoresPayload = {
+  generated_at: string;
+  benchmark: string;
+  first_date: string | null;
+  last_date: string | null;
+  recorded_days: number;
+  market_days: number;
+  universe_coverage: number | null;
+  benchmark_drawdown: number | null;
+  groups: Array<{
+    group: string;
+    turnover: number | null;
+    drawdown: number | null;
+    horizons: Array<{
+      sessions: number;
+      signals: number;
+      missing: number;
+      days: number;
+      separate_periods: number;
+      average_excess: number | null;
+      hit_rate: number | null;
+    }>;
+  }>;
+};
+
 export type HistoricalTrack = {
   id: string;
   name_en: string;
@@ -841,6 +866,11 @@ export async function fetchMarketOpportunities(market: MarketProfile): Promise<M
   return fetchSnapshot<MarketOpportunitiesPayload>(`/data/${market}/market_opportunities.json`);
 }
 
+/** The broad market screen, and so its record, covers US stocks only. */
+export async function fetchSignalScores(market: MarketProfile): Promise<SignalScoresPayload | null> {
+  return market === "us" ? fetchSnapshot<SignalScoresPayload>("/data/us/signal_scores.json") : null;
+}
+
 export async function fetchHistoricalValidation(market: MarketProfile): Promise<HistoricalValidationPayload> {
   return fetchSnapshot<HistoricalValidationPayload>(`/data/${market}/historical_validation.json`);
 }
@@ -873,7 +903,7 @@ async function fetchSnapshot<T>(snapshotUrl: string): Promise<T> {
   return response.json();
 }
 
-function resolveSnapshotUrl(snapshotUrl: string): string {
+export function resolveSnapshotUrl(snapshotUrl: string): string {
   if (/^https?:\/\//.test(snapshotUrl)) {
     return snapshotUrl;
   }

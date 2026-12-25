@@ -229,6 +229,7 @@ CSV format requirements:
 - 08:30 America/New_York on weekdays: pre-open news and information signs
 - 17:30 America/New_York on weekdays: post-close prices, rules, opportunities, and portfolio analysis
 - new data is checked before it replaces the old data, then GitHub Pages is deployed
+- each evening adds the day's market-screen lists to the signal record and scores the older ones
 - run it by hand with `publish=false` for a trial that changes nothing and keeps the files as an artifact
 
 4. Data freshness check
@@ -321,6 +322,8 @@ https://github.com/JamesZCT/Portfolio_Investing_LR
 The scheduled snapshot workflow commits refreshed public demo market data to `main`. Netlify production deploys are manual-only to avoid Free-plan credit burn.
 
 The broad US market screen is implemented in `src/portfolio_agent/market_screener.py`. It queries US-listed equities above $2B market capitalization and 1M shares of three-month average daily volume, then ranks every eligible name with complete Yahoo trend fields. The labels are research shortlists, not personalized recommendations or automated orders.
+
+`src/portfolio_agent/signal_history.py` keeps a forward record of those shortlists in `web/public/data/us/signals.csv` (one row per stock and day) and `signal_days.csv` (one row per day, with universe coverage and SPY). `scripts/record_signals.py` adds a day once, after the close, and never changes it. Returns after 1, 5 and 21 sessions are filled in when they exist and start at the next session's open. `signal_scores.json` holds the summary that the dashboard shows. See `docs/portfolio_optimization_and_validation.md` for how to read it.
 
 ## Free static hosting
 
