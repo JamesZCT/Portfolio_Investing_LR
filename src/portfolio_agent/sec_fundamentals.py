@@ -21,6 +21,7 @@ PERIODIC_FORMS = ANNUAL_FORMS | {"10-Q", "10-Q/A", "8-K", "8-K/A"}
 
 REVENUE_TAGS = (
     "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
     "SalesRevenueNet",
     "Revenues",
 )
@@ -61,6 +62,10 @@ USED_TAGS = (
     + TAX_TAGS
     + PRETAX_TAGS
 )
+
+# An annual figure is at most 15 to 17 months old when the next one is filed. An older one belongs to a tag that the
+# company no longer uses.
+STALE_FIGURE_DAYS = 550
 
 SPECIALIST_MODELS = {"bank", "insurance", "reit"}
 # The lowest scores a buy candidate can have and still be called research-qualified.
@@ -299,18 +304,18 @@ def assess_company_facts(
     industry = str(submissions.get("sicDescription") or "Unclassified")
     business_model, sector, valuation_model = classify_business_model(sic, industry)
 
-    annual_revenue = _annual_series(facts, REVENUE_TAGS)
-    annual_income = _annual_series(facts, NET_INCOME_TAGS)
-    annual_operating_income = _annual_series(facts, OPERATING_INCOME_TAGS)
-    annual_cfo = _annual_series(facts, CFO_TAGS)
-    annual_capex = _annual_series(facts, CAPEX_TAGS)
-    annual_assets = _annual_series(facts, ASSET_TAGS)
-    annual_equity = _annual_series(facts, EQUITY_TAGS)
-    annual_cash = _annual_series(facts, CASH_TAGS)
-    annual_debt_current = _annual_series(facts, DEBT_CURRENT_TAGS)
-    annual_debt_noncurrent = _annual_series(facts, DEBT_NONCURRENT_TAGS)
-    annual_tax = _annual_series(facts, TAX_TAGS)
-    annual_pretax = _annual_series(facts, PRETAX_TAGS)
+    annual_revenue = _annual_series(facts, REVENUE_TAGS, today)
+    annual_income = _annual_series(facts, NET_INCOME_TAGS, today)
+    annual_operating_income = _annual_series(facts, OPERATING_INCOME_TAGS, today)
+    annual_cfo = _annual_series(facts, CFO_TAGS, today)
+    annual_capex = _annual_series(facts, CAPEX_TAGS, today)
+    annual_assets = _annual_series(facts, ASSET_TAGS, today)
+    annual_equity = _annual_series(facts, EQUITY_TAGS, today)
+    annual_cash = _annual_series(facts, CASH_TAGS, today)
+    annual_debt_current = _annual_series(facts, DEBT_CURRENT_TAGS, today)
+    annual_debt_noncurrent = _annual_series(facts, DEBT_NONCURRENT_TAGS, today)
+    annual_tax = _annual_series(facts, TAX_TAGS, today)
+    annual_pretax = _annual_series(facts, PRETAX_TAGS, today)
 
     revenue = _latest_value(annual_revenue)
     net_income = _latest_value(annual_income)
@@ -338,8 +343,8 @@ def assess_company_facts(
     invested_capital = debt + (equity or 0.0) - cash
     roic_proxy = _ratio((operating_income or 0.0) * (1.0 - tax_rate), invested_capital) if invested_capital > 0 else None
 
-    revenue_growth = _period_growth(facts, REVENUE_TAGS)
-    income_growth = _period_growth(facts, NET_INCOME_TAGS)
+    revenue_growth = _period_growth(facts, REVENUE_TAGS, today)
+    income_growth = _period_growth(facts, NET_INCOME_TAGS, today)
     filing = _latest_earnings_filing(submissions)
     earnings_score = _earnings_score(revenue_growth, income_growth, filing, quote, today)
     quality_score = _quality_score(business_model, operating_margin, fcf_margin, fcf_conversion, roe, roic_proxy, revenue_growth)
@@ -459,12 +464,16 @@ def classify_business_model(sic: int, industry: str = "") -> tuple[str, str, str
     return "operating_company", "Other", "ROIC, FCF yield, margins, growth and balance-sheet resilience"
 
 
-def _annual_series(facts: dict[str, Any], tags: tuple[str, ...]) -> list[dict[str, Any]]:
+def _annual_series(facts: dict[str, Any], tags: tuple[str, ...], today: date) -> list[dict[str, Any]]:
+    """The newest yearly figures, newest first, from the tag that the company uses now.
+
+    Companies change tags. Many reported `SalesRevenueNet` until 2018 and `Revenues` since, and the old figures stay
+    in the SEC file for good.
+    """
+    best: list[dict[str, Any]] = []
     for tag in tags:
-        units = facts.get(tag, {}).get("units", {})
-        values = units.get("USD") or units.get("shares") or []
         candidates: dict[str, dict[str, Any]] = {}
-        for row in values:
+        for row in facts.get(tag, {}).get("units", {}).get("USD", []):
             if row.get("form") not in ANNUAL_FORMS or row.get("fp") != "FY" or not row.get("end"):
                 continue
             if row.get("start"):
@@ -477,53 +486,69 @@ def _annual_series(facts: dict[str, Any], tags: tuple[str, ...]) -> list[dict[st
             existing = candidates.get(row["end"])
             if existing is None or str(row.get("filed", "")) > str(existing.get("filed", "")):
                 candidates[row["end"]] = row
-        if candidates:
-            return sorted(candidates.values(), key=lambda item: item["end"], reverse=True)[:5]
-    return []
+        series = sorted(candidates.values(), key=lambda item: item["end"], reverse=True)[:5]
+        if series and (not best or series[0]["end"] > best[0]["end"]):
+            best = series
+    return best if best and _is_current(date.fromisoformat(best[0]["end"]), today) else []
 
 
-def _period_growth(facts: dict[str, Any], tags: tuple[str, ...]) -> float | None:
-    """Growth of the newest reported quarter or year over the same period one year earlier.
+def _period_growth(facts: dict[str, Any], tags: tuple[str, ...], today: date) -> float | None:
+    """Growth of the newest reported year or quarter over the same period one year earlier.
 
-    Periods are matched by their dates. The SEC's own `frame` labels would not work for a past date: a label moves
-    to the newest filing that repeats a figure, so most figures known back then no longer carry one.
+    Periods are matched by their dates. The SEC's own `frame` labels would not work for a past date: a label moves to
+    the newest filing that repeats a figure, so most figures known back then no longer carry one. It can even move to
+    a proxy statement, which is not a report.
     """
-    for tag in tags:
-        known: dict[tuple[str, date], dict[str, Any]] = {}
-        for row in facts.get(tag, {}).get("units", {}).get("USD", []):
-            period = _reported_period(row)
-            if period is None or row.get("form") not in PERIODIC_FORMS:
-                continue
-            existing = known.get(period)
-            if existing is None or str(row.get("filed", "")) > str(existing.get("filed", "")):
-                known[period] = row
-        if not known:
-            continue
-        length, end = max(known, key=lambda period: (period[1], period[0] == "quarter"))
-        earlier = [
-            period for period in known if period[0] == length and 350 <= (end - period[1]).days <= 380
-        ]
-        if not earlier:
+    figures = [_figures_by_period(facts, tag) for tag in tags]
+    periods = [period for known in figures for period in known]
+    if not periods:
+        return None
+    length, end = max(periods, key=lambda period: (period[1], period[0] == "year"))
+    if not _is_current(end, today):
+        return None
+    for known in figures:
+        earlier = [period for period in known if period[0] == length and 350 <= (end - period[1]).days <= 380]
+        if (length, end) not in known or not earlier:
             continue
         year_ago = min(earlier, key=lambda period: abs((end - period[1]).days - 365))
-        current = _number(known[(length, end)].get("val"))
-        previous = _number(known[year_ago].get("val"))
+        current, previous = _number(known[(length, end)].get("val")), _number(known[year_ago].get("val"))
         if current is not None and previous is not None and previous > 0:
             return (current / previous - 1.0) * 100.0
     return None
 
 
+def _figures_by_period(facts: dict[str, Any], tag: str) -> dict[tuple[str, date], dict[str, Any]]:
+    """Each reported year and quarter, in the version filed last."""
+    known: dict[tuple[str, date], dict[str, Any]] = {}
+    for row in facts.get(tag, {}).get("units", {}).get("USD", []):
+        period = _reported_period(row)
+        if period is None:
+            continue
+        existing = known.get(period)
+        if existing is None or str(row.get("filed", "")) > str(existing.get("filed", "")):
+            known[period] = row
+    return known
+
+
+def _is_current(end: date, today: date) -> bool:
+    return (today - end).days <= STALE_FIGURE_DAYS
+
+
 def _reported_period(row: dict[str, Any]) -> tuple[str, date] | None:
-    """A quarter or a year with its last day. None for the year-to-date figures of a quarterly report."""
+    """The year or quarter that a reported figure covers, with its last day.
+
+    None for year-to-date figures, for the trailing twelve months that some companies add to a quarterly report, and
+    for documents that are not reports.
+    """
     try:
         start, end = date.fromisoformat(row["start"]), date.fromisoformat(row["end"])
     except (KeyError, TypeError, ValueError):
         return None
     days = (end - start).days
-    if 60 <= days <= 120:
-        return "quarter", end
-    if 330 <= days <= 400:
+    if 330 <= days <= 400 and row.get("form") in ANNUAL_FORMS:
         return "year", end
+    if 60 <= days <= 120 and row.get("form") in PERIODIC_FORMS:
+        return "quarter", end
     return None
 
 
