@@ -21,8 +21,11 @@ PERIODIC_FORMS = ANNUAL_FORMS | {"10-Q", "10-Q/A", "8-K", "8-K/A"}
 
 REVENUE_TAGS = (
     "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
     "SalesRevenueNet",
     "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "RegulatedAndUnregulatedOperatingRevenue",
 )
 NET_INCOME_TAGS = ("NetIncomeLoss", "ProfitLoss")
 OPERATING_INCOME_TAGS = ("OperatingIncomeLoss",)
@@ -32,6 +35,7 @@ CFO_TAGS = (
 )
 CAPEX_TAGS = (
     "PaymentsToAcquirePropertyPlantAndEquipment",
+    "PaymentsToAcquireProductiveAssets",
     "PaymentsForAdditionsToPropertyPlantAndEquipment",
 )
 ASSET_TAGS = ("Assets",)
@@ -42,11 +46,72 @@ EQUITY_TAGS = (
 CASH_TAGS = (
     "CashAndCashEquivalentsAtCarryingValue",
     "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations",
 )
-DEBT_CURRENT_TAGS = ("LongTermDebtCurrent", "ShortTermBorrowings")
-DEBT_NONCURRENT_TAGS = ("LongTermDebtNoncurrent", "LongTermDebt")
+DEBT_CURRENT_TAGS = (
+    "LongTermDebtCurrent",
+    "LongTermDebtAndCapitalLeaseObligationsCurrent",
+    "ConvertibleDebtCurrent",
+    "DebtCurrent",
+    "ShortTermBorrowings",
+)
+DEBT_NONCURRENT_TAGS = (
+    "LongTermDebtNoncurrent",
+    "LongTermDebtAndCapitalLeaseObligations",
+    "ConvertibleDebtNoncurrent",
+    "ConvertibleLongTermNotesPayable",
+    "UnsecuredLongTermDebt",
+    "LongTermNotesPayable",
+    "OtherLongTermDebtNoncurrent",
+)
+# These include the part that is due within a year. Tags for one part of the debt, such as `SecuredDebt` or a finance
+# lease, are left out on purpose: they would hide that the rest is unknown.
+DEBT_TOTAL_TAGS = (
+    "LongTermDebt",
+    "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+    "DebtAndCapitalLeaseObligations",
+    "DebtLongtermAndShorttermCombinedAmount",
+    "ConvertibleDebt",
+    "SeniorNotes",
+    "NotesPayable",
+    "DebtInstrumentCarryingAmount",
+)
+INTEREST_TAGS = (
+    "InterestExpense",
+    "InterestExpenseDebt",
+    "InterestExpenseNonoperating",
+    "InterestAndDebtExpense",
+    "InterestPaidNet",
+    "InterestPaid",
+)
 TAX_TAGS = ("IncomeTaxExpenseBenefit",)
 PRETAX_TAGS = ("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",)
+USED_TAGS = (
+    REVENUE_TAGS
+    + NET_INCOME_TAGS
+    + OPERATING_INCOME_TAGS
+    + CFO_TAGS
+    + CAPEX_TAGS
+    + ASSET_TAGS
+    + EQUITY_TAGS
+    + CASH_TAGS
+    + DEBT_CURRENT_TAGS
+    + DEBT_NONCURRENT_TAGS
+    + DEBT_TOTAL_TAGS
+    + INTEREST_TAGS
+    + TAX_TAGS
+    + PRETAX_TAGS
+)
+
+# An annual figure is at most 15 to 17 months old when the next one is filed. An older one belongs to a tag that the
+# company no longer uses.
+STALE_FIGURE_DAYS = 550
+# Interest above this share of total assets means debt of at least about 5% of assets.
+MATERIAL_INTEREST = 0.002
+
+SPECIALIST_MODELS = {"bank", "insurance", "reit"}
+# The lowest scores a buy candidate can have and still be called research-qualified.
+RESEARCH_MINIMUMS = {"quality": 55, "value": 40, "financial_strength": 45, "earnings": 50}
 
 
 class SecFundamentalsClient:
@@ -83,6 +148,41 @@ class SecFundamentalsClient:
         )
         return assess_company_facts(ticker, quote, submissions, company_facts)
 
+    def filing_history(self, ticker: str) -> dict[str, Any]:
+        """Every value this app uses from a company's filings, each with the day it was filed.
+
+        The full SEC file has several megabytes per company, so only the used part is stored.
+        """
+        company = self._company_lookup().get(_normalized_ticker(ticker))
+        if not company:
+            raise LookupError(f"No SEC CIK mapping found for {ticker}.")
+        cik = int(company["cik"])
+        path = self.cache_dir / f"filing-history-{cik:010d}.json"
+        stored = _read_fresh_json(path, ttl_hours=144)
+        if stored is not None:
+            return stored
+        submissions = self._download_json(SEC_SUBMISSIONS_URL.format(cik=cik))
+        facts = self._download_json(SEC_COMPANY_FACTS_URL.format(cik=cik)).get("facts", {}).get("us-gaap", {})
+        history = {
+            "cik": cik,
+            "sic": submissions.get("sic"),
+            "sicDescription": submissions.get("sicDescription"),
+            "facts": {
+                tag: {
+                    "units": {
+                        "USD": [
+                            {key: row[key] for key in ("start", "end", "val", "filed", "form", "fp") if key in row}
+                            for row in facts[tag].get("units", {}).get("USD", [])
+                        ]
+                    }
+                }
+                for tag in USED_TAGS
+                if tag in facts
+            },
+        }
+        _write_json(path, history)
+        return history
+
     def _company_lookup(self) -> dict[str, dict[str, Any]]:
         if self._lookup is not None:
             return self._lookup
@@ -102,14 +202,13 @@ class SecFundamentalsClient:
 
     def _cached_json(self, url: str, filename: str, *, ttl_hours: int) -> dict[str, Any]:
         path = self.cache_dir / filename
-        if path.exists() and time.time() - path.stat().st_mtime < ttl_hours * 3600:
-            try:
-                payload = json.loads(path.read_text(encoding="utf-8"))
-                if isinstance(payload, dict):
-                    return payload
-            except (OSError, json.JSONDecodeError):
-                pass
+        payload = _read_fresh_json(path, ttl_hours=ttl_hours)
+        if payload is None:
+            payload = self._download_json(url)
+            _write_json(path, payload)
+        return payload
 
+    def _download_json(self, url: str) -> dict[str, Any]:
         elapsed = time.monotonic() - self._last_request_at
         if elapsed < self.request_interval_seconds:
             time.sleep(self.request_interval_seconds - elapsed)
@@ -128,9 +227,6 @@ class SecFundamentalsClient:
             payload = response.json()
         if not isinstance(payload, dict):
             raise ValueError(f"SEC endpoint returned an unsupported payload for {url}")
-        temporary = path.with_suffix(path.suffix + ".tmp")
-        temporary.write_text(json.dumps(payload), encoding="utf-8")
-        temporary.replace(path)
         return payload
 
 
@@ -241,24 +337,25 @@ def assess_company_facts(
     quote: dict[str, Any],
     submissions: dict[str, Any],
     company_facts: dict[str, Any],
+    *,
+    today: date | None = None,
 ) -> dict[str, Any]:
+    today = today or datetime.now(timezone.utc).date()
     facts = company_facts.get("facts", {}).get("us-gaap", {})
     sic = int(submissions.get("sic") or 0)
     industry = str(submissions.get("sicDescription") or "Unclassified")
     business_model, sector, valuation_model = classify_business_model(sic, industry)
 
-    annual_revenue = _annual_series(facts, REVENUE_TAGS)
-    annual_income = _annual_series(facts, NET_INCOME_TAGS)
-    annual_operating_income = _annual_series(facts, OPERATING_INCOME_TAGS)
-    annual_cfo = _annual_series(facts, CFO_TAGS)
-    annual_capex = _annual_series(facts, CAPEX_TAGS)
-    annual_assets = _annual_series(facts, ASSET_TAGS)
-    annual_equity = _annual_series(facts, EQUITY_TAGS)
-    annual_cash = _annual_series(facts, CASH_TAGS)
-    annual_debt_current = _annual_series(facts, DEBT_CURRENT_TAGS)
-    annual_debt_noncurrent = _annual_series(facts, DEBT_NONCURRENT_TAGS)
-    annual_tax = _annual_series(facts, TAX_TAGS)
-    annual_pretax = _annual_series(facts, PRETAX_TAGS)
+    annual_revenue = _annual_series(facts, REVENUE_TAGS, today)
+    annual_income = _annual_series(facts, NET_INCOME_TAGS, today)
+    annual_operating_income = _annual_series(facts, OPERATING_INCOME_TAGS, today)
+    annual_cfo = _annual_series(facts, CFO_TAGS, today)
+    annual_capex = _annual_series(facts, CAPEX_TAGS, today)
+    annual_assets = _annual_series(facts, ASSET_TAGS, today)
+    annual_equity = _annual_series(facts, EQUITY_TAGS, today)
+    annual_cash = _annual_series(facts, CASH_TAGS, today)
+    annual_tax = _annual_series(facts, TAX_TAGS, today)
+    annual_pretax = _annual_series(facts, PRETAX_TAGS, today)
 
     revenue = _latest_value(annual_revenue)
     net_income = _latest_value(annual_income)
@@ -267,8 +364,10 @@ def assess_company_facts(
     capex = abs(_latest_value(annual_capex) or 0.0) if annual_capex else None
     assets = _latest_value(annual_assets)
     equity = _latest_value(annual_equity)
-    cash = _latest_value(annual_cash) or 0.0
-    debt = (_latest_value(annual_debt_current) or 0.0) + (_latest_value(annual_debt_noncurrent) or 0.0)
+    # A figure that is missing here stays unknown. Counting it as zero would turn hidden debt into no debt.
+    cash = _latest_value(annual_cash)
+    debt = _total_debt(facts, annual_assets, today)
+    debt_unknown = debt is None and business_model not in SPECIALIST_MODELS | {"financial"}
     market_cap = _positive(quote.get("market_cap"))
 
     fcf = cfo - capex if cfo is not None and capex is not None else None
@@ -279,17 +378,19 @@ def assess_company_facts(
     roe = _ratio(net_income, equity) if equity and equity > 0 else None
     equity_to_assets = _ratio(equity, assets) if assets and assets > 0 else None
     debt_to_equity = _ratio(debt, equity) if equity and equity > 0 else None
-    net_debt_to_fcf = _ratio(max(debt - cash, 0.0), fcf) if fcf and fcf > 0 else None
+    net_debt = max(debt - cash, 0.0) if debt is not None and cash is not None else None
+    net_debt_to_fcf = _ratio(net_debt, fcf) if fcf and fcf > 0 else None
     fcf_yield = _ratio(fcf, market_cap)
     normalized_fcf_yield = _ratio(normalized_fcf, market_cap)
     tax_rate = _bounded_ratio(_latest_value(annual_tax), _latest_value(annual_pretax), 0.0, 0.35) or 0.21
-    invested_capital = debt + (equity or 0.0) - cash
-    roic_proxy = _ratio((operating_income or 0.0) * (1.0 - tax_rate), invested_capital) if invested_capital > 0 else None
+    roic_proxy = None
+    if None not in (operating_income, debt, equity, cash) and debt + equity - cash > 0:
+        roic_proxy = operating_income * (1.0 - tax_rate) / (debt + equity - cash)
 
-    revenue_growth = _period_growth(facts, REVENUE_TAGS)
-    income_growth = _period_growth(facts, NET_INCOME_TAGS)
+    revenue_growth = _period_growth(facts, REVENUE_TAGS, today)
+    income_growth = _period_growth(facts, NET_INCOME_TAGS, today)
     filing = _latest_earnings_filing(submissions)
-    earnings_score = _earnings_score(revenue_growth, income_growth, filing, quote)
+    earnings_score = _earnings_score(revenue_growth, income_growth, filing, quote, today)
     quality_score = _quality_score(business_model, operating_margin, fcf_margin, fcf_conversion, roe, roic_proxy, revenue_growth)
     strength_score = _strength_score(
         business_model, debt_to_equity, net_debt_to_fcf, equity_to_assets, cash, debt
@@ -323,10 +424,10 @@ def assess_company_facts(
         revenue_growth is not None or income_growth is not None,
     )
     assessment = _earnings_assessment(revenue_growth, income_growth, net_income)
-    days_since_filing = _days_since(filing.get("filed_at")) if filing else None
-    specialist = business_model in {"bank", "insurance", "reit"}
+    days_since_filing = _days_since(filing.get("filed_at"), today) if filing else None
+    specialist = business_model in SPECIALIST_MODELS
     confidence = "high" if not specialist and days_since_filing is not None and days_since_filing <= 180 else "medium"
-    if not annual_revenue or not annual_income or specialist:
+    if not annual_revenue or not annual_income or debt_unknown or specialist:
         confidence = "medium" if annual_income else "low"
 
     metrics = {
@@ -343,7 +444,7 @@ def assess_company_facts(
     takeaways = _takeaways(
         business_model, assessment, revenue_growth, income_growth, metrics, quote, valuation_model
     )
-    risks = _risks(business_model, metrics, quote, assessment)
+    risks = _risks(business_model, metrics, quote, assessment, debt_unknown)
     return {
         "status": "sec_fundamentals",
         "decision": decision,
@@ -407,12 +508,16 @@ def classify_business_model(sic: int, industry: str = "") -> tuple[str, str, str
     return "operating_company", "Other", "ROIC, FCF yield, margins, growth and balance-sheet resilience"
 
 
-def _annual_series(facts: dict[str, Any], tags: tuple[str, ...]) -> list[dict[str, Any]]:
+def _annual_series(facts: dict[str, Any], tags: tuple[str, ...], today: date) -> list[dict[str, Any]]:
+    """The newest yearly figures, newest first, from the tag that the company uses now.
+
+    Companies change tags. Many reported `SalesRevenueNet` until 2018 and `Revenues` since, and the old figures stay
+    in the SEC file for good.
+    """
+    best: list[dict[str, Any]] = []
     for tag in tags:
-        units = facts.get(tag, {}).get("units", {})
-        values = units.get("USD") or units.get("shares") or []
         candidates: dict[str, dict[str, Any]] = {}
-        for row in values:
+        for row in facts.get(tag, {}).get("units", {}).get("USD", []):
             if row.get("form") not in ANNUAL_FORMS or row.get("fp") != "FY" or not row.get("end"):
                 continue
             if row.get("start"):
@@ -425,44 +530,92 @@ def _annual_series(facts: dict[str, Any], tags: tuple[str, ...]) -> list[dict[st
             existing = candidates.get(row["end"])
             if existing is None or str(row.get("filed", "")) > str(existing.get("filed", "")):
                 candidates[row["end"]] = row
-        if candidates:
-            return sorted(candidates.values(), key=lambda item: item["end"], reverse=True)[:5]
-    return []
+        series = sorted(candidates.values(), key=lambda item: item["end"], reverse=True)[:5]
+        if series and (not best or series[0]["end"] > best[0]["end"]):
+            best = series
+    return best if best and _is_current(date.fromisoformat(best[0]["end"]), today) else []
 
 
-def _period_growth(facts: dict[str, Any], tags: tuple[str, ...]) -> float | None:
-    frame_pattern = re.compile(r"^CY(\d{4})(Q[1-4])?$")
-    for tag in tags:
-        values = facts.get(tag, {}).get("units", {}).get("USD", [])
-        by_frame: dict[str, dict[str, Any]] = {}
-        for row in values:
-            frame = str(row.get("frame") or "")
-            match = frame_pattern.match(frame)
-            if not match or row.get("form") not in PERIODIC_FORMS:
-                continue
-            if row.get("start"):
-                try:
-                    duration = (date.fromisoformat(row["end"]) - date.fromisoformat(row["start"])).days
-                except (KeyError, ValueError):
-                    continue
-                if match.group(2) and not 60 <= duration <= 120:
-                    continue
-                if not match.group(2) and duration < 250:
-                    continue
-            existing = by_frame.get(frame)
-            if existing is None or str(row.get("filed", "")) > str(existing.get("filed", "")):
-                by_frame[frame] = row
-        if not by_frame:
+def _total_debt(facts: dict[str, Any], annual_assets: list[dict[str, Any]], today: date) -> float | None:
+    """What the company owed on the day of its newest yearly balance sheet.
+
+    Companies use different tags, and some tags cover only a part of the debt, so the largest reading counts. None when
+    the company pays interest but no long-term tag has a figure for that day.
+    """
+    if not annual_assets:
+        return None
+    balance_day = annual_assets[0]["end"]
+
+    def largest(tags: tuple[str, ...]) -> float | None:
+        rows = [row for tag in tags for row in _annual_series(facts, (tag,), today) if row["end"] == balance_day]
+        return max((value for row in rows if (value := _number(row.get("val"))) is not None), default=None)
+
+    short_term, long_term, total = map(largest, (DEBT_CURRENT_TAGS, DEBT_NONCURRENT_TAGS, DEBT_TOTAL_TAGS))
+    if long_term is not None or total is not None:
+        return max((long_term or 0.0) + (short_term or 0.0), total or 0.0)
+    interest = abs(_latest_value(_annual_series(facts, INTEREST_TAGS, today)) or 0.0)
+    if interest > (_latest_value(annual_assets) or 0.0) * MATERIAL_INTEREST:
+        return None
+    return short_term or 0.0
+
+
+def _period_growth(facts: dict[str, Any], tags: tuple[str, ...], today: date) -> float | None:
+    """Growth of the newest reported year or quarter over the same period one year earlier.
+
+    Periods are matched by their dates. The SEC's own `frame` labels would not work for a past date: a label moves to
+    the newest filing that repeats a figure, so most figures known back then no longer carry one. It can even move to
+    a proxy statement, which is not a report.
+    """
+    figures = [_figures_by_period(facts, tag) for tag in tags]
+    periods = [period for known in figures for period in known]
+    if not periods:
+        return None
+    length, end = max(periods, key=lambda period: (period[1], period[0] == "year"))
+    if not _is_current(end, today):
+        return None
+    for known in figures:
+        earlier = [period for period in known if period[0] == length and 350 <= (end - period[1]).days <= 380]
+        if (length, end) not in known or not earlier:
             continue
-        latest_frame = max(by_frame, key=lambda frame: str(by_frame[frame].get("end", "")))
-        match = frame_pattern.match(latest_frame)
-        if not match:
-            continue
-        prior_frame = f"CY{int(match.group(1)) - 1}{match.group(2) or ''}"
-        current = _number(by_frame[latest_frame].get("val"))
-        previous = _number(by_frame.get(prior_frame, {}).get("val"))
+        year_ago = min(earlier, key=lambda period: abs((end - period[1]).days - 365))
+        current, previous = _number(known[(length, end)].get("val")), _number(known[year_ago].get("val"))
         if current is not None and previous is not None and previous > 0:
             return (current / previous - 1.0) * 100.0
+    return None
+
+
+def _figures_by_period(facts: dict[str, Any], tag: str) -> dict[tuple[str, date], dict[str, Any]]:
+    """Each reported year and quarter, in the version filed last."""
+    known: dict[tuple[str, date], dict[str, Any]] = {}
+    for row in facts.get(tag, {}).get("units", {}).get("USD", []):
+        period = _reported_period(row)
+        if period is None:
+            continue
+        existing = known.get(period)
+        if existing is None or str(row.get("filed", "")) > str(existing.get("filed", "")):
+            known[period] = row
+    return known
+
+
+def _is_current(end: date, today: date) -> bool:
+    return (today - end).days <= STALE_FIGURE_DAYS
+
+
+def _reported_period(row: dict[str, Any]) -> tuple[str, date] | None:
+    """The year or quarter that a reported figure covers, with its last day.
+
+    None for year-to-date figures, for the trailing twelve months that some companies add to a quarterly report, and
+    for documents that are not reports.
+    """
+    try:
+        start, end = date.fromisoformat(row["start"]), date.fromisoformat(row["end"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    days = (end - start).days
+    if 330 <= days <= 400 and row.get("form") in ANNUAL_FORMS:
+        return "year", end
+    if 60 <= days <= 120 and row.get("form") in PERIODIC_FORMS:
+        return "quarter", end
     return None
 
 
@@ -526,8 +679,8 @@ def _strength_score(
     debt_to_equity: float | None,
     net_debt_to_fcf: float | None,
     equity_to_assets: float | None,
-    cash: float,
-    debt: float,
+    cash: float | None,
+    debt: float | None,
 ) -> float | None:
     if model in {"bank", "insurance", "financial"}:
         return _average([_score_high(_percent(equity_to_assets), 4.0, 14.0)])
@@ -535,7 +688,7 @@ def _strength_score(
         [
             _score_low(debt_to_equity, 0.2, 2.2),
             _score_low(net_debt_to_fcf, 0.0, 4.0),
-            _score_high(_ratio(cash, debt) if debt > 0 else 2.0, 0.1, 1.2),
+            _score_high(2.0 if debt == 0 else _ratio(cash, debt), 0.1, 1.2),
         ]
     )
 
@@ -566,8 +719,9 @@ def _earnings_score(
     income_growth: float | None,
     filing: dict[str, Any],
     quote: dict[str, Any],
+    today: date,
 ) -> float | None:
-    recency = _days_since(filing.get("filed_at")) if filing else None
+    recency = _days_since(filing.get("filed_at"), today) if filing else None
     recency_score = 85.0 if recency is not None and recency <= 120 else 65.0 if recency is not None and recency <= 220 else 40.0
     return _average(
         [
@@ -591,17 +745,17 @@ def _research_decision(
 ) -> str:
     if action == "sell_avoid" or (decision_score is not None and decision_score < 40):
         return "avoid_review"
-    if model in {"bank", "insurance", "reit"} and action == "buy_candidate":
+    if model in SPECIALIST_MODELS and action == "buy_candidate":
         return "specialist_review"
     if action == "buy_candidate" and not has_comparable_earnings:
         return "wait_for_earnings"
     if (
         action == "buy_candidate"
         and (decision_score or 0) >= 66
-        and (quality or 0) >= 55
-        and (value or 0) >= 40
-        and (strength or 0) >= 45
-        and (earnings or 0) >= 50
+        and (quality or 0) >= RESEARCH_MINIMUMS["quality"]
+        and (value or 0) >= RESEARCH_MINIMUMS["value"]
+        and (strength or 0) >= RESEARCH_MINIMUMS["financial_strength"]
+        and (earnings or 0) >= RESEARCH_MINIMUMS["earnings"]
     ):
         return "research_buy"
     if (quality or 0) >= 60 and (value or 0) < 40:
@@ -655,8 +809,12 @@ def _takeaways(
     return rows
 
 
-def _risks(model: str, metrics: dict[str, Any], quote: dict[str, Any], assessment: str) -> list[str]:
+def _risks(
+    model: str, metrics: dict[str, Any], quote: dict[str, Any], assessment: str, debt_unknown: bool
+) -> list[str]:
     risks: list[str] = []
+    if debt_unknown:
+        risks.append("Debt could not be read from the filing data. Check the balance sheet before acting.")
     if model == "bank":
         risks.append("Confirm CET1 capital, charge-offs and deposit funding before acting.")
     elif model == "insurance":
@@ -763,13 +921,29 @@ def _percent(value: float | None) -> float | None:
     return _round(value * 100.0) if value is not None else None
 
 
-def _days_since(value: Any) -> int | None:
+def _days_since(value: Any, today: date) -> int | None:
     if not value:
         return None
     try:
-        return (datetime.now(timezone.utc).date() - date.fromisoformat(str(value))).days
+        return (today - date.fromisoformat(str(value))).days
     except ValueError:
         return None
+
+
+def _read_fresh_json(path: Path, *, ttl_hours: int) -> dict[str, Any] | None:
+    if not path.exists() or time.time() - path.stat().st_mtime >= ttl_hours * 3600:
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def _write_json(path: Path, payload: dict[str, Any]) -> None:
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload), encoding="utf-8")
+    temporary.replace(path)
 
 
 def _at(values: list[Any], index: int) -> Any:

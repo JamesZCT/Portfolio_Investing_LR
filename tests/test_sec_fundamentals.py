@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from datetime import date, timedelta
 
 from portfolio_agent.sec_fundamentals import (
     assess_company_facts,
@@ -24,6 +25,26 @@ def _annual(value_2024: float, value_2025: float, *, instant: bool = False) -> d
             row["start"] = f"{year}-01-01"
         rows.append(row)
     return {"units": {"USD": rows}}
+
+
+def _figure(start: str | None, end: str, value: float, *, form: str = "10-K", fp: str | None = "FY") -> dict:
+    row = {"end": end, "val": value, "form": form, "fp": fp, "filed": f"{end[:4]}-12-31"}
+    return {**row, "start": start} if start else row
+
+
+def _assess(facts: dict[str, list[dict]], today: date) -> dict:
+    return assess_company_facts(
+        "X",
+        {},
+        {
+            "cik": 1,
+            "sic": "3570",
+            "sicDescription": "Computer hardware",
+            "filings": {"recent": {"form": ["10-Q"], "filingDate": [(today - timedelta(days=30)).isoformat()]}},
+        },
+        {"cik": 1, "facts": {"us-gaap": {tag: {"units": {"USD": rows}} for tag, rows in facts.items()}}},
+        today=today,
+    )
 
 
 def _quarterly(value_2025: float, value_2026: float) -> list[dict]:
@@ -128,6 +149,112 @@ class SecFundamentalsTests(unittest.TestCase):
         self.assertEqual(research["earnings"]["net_income_growth_yoy_pct"], 60.0)
         self.assertGreater(research["scorecard"]["quality"], 60)
         self.assertIn("Growth and earnings improved", research["key_takeaways"])
+
+    def test_uses_the_tag_a_company_reports_now_and_not_one_it_left(self) -> None:
+        facts = {
+            "SalesRevenueNet": [
+                _figure("2016-07-01", "2017-06-30", 400),
+                _figure("2017-07-01", "2018-06-30", 500),
+            ],
+            "Revenues": [
+                _figure("2024-07-01", "2025-06-30", 1_000),
+                _figure("2025-07-01", "2026-06-30", 1_100),
+            ],
+            "OperatingIncomeLoss": [_figure("2025-07-01", "2026-06-30", 275)],
+            "NetIncomeLoss": [_figure("2025-07-01", "2026-06-30", 200)],
+        }
+
+        research = _assess(facts, date(2026, 9, 1))
+
+        self.assertEqual(research["metrics"]["operating_margin_pct"], 25.0)
+        self.assertEqual(research["earnings"]["revenue_growth_yoy_pct"], 10.0)
+
+    def test_figures_from_years_ago_do_not_count(self) -> None:
+        facts = {
+            "Revenues": [_figure("2016-01-01", "2016-12-31", 900), _figure("2017-01-01", "2017-12-31", 1_000)],
+            "OperatingIncomeLoss": [_figure("2025-01-01", "2025-12-31", 275)],
+            "NetIncomeLoss": [_figure("2025-01-01", "2025-12-31", 200)],
+        }
+
+        research = _assess(facts, date(2026, 9, 1))
+
+        self.assertIsNone(research["metrics"]["operating_margin_pct"])
+        self.assertIsNone(research["earnings"]["revenue_growth_yoy_pct"])
+
+    def test_debt_that_cannot_be_read_is_unknown_and_not_zero(self) -> None:
+        year = ("2025-01-01", "2025-12-31")
+        facts = {
+            "Assets": [_figure(None, year[1], 1_000)],
+            "StockholdersEquity": [_figure(None, year[1], 400)],
+            "CashAndCashEquivalentsAtCarryingValue": [_figure(None, year[1], 100)],
+            "OperatingIncomeLoss": [_figure(*year, 150)],
+            "Revenues": [_figure(*year, 900)],
+            "NetIncomeLoss": [_figure(*year, 100)],
+        }
+        today = date(2026, 9, 1)
+
+        without_debt = _assess(facts, today)
+        self.assertEqual(without_debt["scorecard"]["financial_strength"], 100.0)
+        self.assertEqual(without_debt["confidence"], "high")
+        with_interest = {**facts, "InterestPaidNet": [_figure(*year, 30)]}
+        research = _assess(with_interest, today)
+        self.assertIsNone(research["scorecard"]["financial_strength"])
+        self.assertIsNone(research["metrics"]["roic_proxy_pct"])
+        self.assertIn("Debt could not be read", research["risks"][0])
+        self.assertEqual(research["confidence"], "medium")
+        with_debt = {**with_interest, "LongTermDebtAndCapitalLeaseObligations": [_figure(None, year[1], 600)]}
+        self.assertEqual(_assess(with_debt, today)["metrics"]["debt_to_equity"], 1.5)
+
+    def test_debt_counts_every_part_once(self) -> None:
+        year_end = "2025-12-31"
+        facts = {
+            "Assets": [_figure(None, year_end, 1_000)],
+            "StockholdersEquity": [_figure(None, year_end, 100)],
+            "LongTermDebtNoncurrent": [_figure(None, year_end, 300)],
+            "DebtCurrent": [_figure(None, year_end, 50)],
+        }
+        today = date(2026, 9, 1)
+
+        def ratio(**more: int) -> float:
+            changed = {**facts, **{tag: [_figure(None, year_end, value)] for tag, value in more.items()}}
+            return _assess(changed, today)["metrics"]["debt_to_equity"]
+
+        self.assertEqual(ratio(), 3.5)
+        self.assertEqual(ratio(LongTermDebt=350), 3.5)
+        self.assertEqual(ratio(OtherLongTermDebtNoncurrent=20), 3.5)
+        self.assertEqual(ratio(DebtLongtermAndShorttermCombinedAmount=500), 5.0)
+
+    def test_an_unknown_operating_income_does_not_count_as_zero(self) -> None:
+        year = ("2025-01-01", "2025-12-31")
+        facts = {
+            "Assets": [_figure(None, year[1], 1_000)],
+            "StockholdersEquity": [_figure(None, year[1], 400)],
+            "CashAndCashEquivalentsAtCarryingValue": [_figure(None, year[1], 100)],
+            "Revenues": [_figure(*year, 1_000)],
+            "NetCashProvidedByUsedInOperatingActivities": [_figure(*year, 300)],
+            "PaymentsToAcquireProductiveAssets": [_figure(*year, 100)],
+        }
+
+        research = _assess(facts, date(2026, 9, 1))
+
+        self.assertIsNone(research["metrics"]["roic_proxy_pct"])
+        self.assertEqual(research["metrics"]["fcf_margin_pct"], 20.0)
+        self.assertEqual(research["scorecard"]["quality"], 100.0)
+
+    def test_growth_ignores_trailing_twelve_months_and_proxy_statements(self) -> None:
+        facts = {
+            "NetIncomeLoss": [
+                _figure("2025-07-01", "2025-09-30", 20, form="10-Q", fp="Q3"),
+                _figure("2024-10-01", "2025-09-30", 70, form="10-Q", fp="Q3"),
+                _figure("2026-07-01", "2026-09-30", 25, form="10-Q", fp="Q3"),
+                _figure("2025-10-01", "2026-09-30", 140, form="10-Q", fp="Q3"),
+                _figure("2026-07-01", "2026-09-30", 99, form="DEF 14A", fp=None),
+            ]
+        }
+
+        research = _assess(facts, date(2026, 11, 1))
+
+        self.assertEqual(research["earnings"]["net_income_growth_yoy_pct"], 25.0)
 
 
 if __name__ == "__main__":
