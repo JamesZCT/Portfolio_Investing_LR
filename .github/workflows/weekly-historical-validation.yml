@@ -52,6 +52,8 @@ jobs:
       - name: Run US and HK walk-forward validation
         env:
           VALIDATION_YEARS: ${{ inputs.years || '10' }}
+          # Needed for the filing dates. Without it the test uses prices only and says so.
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
           .\.venv\Scripts\python.exe scripts\export_historical_validation.py --config example_config.yaml --market us --mode real --years "$env:VALIDATION_YEARS"
           .\.venv\Scripts\python.exe scripts\export_historical_validation.py --config example_hk_config.yaml --market hk --mode real --years "$env:VALIDATION_YEARS"

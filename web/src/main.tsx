@@ -63,6 +63,7 @@ import {
   IS_STATIC_DATA_MODE
 } from "./api";
 import { ArchitectureExplorer } from "./ArchitectureExplorer";
+import { FilingDatePanel } from "./FilingDatePanel";
 import { MarketTimingPanel } from "./MarketTimingPanel";
 import { SignalRecordPanel } from "./SignalRecordPanel";
 import "./styles.css";
@@ -1662,6 +1663,8 @@ function PointInTimeBiasPanel({
           </span>
         </div>
       ) : null}
+
+      <FilingDatePanel experiment={experiment} language={language} />
 
       <div className="table-wrap selection-history-table">
         <table>
