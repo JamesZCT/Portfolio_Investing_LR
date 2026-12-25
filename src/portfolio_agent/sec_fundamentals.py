@@ -24,6 +24,8 @@ REVENUE_TAGS = (
     "RevenueFromContractWithCustomerIncludingAssessedTax",
     "SalesRevenueNet",
     "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "RegulatedAndUnregulatedOperatingRevenue",
 )
 NET_INCOME_TAGS = ("NetIncomeLoss", "ProfitLoss")
 OPERATING_INCOME_TAGS = ("OperatingIncomeLoss",)
@@ -33,6 +35,7 @@ CFO_TAGS = (
 )
 CAPEX_TAGS = (
     "PaymentsToAcquirePropertyPlantAndEquipment",
+    "PaymentsToAcquireProductiveAssets",
     "PaymentsForAdditionsToPropertyPlantAndEquipment",
 )
 ASSET_TAGS = ("Assets",)
@@ -43,9 +46,39 @@ EQUITY_TAGS = (
 CASH_TAGS = (
     "CashAndCashEquivalentsAtCarryingValue",
     "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations",
 )
-DEBT_CURRENT_TAGS = ("LongTermDebtCurrent", "ShortTermBorrowings")
-DEBT_NONCURRENT_TAGS = ("LongTermDebtNoncurrent", "LongTermDebt")
+DEBT_CURRENT_TAGS = (
+    "LongTermDebtCurrent",
+    "LongTermDebtAndCapitalLeaseObligationsCurrent",
+    "DebtCurrent",
+    "ShortTermBorrowings",
+)
+DEBT_NONCURRENT_TAGS = (
+    "LongTermDebtNoncurrent",
+    "LongTermDebtAndCapitalLeaseObligations",
+    "ConvertibleLongTermNotesPayable",
+    "UnsecuredLongTermDebt",
+    "LongTermNotesPayable",
+    "OtherLongTermDebtNoncurrent",
+)
+# These include the part that is due within a year.
+DEBT_TOTAL_TAGS = (
+    "LongTermDebt",
+    "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+    "DebtAndCapitalLeaseObligations",
+    "DebtLongtermAndShorttermCombinedAmount",
+    "SeniorNotes",
+    "DebtInstrumentCarryingAmount",
+)
+INTEREST_TAGS = (
+    "InterestExpense",
+    "InterestExpenseDebt",
+    "InterestExpenseNonoperating",
+    "InterestAndDebtExpense",
+    "InterestPaidNet",
+    "InterestPaid",
+)
 TAX_TAGS = ("IncomeTaxExpenseBenefit",)
 PRETAX_TAGS = ("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",)
 USED_TAGS = (
@@ -59,6 +92,8 @@ USED_TAGS = (
     + CASH_TAGS
     + DEBT_CURRENT_TAGS
     + DEBT_NONCURRENT_TAGS
+    + DEBT_TOTAL_TAGS
+    + INTEREST_TAGS
     + TAX_TAGS
     + PRETAX_TAGS
 )
@@ -66,6 +101,8 @@ USED_TAGS = (
 # An annual figure is at most 15 to 17 months old when the next one is filed. An older one belongs to a tag that the
 # company no longer uses.
 STALE_FIGURE_DAYS = 550
+# Interest above this share of total assets means debt of at least about 5% of assets.
+MATERIAL_INTEREST = 0.002
 
 SPECIALIST_MODELS = {"bank", "insurance", "reit"}
 # The lowest scores a buy candidate can have and still be called research-qualified.
@@ -312,8 +349,6 @@ def assess_company_facts(
     annual_assets = _annual_series(facts, ASSET_TAGS, today)
     annual_equity = _annual_series(facts, EQUITY_TAGS, today)
     annual_cash = _annual_series(facts, CASH_TAGS, today)
-    annual_debt_current = _annual_series(facts, DEBT_CURRENT_TAGS, today)
-    annual_debt_noncurrent = _annual_series(facts, DEBT_NONCURRENT_TAGS, today)
     annual_tax = _annual_series(facts, TAX_TAGS, today)
     annual_pretax = _annual_series(facts, PRETAX_TAGS, today)
 
@@ -324,8 +359,9 @@ def assess_company_facts(
     capex = abs(_latest_value(annual_capex) or 0.0) if annual_capex else None
     assets = _latest_value(annual_assets)
     equity = _latest_value(annual_equity)
-    cash = _latest_value(annual_cash) or 0.0
-    debt = (_latest_value(annual_debt_current) or 0.0) + (_latest_value(annual_debt_noncurrent) or 0.0)
+    # A figure that is missing here stays unknown. Counting it as zero would turn hidden debt into no debt.
+    cash = _latest_value(annual_cash)
+    debt = _total_debt(facts, annual_assets, today)
     market_cap = _positive(quote.get("market_cap"))
 
     fcf = cfo - capex if cfo is not None and capex is not None else None
@@ -336,12 +372,14 @@ def assess_company_facts(
     roe = _ratio(net_income, equity) if equity and equity > 0 else None
     equity_to_assets = _ratio(equity, assets) if assets and assets > 0 else None
     debt_to_equity = _ratio(debt, equity) if equity and equity > 0 else None
-    net_debt_to_fcf = _ratio(max(debt - cash, 0.0), fcf) if fcf and fcf > 0 else None
+    net_debt = max(debt - cash, 0.0) if debt is not None and cash is not None else None
+    net_debt_to_fcf = _ratio(net_debt, fcf) if fcf and fcf > 0 else None
     fcf_yield = _ratio(fcf, market_cap)
     normalized_fcf_yield = _ratio(normalized_fcf, market_cap)
     tax_rate = _bounded_ratio(_latest_value(annual_tax), _latest_value(annual_pretax), 0.0, 0.35) or 0.21
-    invested_capital = debt + (equity or 0.0) - cash
-    roic_proxy = _ratio((operating_income or 0.0) * (1.0 - tax_rate), invested_capital) if invested_capital > 0 else None
+    roic_proxy = None
+    if None not in (operating_income, debt, equity, cash) and debt + equity - cash > 0:
+        roic_proxy = operating_income * (1.0 - tax_rate) / (debt + equity - cash)
 
     revenue_growth = _period_growth(facts, REVENUE_TAGS, today)
     income_growth = _period_growth(facts, NET_INCOME_TAGS, today)
@@ -400,7 +438,7 @@ def assess_company_facts(
     takeaways = _takeaways(
         business_model, assessment, revenue_growth, income_growth, metrics, quote, valuation_model
     )
-    risks = _risks(business_model, metrics, quote, assessment)
+    risks = _risks(business_model, metrics, quote, assessment, debt_unknown=debt is None)
     return {
         "status": "sec_fundamentals",
         "decision": decision,
@@ -490,6 +528,29 @@ def _annual_series(facts: dict[str, Any], tags: tuple[str, ...], today: date) ->
         if series and (not best or series[0]["end"] > best[0]["end"]):
             best = series
     return best if best and _is_current(date.fromisoformat(best[0]["end"]), today) else []
+
+
+def _total_debt(facts: dict[str, Any], annual_assets: list[dict[str, Any]], today: date) -> float | None:
+    """What the company owed on the day of its newest yearly balance sheet.
+
+    Companies use different tags, and some tags cover only a part of the debt, so the largest reading counts. None when
+    the company pays interest but no long-term tag has a figure for that day.
+    """
+    if not annual_assets:
+        return None
+    balance_day = annual_assets[0]["end"]
+
+    def largest(tags: tuple[str, ...]) -> float | None:
+        rows = [row for tag in tags for row in _annual_series(facts, (tag,), today) if row["end"] == balance_day]
+        return max((value for row in rows if (value := _number(row.get("val"))) is not None), default=None)
+
+    short_term, long_term, total = map(largest, (DEBT_CURRENT_TAGS, DEBT_NONCURRENT_TAGS, DEBT_TOTAL_TAGS))
+    if long_term is not None or total is not None:
+        return max((long_term or 0.0) + (short_term or 0.0), total or 0.0)
+    interest = abs(_latest_value(_annual_series(facts, INTEREST_TAGS, today)) or 0.0)
+    if interest > (_latest_value(annual_assets) or 0.0) * MATERIAL_INTEREST:
+        return None
+    return short_term or 0.0
 
 
 def _period_growth(facts: dict[str, Any], tags: tuple[str, ...], today: date) -> float | None:
@@ -612,8 +673,8 @@ def _strength_score(
     debt_to_equity: float | None,
     net_debt_to_fcf: float | None,
     equity_to_assets: float | None,
-    cash: float,
-    debt: float,
+    cash: float | None,
+    debt: float | None,
 ) -> float | None:
     if model in {"bank", "insurance", "financial"}:
         return _average([_score_high(_percent(equity_to_assets), 4.0, 14.0)])
@@ -621,7 +682,7 @@ def _strength_score(
         [
             _score_low(debt_to_equity, 0.2, 2.2),
             _score_low(net_debt_to_fcf, 0.0, 4.0),
-            _score_high(_ratio(cash, debt) if debt > 0 else 2.0, 0.1, 1.2),
+            _score_high(2.0 if debt == 0 else _ratio(cash, debt), 0.1, 1.2),
         ]
     )
 
@@ -742,8 +803,12 @@ def _takeaways(
     return rows
 
 
-def _risks(model: str, metrics: dict[str, Any], quote: dict[str, Any], assessment: str) -> list[str]:
+def _risks(
+    model: str, metrics: dict[str, Any], quote: dict[str, Any], assessment: str, *, debt_unknown: bool
+) -> list[str]:
     risks: list[str] = []
+    if debt_unknown and model not in SPECIALIST_MODELS | {"financial"}:
+        risks.append("Debt could not be read from the filing data. Check the balance sheet before acting.")
     if model == "bank":
         risks.append("Confirm CET1 capital, charge-offs and deposit funding before acting.")
     elif model == "insurance":

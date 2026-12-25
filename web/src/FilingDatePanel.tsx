@@ -66,14 +66,15 @@ export function FilingDatePanel({ experiment, language }: { experiment: Experime
         </table>
       </div>
       <p>
-        <strong>
-          {flattered > 0
-            ? tr(
-                `Reading filings too early adds ${points(flattered)} points a year that nobody could have earned.`,
-                `提前读财报会让年化收益虚增 ${points(flattered)} 个百分点，实际上没有人能赚到。`
-              )
-            : tr("In this window, reading filings too early did not flatter the result.", "在这段时间里，提前读财报并没有美化结果。")}
-        </strong>{" "}
+        <strong>{verdict(filed.t_statistic, tr)}</strong>{" "}
+        {flattered > 0
+          ? tr(
+              `Reading filings too early adds ${points(flattered)} points a year that nobody could have earned.`,
+              `提前读财报会让年化收益虚增 ${points(flattered)} 个百分点，实际上没有人能赚到。`
+            )
+          : tr("In this window, reading them too early did not flatter the return.", "在这段时间里，提前读财报没有美化收益。")}
+      </p>
+      <p>
         {tr(
           `The next-month columns compare every stock the price ranking liked, over ${filed.months} months. A t value below 2 can easily be chance. ${passed} candidates passed, ${failed} failed, and ${unjudged} could not be judged and stayed in: banks, insurers, REITs and companies without recent filings.`,
           `“下一个月”两列比较价格排名看好的全部股票，共 ${filed.months} 个月。t 值低于 2 时，很可能只是巧合。候选中 ${passed} 次通过，${failed} 次未通过，${unjudged} 次无法判断并保留：银行、保险、REIT 和没有近期财报的公司。`
@@ -82,6 +83,13 @@ export function FilingDatePanel({ experiment, language }: { experiment: Experime
       </p>
     </div>
   );
+}
+
+function verdict(t: number | null, tr: (en: string, zh: string) => string) {
+  if (t === null || Math.abs(t) < 2) return tr("The filing check does not pick winners here.", "在这里，财报检查挑不出赢家。");
+  return t > 0
+    ? tr("Stocks that passed the filing check did better.", "通过财报检查的股票表现更好。")
+    : tr("Stocks that passed the filing check did worse.", "通过财报检查的股票表现更差。");
 }
 
 function signedPercent(value: number | null, digits: number) {

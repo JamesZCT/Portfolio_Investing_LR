@@ -176,6 +176,61 @@ class SecFundamentalsTests(unittest.TestCase):
         self.assertIsNone(research["metrics"]["operating_margin_pct"])
         self.assertIsNone(research["earnings"]["revenue_growth_yoy_pct"])
 
+    def test_debt_that_cannot_be_read_is_unknown_and_not_zero(self) -> None:
+        year = ("2025-01-01", "2025-12-31")
+        facts = {
+            "Assets": [_figure(None, year[1], 1_000)],
+            "StockholdersEquity": [_figure(None, year[1], 400)],
+            "CashAndCashEquivalentsAtCarryingValue": [_figure(None, year[1], 100)],
+            "OperatingIncomeLoss": [_figure(*year, 150)],
+        }
+        today = date(2026, 9, 1)
+
+        self.assertEqual(_assess(facts, today)["scorecard"]["financial_strength"], 100.0)
+        with_interest = {**facts, "InterestPaidNet": [_figure(*year, 30)]}
+        research = _assess(with_interest, today)
+        self.assertIsNone(research["scorecard"]["financial_strength"])
+        self.assertIsNone(research["metrics"]["roic_proxy_pct"])
+        self.assertIn("Debt could not be read", research["risks"][0])
+        with_debt = {**with_interest, "LongTermDebtAndCapitalLeaseObligations": [_figure(None, year[1], 600)]}
+        self.assertEqual(_assess(with_debt, today)["metrics"]["debt_to_equity"], 1.5)
+
+    def test_debt_counts_every_part_once(self) -> None:
+        year_end = "2025-12-31"
+        facts = {
+            "Assets": [_figure(None, year_end, 1_000)],
+            "StockholdersEquity": [_figure(None, year_end, 100)],
+            "LongTermDebtNoncurrent": [_figure(None, year_end, 300)],
+            "DebtCurrent": [_figure(None, year_end, 50)],
+        }
+        today = date(2026, 9, 1)
+
+        def ratio(**more: int) -> float:
+            changed = {**facts, **{tag: [_figure(None, year_end, value)] for tag, value in more.items()}}
+            return _assess(changed, today)["metrics"]["debt_to_equity"]
+
+        self.assertEqual(ratio(), 3.5)
+        self.assertEqual(ratio(LongTermDebt=350), 3.5)
+        self.assertEqual(ratio(OtherLongTermDebtNoncurrent=20), 3.5)
+        self.assertEqual(ratio(DebtLongtermAndShorttermCombinedAmount=500), 5.0)
+
+    def test_an_unknown_operating_income_does_not_count_as_zero(self) -> None:
+        year = ("2025-01-01", "2025-12-31")
+        facts = {
+            "Assets": [_figure(None, year[1], 1_000)],
+            "StockholdersEquity": [_figure(None, year[1], 400)],
+            "CashAndCashEquivalentsAtCarryingValue": [_figure(None, year[1], 100)],
+            "Revenues": [_figure(*year, 1_000)],
+            "NetCashProvidedByUsedInOperatingActivities": [_figure(*year, 300)],
+            "PaymentsToAcquireProductiveAssets": [_figure(*year, 100)],
+        }
+
+        research = _assess(facts, date(2026, 9, 1))
+
+        self.assertIsNone(research["metrics"]["roic_proxy_pct"])
+        self.assertEqual(research["metrics"]["fcf_margin_pct"], 20.0)
+        self.assertEqual(research["scorecard"]["quality"], 100.0)
+
     def test_growth_ignores_trailing_twelve_months_and_proxy_statements(self) -> None:
         facts = {
             "NetIncomeLoss": [
