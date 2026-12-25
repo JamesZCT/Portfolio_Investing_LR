@@ -87,7 +87,8 @@ It combines:
 - compares today's S&P 500 membership replayed backward with historical point-in-time membership under the identical rule
 - publishes membership, removed-ticker, price-coverage, rebalance-selection, and remaining-bias audits
 - adds independent Ken French/CRSP market and momentum evidence
-- labels incomplete delisting returns and excludes point-in-time fundamentals until research-grade data are available
+- reads SEC filings only from the day after they were filed, and compares that with reading them too early on purpose
+- labels incomplete delisting returns until research-grade data are available
 
 12. DCA and tactical market timing
 - keeps scheduled long-term investing separate from tactical exposure changes

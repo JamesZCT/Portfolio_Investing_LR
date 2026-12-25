@@ -30,7 +30,7 @@ The arrow from AI to portfolio rules is constrained. The transparent ML risk mod
 | Price adapters | `src/portfolio_agent/data.py` | Fetches adjusted close and OHLC history or loads a local CSV. |
 | Public information | `src/portfolio_agent/information_signs.py` | Collects dated Federal Reserve/FRED context and Lance/RIA commentary as information-only signs. |
 | Broad screen | `src/portfolio_agent/market_screener.py` | Fetches the eligible liquid US universe and builds momentum, 50/200-day, and entry-posture fields. |
-| SEC research | `src/portfolio_agent/sec_fundamentals.py` | Adds sector-aware filings, earnings, quality, value, cash-flow, and financial-strength evidence. |
+| SEC research | `src/portfolio_agent/sec_fundamentals.py` | Adds sector-aware filings, earnings, quality, value, cash-flow, and financial-strength evidence. Reads the tag a company uses now. A figure that is missing or older than 550 days stays unknown and is never counted as zero. |
 | Snapshot export | `scripts/export_web_snapshot.py` | Composes dashboard, news, opportunities, validation, health, and history JSON for static hosting. |
 | Signal record | `src/portfolio_agent/signal_history.py`, `scripts/record_signals.py` | Records the screen's lists after each close and measures them against SPY 1, 5 and 21 sessions later. |
 | Freshness | `src/portfolio_agent/freshness.py`, `scripts/check_data_freshness.py` | Decides when a published snapshot is out of date, blocks stale data before publication, and keeps a GitHub issue open while the site is behind. |
@@ -48,6 +48,7 @@ The arrow from AI to portfolio rules is constrained. The transparent ML risk mod
 | Backtest | `src/portfolio_agent/backtest.py` | Transaction-cost-aware portfolio simulation. |
 | Historical validation | `src/portfolio_agent/historical_validation.py` | Next-day-effective walk-forward testing and integrity disclosures. |
 | Membership controls | `src/portfolio_agent/point_in_time.py` | Reconstructs historical constituent membership to reduce survivor-list bias. |
+| Filing dates | `src/portfolio_agent/filing_history.py` | Scores a company from the SEC filings that were known on a past date, and measures what reading them too early would change. |
 | QQQ comparison | `src/portfolio_agent/strategy_comparison.py` | Tests passive QQQ, dynamic allocation, RIA-inspired public proxy, and volatility control. |
 
 The timing layer keeps two decisions separate:
