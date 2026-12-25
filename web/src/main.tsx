@@ -1664,8 +1664,6 @@ function PointInTimeBiasPanel({
         </div>
       ) : null}
 
-      <FilingDatePanel experiment={experiment} language={language} />
-
       <div className="table-wrap selection-history-table">
         <table>
           <thead>
@@ -1694,6 +1692,8 @@ function PointInTimeBiasPanel({
           </tbody>
         </table>
       </div>
+
+      <FilingDatePanel experiment={experiment} language={language} />
 
       <div className="bias-disclosure">
         <strong>{tr("Why this is better, but not yet CRSP-grade", "为什么更可靠，但还未达到 CRSP 研究级")}</strong>

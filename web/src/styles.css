@@ -1899,6 +1899,10 @@ p.filing-dates,
   min-width: 760px;
 }
 
+.filing-dates th {
+  white-space: nowrap;
+}
+
 .filing-dates td small,
 .signal-record td small {
   display: block;

@@ -17,7 +17,9 @@ export function FilingDatePanel({ experiment, language }: { experiment: Experime
     return <p className="filing-dates">{tr("SEC filings were not available for this run, so only prices were tested.", "本次运行没有拿到 SEC 财报，因此只测试了价格规则。")}</p>;
   }
   const { filed, early } = filing.evidence;
-  const { passed, failed, not_judged: unjudged } = filed.candidates;
+  const [passed, failed, unjudged] = [filed.candidates.passed, filed.candidates.failed, filed.candidates.not_judged].map(
+    (count) => count.toLocaleString("en-US")
+  );
   const flattered = filing.effect.early_minus_filed_cagr;
 
   return (
