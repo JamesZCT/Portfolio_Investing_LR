@@ -26,8 +26,12 @@ jobs:
             outputs/cache/sec
           key: trial-${{ github.run_id }}
           restore-keys: trial-
+      - run: rm -f outputs/cache/sec/filing-history-*
       - run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install -e .
-      - run: python scripts/trial_debt.py
+      - run: python scripts/trial_filings.py
+      - run: python scripts/export_historical_validation.py --config example_config.yaml --market us --mode real --years 10
+      - run: python scripts/trial_report.py
+      - run: python scripts/push_data.py --branch "$GITHUB_REF_NAME" --message "Trial of the filing dates"

@@ -51,24 +51,29 @@ CASH_TAGS = (
 DEBT_CURRENT_TAGS = (
     "LongTermDebtCurrent",
     "LongTermDebtAndCapitalLeaseObligationsCurrent",
+    "ConvertibleDebtCurrent",
     "DebtCurrent",
     "ShortTermBorrowings",
 )
 DEBT_NONCURRENT_TAGS = (
     "LongTermDebtNoncurrent",
     "LongTermDebtAndCapitalLeaseObligations",
+    "ConvertibleDebtNoncurrent",
     "ConvertibleLongTermNotesPayable",
     "UnsecuredLongTermDebt",
     "LongTermNotesPayable",
     "OtherLongTermDebtNoncurrent",
 )
-# These include the part that is due within a year.
+# These include the part that is due within a year. Tags for one part of the debt, such as `SecuredDebt` or a finance
+# lease, are left out on purpose: they would hide that the rest is unknown.
 DEBT_TOTAL_TAGS = (
     "LongTermDebt",
     "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
     "DebtAndCapitalLeaseObligations",
     "DebtLongtermAndShorttermCombinedAmount",
+    "ConvertibleDebt",
     "SeniorNotes",
+    "NotesPayable",
     "DebtInstrumentCarryingAmount",
 )
 INTEREST_TAGS = (
@@ -362,6 +367,7 @@ def assess_company_facts(
     # A figure that is missing here stays unknown. Counting it as zero would turn hidden debt into no debt.
     cash = _latest_value(annual_cash)
     debt = _total_debt(facts, annual_assets, today)
+    debt_unknown = debt is None and business_model not in SPECIALIST_MODELS | {"financial"}
     market_cap = _positive(quote.get("market_cap"))
 
     fcf = cfo - capex if cfo is not None and capex is not None else None
@@ -421,7 +427,7 @@ def assess_company_facts(
     days_since_filing = _days_since(filing.get("filed_at"), today) if filing else None
     specialist = business_model in SPECIALIST_MODELS
     confidence = "high" if not specialist and days_since_filing is not None and days_since_filing <= 180 else "medium"
-    if not annual_revenue or not annual_income or specialist:
+    if not annual_revenue or not annual_income or debt_unknown or specialist:
         confidence = "medium" if annual_income else "low"
 
     metrics = {
@@ -438,7 +444,7 @@ def assess_company_facts(
     takeaways = _takeaways(
         business_model, assessment, revenue_growth, income_growth, metrics, quote, valuation_model
     )
-    risks = _risks(business_model, metrics, quote, assessment, debt_unknown=debt is None)
+    risks = _risks(business_model, metrics, quote, assessment, debt_unknown)
     return {
         "status": "sec_fundamentals",
         "decision": decision,
@@ -804,10 +810,10 @@ def _takeaways(
 
 
 def _risks(
-    model: str, metrics: dict[str, Any], quote: dict[str, Any], assessment: str, *, debt_unknown: bool
+    model: str, metrics: dict[str, Any], quote: dict[str, Any], assessment: str, debt_unknown: bool
 ) -> list[str]:
     risks: list[str] = []
-    if debt_unknown and model not in SPECIALIST_MODELS | {"financial"}:
+    if debt_unknown:
         risks.append("Debt could not be read from the filing data. Check the balance sheet before acting.")
     if model == "bank":
         risks.append("Confirm CET1 capital, charge-offs and deposit funding before acting.")

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import unittest
-from datetime import date
+from datetime import date, timedelta
 
 from portfolio_agent.sec_fundamentals import (
     assess_company_facts,
@@ -36,7 +36,12 @@ def _assess(facts: dict[str, list[dict]], today: date) -> dict:
     return assess_company_facts(
         "X",
         {},
-        {"cik": 1, "sic": "3570", "sicDescription": "Computer hardware"},
+        {
+            "cik": 1,
+            "sic": "3570",
+            "sicDescription": "Computer hardware",
+            "filings": {"recent": {"form": ["10-Q"], "filingDate": [(today - timedelta(days=30)).isoformat()]}},
+        },
         {"cik": 1, "facts": {"us-gaap": {tag: {"units": {"USD": rows}} for tag, rows in facts.items()}}},
         today=today,
     )
@@ -183,15 +188,20 @@ class SecFundamentalsTests(unittest.TestCase):
             "StockholdersEquity": [_figure(None, year[1], 400)],
             "CashAndCashEquivalentsAtCarryingValue": [_figure(None, year[1], 100)],
             "OperatingIncomeLoss": [_figure(*year, 150)],
+            "Revenues": [_figure(*year, 900)],
+            "NetIncomeLoss": [_figure(*year, 100)],
         }
         today = date(2026, 9, 1)
 
-        self.assertEqual(_assess(facts, today)["scorecard"]["financial_strength"], 100.0)
+        without_debt = _assess(facts, today)
+        self.assertEqual(without_debt["scorecard"]["financial_strength"], 100.0)
+        self.assertEqual(without_debt["confidence"], "high")
         with_interest = {**facts, "InterestPaidNet": [_figure(*year, 30)]}
         research = _assess(with_interest, today)
         self.assertIsNone(research["scorecard"]["financial_strength"])
         self.assertIsNone(research["metrics"]["roic_proxy_pct"])
         self.assertIn("Debt could not be read", research["risks"][0])
+        self.assertEqual(research["confidence"], "medium")
         with_debt = {**with_interest, "LongTermDebtAndCapitalLeaseObligations": [_figure(None, year[1], 600)]}
         self.assertEqual(_assess(with_debt, today)["metrics"]["debt_to_equity"], 1.5)
 

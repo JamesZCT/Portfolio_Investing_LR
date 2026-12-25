@@ -3,6 +3,8 @@ import json
 from collections import Counter
 from datetime import date
 
+import pandas as pd
+
 import old_sec_fundamentals as old
 
 from portfolio_agent import sec_fundamentals as sec
@@ -73,12 +75,23 @@ tickers = [ticker for ticker in prices if ticker != "SPY" and prices[ticker].not
 client = Client()
 history, audit = load_filing_history(tickers, client)
 print("audit", audit)
-print("changes", dict(changes))
-print("stale series", dict(stale))
-print("lost full marks", lost)
-print("unknown debt", unknown)
-for row in sorted(examples, key=lambda row: -row[0])[:60]:
-    print("example", row[1:])
+
+
+def report(name):
+    print(name, "changes", dict(changes))
+    print(name, "stale series", dict(stale))
+    print(name, "lost full marks", lost)
+    print(name, "unknown debt", unknown)
+    for row in sorted(examples, key=lambda row: -row[0])[:40]:
+        print(name, "example", row[1:])
+
+
+report("MEMBERS")
+changes.clear(); stale.clear(); examples.clear(); lost.clear(); unknown.clear()
+page_tickers = sorted(set(pd.read_csv("web/public/data/us/signals.csv")["ticker"]))
+_, page_audit = load_filing_history([ticker for ticker in page_tickers if ticker not in history._as_filed], client)
+print("page audit", len(page_tickers), page_audit)
+report("LISTED")
 print("PAGE")
 page = json.load(open("web/public/data/us/market_opportunities.json"))
 print("snapshot", page["generated_at"])
