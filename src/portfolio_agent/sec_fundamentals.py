@@ -47,6 +47,24 @@ DEBT_CURRENT_TAGS = ("LongTermDebtCurrent", "ShortTermBorrowings")
 DEBT_NONCURRENT_TAGS = ("LongTermDebtNoncurrent", "LongTermDebt")
 TAX_TAGS = ("IncomeTaxExpenseBenefit",)
 PRETAX_TAGS = ("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",)
+USED_TAGS = (
+    REVENUE_TAGS
+    + NET_INCOME_TAGS
+    + OPERATING_INCOME_TAGS
+    + CFO_TAGS
+    + CAPEX_TAGS
+    + ASSET_TAGS
+    + EQUITY_TAGS
+    + CASH_TAGS
+    + DEBT_CURRENT_TAGS
+    + DEBT_NONCURRENT_TAGS
+    + TAX_TAGS
+    + PRETAX_TAGS
+)
+
+SPECIALIST_MODELS = {"bank", "insurance", "reit"}
+# The lowest scores a buy candidate can have and still be called research-qualified.
+RESEARCH_MINIMUMS = {"quality": 55, "value": 40, "financial_strength": 45, "earnings": 50}
 
 
 class SecFundamentalsClient:
@@ -83,6 +101,41 @@ class SecFundamentalsClient:
         )
         return assess_company_facts(ticker, quote, submissions, company_facts)
 
+    def filing_history(self, ticker: str) -> dict[str, Any]:
+        """Every value this app uses from a company's filings, each with the day it was filed.
+
+        The full SEC file has several megabytes per company, so only the used part is stored.
+        """
+        company = self._company_lookup().get(_normalized_ticker(ticker))
+        if not company:
+            raise LookupError(f"No SEC CIK mapping found for {ticker}.")
+        cik = int(company["cik"])
+        path = self.cache_dir / f"filing-history-{cik:010d}.json"
+        stored = _read_fresh_json(path, ttl_hours=144)
+        if stored is not None:
+            return stored
+        submissions = self._download_json(SEC_SUBMISSIONS_URL.format(cik=cik))
+        facts = self._download_json(SEC_COMPANY_FACTS_URL.format(cik=cik)).get("facts", {}).get("us-gaap", {})
+        history = {
+            "cik": cik,
+            "sic": submissions.get("sic"),
+            "sicDescription": submissions.get("sicDescription"),
+            "facts": {
+                tag: {
+                    "units": {
+                        "USD": [
+                            {key: row[key] for key in ("start", "end", "val", "filed", "form", "fp") if key in row}
+                            for row in facts[tag].get("units", {}).get("USD", [])
+                        ]
+                    }
+                }
+                for tag in USED_TAGS
+                if tag in facts
+            },
+        }
+        _write_json(path, history)
+        return history
+
     def _company_lookup(self) -> dict[str, dict[str, Any]]:
         if self._lookup is not None:
             return self._lookup
@@ -102,14 +155,13 @@ class SecFundamentalsClient:
 
     def _cached_json(self, url: str, filename: str, *, ttl_hours: int) -> dict[str, Any]:
         path = self.cache_dir / filename
-        if path.exists() and time.time() - path.stat().st_mtime < ttl_hours * 3600:
-            try:
-                payload = json.loads(path.read_text(encoding="utf-8"))
-                if isinstance(payload, dict):
-                    return payload
-            except (OSError, json.JSONDecodeError):
-                pass
+        payload = _read_fresh_json(path, ttl_hours=ttl_hours)
+        if payload is None:
+            payload = self._download_json(url)
+            _write_json(path, payload)
+        return payload
 
+    def _download_json(self, url: str) -> dict[str, Any]:
         elapsed = time.monotonic() - self._last_request_at
         if elapsed < self.request_interval_seconds:
             time.sleep(self.request_interval_seconds - elapsed)
@@ -128,9 +180,6 @@ class SecFundamentalsClient:
             payload = response.json()
         if not isinstance(payload, dict):
             raise ValueError(f"SEC endpoint returned an unsupported payload for {url}")
-        temporary = path.with_suffix(path.suffix + ".tmp")
-        temporary.write_text(json.dumps(payload), encoding="utf-8")
-        temporary.replace(path)
         return payload
 
 
@@ -241,7 +290,10 @@ def assess_company_facts(
     quote: dict[str, Any],
     submissions: dict[str, Any],
     company_facts: dict[str, Any],
+    *,
+    today: date | None = None,
 ) -> dict[str, Any]:
+    today = today or datetime.now(timezone.utc).date()
     facts = company_facts.get("facts", {}).get("us-gaap", {})
     sic = int(submissions.get("sic") or 0)
     industry = str(submissions.get("sicDescription") or "Unclassified")
@@ -289,7 +341,7 @@ def assess_company_facts(
     revenue_growth = _period_growth(facts, REVENUE_TAGS)
     income_growth = _period_growth(facts, NET_INCOME_TAGS)
     filing = _latest_earnings_filing(submissions)
-    earnings_score = _earnings_score(revenue_growth, income_growth, filing, quote)
+    earnings_score = _earnings_score(revenue_growth, income_growth, filing, quote, today)
     quality_score = _quality_score(business_model, operating_margin, fcf_margin, fcf_conversion, roe, roic_proxy, revenue_growth)
     strength_score = _strength_score(
         business_model, debt_to_equity, net_debt_to_fcf, equity_to_assets, cash, debt
@@ -323,8 +375,8 @@ def assess_company_facts(
         revenue_growth is not None or income_growth is not None,
     )
     assessment = _earnings_assessment(revenue_growth, income_growth, net_income)
-    days_since_filing = _days_since(filing.get("filed_at")) if filing else None
-    specialist = business_model in {"bank", "insurance", "reit"}
+    days_since_filing = _days_since(filing.get("filed_at"), today) if filing else None
+    specialist = business_model in SPECIALIST_MODELS
     confidence = "high" if not specialist and days_since_filing is not None and days_since_filing <= 180 else "medium"
     if not annual_revenue or not annual_income or specialist:
         confidence = "medium" if annual_income else "low"
@@ -431,38 +483,47 @@ def _annual_series(facts: dict[str, Any], tags: tuple[str, ...]) -> list[dict[st
 
 
 def _period_growth(facts: dict[str, Any], tags: tuple[str, ...]) -> float | None:
-    frame_pattern = re.compile(r"^CY(\d{4})(Q[1-4])?$")
+    """Growth of the newest reported quarter or year over the same period one year earlier.
+
+    Periods are matched by their dates. The SEC's own `frame` labels would not work for a past date: a label moves
+    to the newest filing that repeats a figure, so most figures known back then no longer carry one.
+    """
     for tag in tags:
-        values = facts.get(tag, {}).get("units", {}).get("USD", [])
-        by_frame: dict[str, dict[str, Any]] = {}
-        for row in values:
-            frame = str(row.get("frame") or "")
-            match = frame_pattern.match(frame)
-            if not match or row.get("form") not in PERIODIC_FORMS:
+        known: dict[tuple[str, date], dict[str, Any]] = {}
+        for row in facts.get(tag, {}).get("units", {}).get("USD", []):
+            period = _reported_period(row)
+            if period is None or row.get("form") not in PERIODIC_FORMS:
                 continue
-            if row.get("start"):
-                try:
-                    duration = (date.fromisoformat(row["end"]) - date.fromisoformat(row["start"])).days
-                except (KeyError, ValueError):
-                    continue
-                if match.group(2) and not 60 <= duration <= 120:
-                    continue
-                if not match.group(2) and duration < 250:
-                    continue
-            existing = by_frame.get(frame)
+            existing = known.get(period)
             if existing is None or str(row.get("filed", "")) > str(existing.get("filed", "")):
-                by_frame[frame] = row
-        if not by_frame:
+                known[period] = row
+        if not known:
             continue
-        latest_frame = max(by_frame, key=lambda frame: str(by_frame[frame].get("end", "")))
-        match = frame_pattern.match(latest_frame)
-        if not match:
+        length, end = max(known, key=lambda period: (period[1], period[0] == "quarter"))
+        earlier = [
+            period for period in known if period[0] == length and 350 <= (end - period[1]).days <= 380
+        ]
+        if not earlier:
             continue
-        prior_frame = f"CY{int(match.group(1)) - 1}{match.group(2) or ''}"
-        current = _number(by_frame[latest_frame].get("val"))
-        previous = _number(by_frame.get(prior_frame, {}).get("val"))
+        year_ago = min(earlier, key=lambda period: abs((end - period[1]).days - 365))
+        current = _number(known[(length, end)].get("val"))
+        previous = _number(known[year_ago].get("val"))
         if current is not None and previous is not None and previous > 0:
             return (current / previous - 1.0) * 100.0
+    return None
+
+
+def _reported_period(row: dict[str, Any]) -> tuple[str, date] | None:
+    """A quarter or a year with its last day. None for the year-to-date figures of a quarterly report."""
+    try:
+        start, end = date.fromisoformat(row["start"]), date.fromisoformat(row["end"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    days = (end - start).days
+    if 60 <= days <= 120:
+        return "quarter", end
+    if 330 <= days <= 400:
+        return "year", end
     return None
 
 
@@ -566,8 +627,9 @@ def _earnings_score(
     income_growth: float | None,
     filing: dict[str, Any],
     quote: dict[str, Any],
+    today: date,
 ) -> float | None:
-    recency = _days_since(filing.get("filed_at")) if filing else None
+    recency = _days_since(filing.get("filed_at"), today) if filing else None
     recency_score = 85.0 if recency is not None and recency <= 120 else 65.0 if recency is not None and recency <= 220 else 40.0
     return _average(
         [
@@ -591,17 +653,17 @@ def _research_decision(
 ) -> str:
     if action == "sell_avoid" or (decision_score is not None and decision_score < 40):
         return "avoid_review"
-    if model in {"bank", "insurance", "reit"} and action == "buy_candidate":
+    if model in SPECIALIST_MODELS and action == "buy_candidate":
         return "specialist_review"
     if action == "buy_candidate" and not has_comparable_earnings:
         return "wait_for_earnings"
     if (
         action == "buy_candidate"
         and (decision_score or 0) >= 66
-        and (quality or 0) >= 55
-        and (value or 0) >= 40
-        and (strength or 0) >= 45
-        and (earnings or 0) >= 50
+        and (quality or 0) >= RESEARCH_MINIMUMS["quality"]
+        and (value or 0) >= RESEARCH_MINIMUMS["value"]
+        and (strength or 0) >= RESEARCH_MINIMUMS["financial_strength"]
+        and (earnings or 0) >= RESEARCH_MINIMUMS["earnings"]
     ):
         return "research_buy"
     if (quality or 0) >= 60 and (value or 0) < 40:
@@ -763,13 +825,29 @@ def _percent(value: float | None) -> float | None:
     return _round(value * 100.0) if value is not None else None
 
 
-def _days_since(value: Any) -> int | None:
+def _days_since(value: Any, today: date) -> int | None:
     if not value:
         return None
     try:
-        return (datetime.now(timezone.utc).date() - date.fromisoformat(str(value))).days
+        return (today - date.fromisoformat(str(value))).days
     except ValueError:
         return None
+
+
+def _read_fresh_json(path: Path, *, ttl_hours: int) -> dict[str, Any] | None:
+    if not path.exists() or time.time() - path.stat().st_mtime >= ttl_hours * 3600:
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def _write_json(path: Path, payload: dict[str, Any]) -> None:
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload), encoding="utf-8")
+    temporary.replace(path)
 
 
 def _at(values: list[Any], index: int) -> Any:

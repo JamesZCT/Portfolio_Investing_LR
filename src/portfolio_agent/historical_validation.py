@@ -281,16 +281,34 @@ def _price_rule_target(config: AppConfig, history: pd.DataFrame) -> dict[str, fl
     return target
 
 
+@dataclass(frozen=True)
+class PriceRanking:
+    """What the price rule says on one day: the stocks that qualify, strongest first."""
+
+    qualified: pd.DataFrame
+    eligible_count: int
+    bullish: bool
+
+
 def build_price_rule_target(
     config: AppConfig,
     history: pd.DataFrame,
     *,
     assets: set[str] | frozenset[str] | list[str] | tuple[str, ...],
 ) -> tuple[dict[str, float], dict[str, Any]]:
+    return target_from_ranking(config, rank_by_price_rule(config, history, assets=assets))
+
+
+def rank_by_price_rule(
+    config: AppConfig,
+    history: pd.DataFrame,
+    *,
+    assets: set[str] | frozenset[str] | list[str] | tuple[str, ...],
+) -> PriceRanking:
     latest_history_date = pd.Timestamp(history.index.max())
     eligible_assets = [
         ticker
-        for ticker in assets
+        for ticker in sorted(assets)
         if ticker != config.universe.benchmark
         and ticker in history
         and history[ticker].notna().sum() >= 253
@@ -324,11 +342,7 @@ def build_price_rule_target(
             }
         )
     if not rows:
-        return {"CASH": 1.0}, {
-            "price_eligible_count": 0,
-            "selected": [],
-            "market_regime": "cash",
-        }
+        return PriceRanking(pd.DataFrame(), 0, False)
     screen = pd.DataFrame(rows).set_index("ticker")
     score = (
         0.30 * screen["return_1y"].rank(pct=True)
@@ -338,32 +352,46 @@ def build_price_rule_target(
         + 0.15 * screen["inverse_range_width"].rank(pct=True)
     )
     threshold = float(score.quantile(0.75))
-    selected = score[(score >= threshold) & screen["gate"]].sort_values(ascending=False).head(8)
-    if selected.empty:
+    screen["score"] = score
+    qualified = screen[(score >= threshold) & screen["gate"]].sort_values(
+        "score", ascending=False, kind="stable"
+    )
+    benchmark = history[config.universe.benchmark].dropna()
+    bullish = len(benchmark) >= 200 and float(benchmark.iloc[-1]) >= float(benchmark.tail(200).mean())
+    return PriceRanking(qualified, len(screen), bullish)
+
+
+def target_from_ranking(
+    config: AppConfig,
+    ranking: PriceRanking,
+    *,
+    accept: Callable[[str], bool] | None = None,
+) -> tuple[dict[str, float], dict[str, Any]]:
+    """The eight strongest stocks. With `accept`, the rule walks down the same ranking and skips what is refused."""
+    names = [ticker for ticker in ranking.qualified.index if accept is None or accept(ticker)][:8]
+    if not names:
         return {"CASH": 1.0}, {
-            "price_eligible_count": len(screen),
+            "price_eligible_count": ranking.eligible_count,
             "selected": [],
             "market_regime": "cash",
         }
 
-    benchmark = history[config.universe.benchmark].dropna()
-    bullish = len(benchmark) >= 200 and float(benchmark.iloc[-1]) >= float(benchmark.tail(200).mean())
-    risk_budget = 1.0 if bullish else 0.50
-    weight = min(config.rules.max_single_position_weight, risk_budget / len(selected))
-    target = {ticker: weight for ticker in selected.index}
+    risk_budget = 1.0 if ranking.bullish else 0.50
+    weight = min(config.rules.max_single_position_weight, risk_budget / len(names))
+    target = {ticker: weight for ticker in names}
     target["CASH"] = max(0.0, 1.0 - sum(target.values()))
     return target, {
-        "price_eligible_count": len(screen),
+        "price_eligible_count": ranking.eligible_count,
         "selected": [
             {
                 "ticker": ticker,
-                "score": float(selected.loc[ticker]),
-                "return_1y": float(screen.loc[ticker, "return_1y"]),
-                "distance_ma200": float(screen.loc[ticker, "distance_ma200"]),
+                "score": float(ranking.qualified.loc[ticker, "score"]),
+                "return_1y": float(ranking.qualified.loc[ticker, "return_1y"]),
+                "distance_ma200": float(ranking.qualified.loc[ticker, "distance_ma200"]),
             }
-            for ticker in selected.index
+            for ticker in names
         ],
-        "market_regime": "bullish" if bullish else "defensive",
+        "market_regime": "bullish" if ranking.bullish else "defensive",
     }
 
 
