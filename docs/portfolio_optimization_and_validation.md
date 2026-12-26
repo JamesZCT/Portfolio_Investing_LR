@@ -177,15 +177,34 @@ The published validation is deliberately labeled `exploratory_not_production`.
 
 Because of these limits, a high historical CAGR is a hypothesis to investigate, not proof that the strategy will repeat.
 
+## Forward record of the market screen
+
+The backtests above rebuild the past. The signal record does the opposite: it writes down what the screen said on a day, then waits.
+
+- A day is recorded once, from the first screen that was run after the 16:00 New York close, and is never changed afterwards.
+- The record covers the visible lists only: the 12 strongest names of the buy, hold and sell groups.
+- A return starts at the open of the next session, the first price a reader of the list could have paid, and ends at the open 1, 5 or 21 sessions later. SPY is measured over the same opens. Prices are adjusted for splits and dividends.
+- Excess return is the average, over days, of the list's equal-weight return minus SPY. The hit rate is the share of single signals on the side their label claims: buy above SPY, sell below SPY. Hold makes no claim, so it has no hit rate.
+- Turnover is the share of names replaced from one recorded session to the next. Drawdown is the deepest fall of a portfolio that holds each day's list for one session.
+- A return that is due but has no price, for example after a delisting, stays empty and is counted as missing.
+- The days up to December 24, 2026 come from screens that were committed to this repository on the day itself (`scripts/record_signals.py --from-git-history`). Days on which the refresh did not run are absent and cannot be rebuilt.
+
+Limits: returns are before costs and taxes. Neighbouring days hold mostly the same names over mostly the same sessions, so the number of periods that do not overlap says more about the evidence than the number of signals.
+
 ## Automation schedule
 
-The Windows self-hosted runner performs:
+GitHub's machines perform:
 
-- Weekdays 08:30 America/New_York: pre-open information and sentiment refresh.
+- Weekdays 08:30 America/New_York: pre-open information refresh.
 - Weekdays 17:30 America/New_York: post-close market and portfolio refresh.
+- Weekdays 20:15 America/New_York: a check that opens an issue if the published data is out of date.
+
+The Windows self-hosted runner adds, when the PC is on:
+
+- Weekdays 09:00 and 18:00 America/New_York: the same refresh with local LLM interpretation.
 - Saturday after the US trading week: US and Hong Kong ten-year validation refresh.
 
-The daily job commits public example JSON and deploys GitHub Pages. Netlify is manual-only. Ollama runs locally on the 3090 Ti; the hosted site serves the resulting JSON and does not host the model.
+Each refresh commits public example JSON and deploys GitHub Pages. Netlify is manual-only. Ollama runs locally on the 3090 Ti; the hosted site serves the resulting JSON and does not host the model.
 
 ## Private portfolio boundary
 

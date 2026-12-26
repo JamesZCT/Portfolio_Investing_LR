@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-12-25T00:49:41+00:00",
+  "market": "us",
+  "benchmark": "SPY",
+  "entry": "Open of the session after the signal",
+  "first_date": "2026-07-14",
+  "last_date": "2026-12-24",
+  "recorded_days": 30,
+  "market_days": 116,
+  "universe_coverage": 0.9986,
+  "benchmark_drawdown": -0.0392,
+  "groups": [
+    {
+      "group": "buy_candidate",
+      "turnover": 0.3529,
+      "drawdown": -0.0802,
+      "horizons": [
+        {
+          "sessions": 1,
+          "signals": 336,
+          "missing": 0,
+          "days": 28,
+          "separate_periods": 28,
+          "average_excess": -0.0036,
+          "hit_rate": 0.4196
+        },
+        {
+          "sessions": 5,
+          "signals": 300,
+          "missing": 0,
+          "days": 25,
+          "separate_periods": 10,
+          "average_excess": -0.0072,
+          "hit_rate": 0.44
+        },
+        {
+          "sessions": 21,
+          "signals": 216,
+          "missing": 0,
+          "days": 18,
+          "separate_periods": 3,
+          "average_excess": -0.0129,
+          "hit_rate": 0.4444
+        }
+      ]
+    },
+    {
+      "group": "hold_watch",
+      "turnover": 0.2892,
+      "drawdown": -0.1104,
+      "horizons": [
+        {
+          "sessions": 1,
+          "signals": 335,
+          "missing": 1,
+          "days": 28,
+          "separate_periods": 28,
+          "average_excess": -0.0022,
+          "hit_rate": null
+        },
+        {
+          "sessions": 5,
+          "signals": 299,
+          "missing": 1,
+          "days": 25,
+          "separate_periods": 10,
+          "average_excess": -0.0119,
+          "hit_rate": null
+        },
+        {
+          "sessions": 21,
+          "signals": 215,
+          "missing": 1,
+          "days": 18,
+          "separate_periods": 3,
+          "average_excess": -0.0333,
+          "hit_rate": null
+        }
+      ]
+    },
+    {
+      "group": "sell_avoid",
+      "turnover": 0.1422,
+      "drawdown": -0.1502,
+      "horizons": [
+        {
+          "sessions": 1,
+          "signals": 335,
+          "missing": 1,
+          "days": 28,
+          "separate_periods": 28,
+          "average_excess": 0.0069,
+          "hit_rate": 0.4776
+        },
+        {
+          "sessions": 5,
+          "signals": 299,
+          "missing": 1,
+          "days": 25,
+          "separate_periods": 10,
+          "average_excess": 0.0146,
+          "hit_rate": 0.4515
+        },
+        {
+          "sessions": 21,
+          "signals": 215,
+          "missing": 1,
+          "days": 18,
+          "separate_periods": 3,
+          "average_excess": 0.0591,
+          "hit_rate": 0.4
+        }
+      ]
+    }
+  ]
+}
