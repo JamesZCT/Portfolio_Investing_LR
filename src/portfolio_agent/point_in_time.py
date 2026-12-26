@@ -12,6 +12,7 @@ import pandas as pd
 
 from .backtest import compute_metrics, downsample_equity_curve, drift_weights
 from .config import AppConfig
+from .data import download_prices
 from .filing_history import CHECKED_SCORES, FilingHistory
 from .historical_validation import PriceRanking, rank_by_price_rule, target_from_ranking
 from .sec_fundamentals import RESEARCH_MINIMUMS
@@ -585,21 +586,10 @@ def _download_adjusted_close(
     end: pd.Timestamp,
     batch_size: int,
 ) -> pd.DataFrame:
-    import yfinance as yf
-
     frames: list[pd.DataFrame] = []
     for offset in range(0, len(tickers), batch_size):
         batch = tickers[offset : offset + batch_size]
-        frame = yf.download(
-            tickers=batch,
-            start=_date_string(start),
-            end=_date_string(end),
-            progress=False,
-            auto_adjust=True,
-            group_by="ticker",
-            threads=True,
-            timeout=45,
-        )
+        frame = download_prices(batch, start=_date_string(start), end=_date_string(end), timeout=45)
         close = _extract_close(frame, batch)
         if not close.empty:
             frames.append(close)

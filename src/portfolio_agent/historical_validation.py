@@ -8,6 +8,7 @@ import pandas as pd
 
 from .backtest import compute_metrics, downsample_equity_curve, drift_weights
 from .config import AppConfig, OptimizationProfileConfig
+from .data import fetch_close_prices
 from .optimization import optimize_profile
 
 
@@ -23,6 +24,19 @@ class ValidationTrack:
     turnover: float
     rebalance_count: int
     latest_holdings: list[str]
+
+
+def fetch_validation_prices(config: AppConfig, years: int) -> pd.DataFrame:
+    """Prices of every asset in the test, with three more years to train on.
+
+    It stops when Yahoo has nothing for one of them. The optimizers would accept that and build other portfolios.
+    """
+    assets = sorted(_validation_assets(config))
+    prices = fetch_close_prices(assets, lookback_days=int((years + 3) * 365.25))
+    missing = [ticker for ticker in assets if ticker not in prices or prices[ticker].isna().all()]
+    if missing:
+        raise RuntimeError(f"Yahoo returned no prices for {', '.join(missing)}")
+    return prices
 
 
 def run_historical_validation(
