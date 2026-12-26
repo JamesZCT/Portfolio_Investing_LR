@@ -84,6 +84,8 @@ The price-rule reconstruction uses the same technical ingredients as the opportu
 
 The test includes transaction costs. A unit test changes future prices and confirms that all earlier price-rule results remain unchanged.
 
+The export stops when Yahoo returns no prices for one of the configured assets. The optimizers would accept the gap and build other portfolios, and nothing in the result would show it.
+
 ## Survivorship-bias audit
 
 The US export now runs the identical monthly price rule on two different candidate sets:
@@ -113,7 +115,7 @@ The 2015-08-23 through 2025-08-23 research snapshot produced:
 
 The measured survivor-list CAGR gap was 5.88 percentage points. Price-history coverage was 78.4% by ticker and 87.0% across rebalance eligibility observations, so the historical-membership return is an incomplete free-data estimate rather than a final performance claim.
 
-An earlier run of the same window found prices for 592 tickers and put the historical-membership return at 4.31%. For this run Yahoo returned prices for 571. The rule did not change in between, so differences of about one point mean little here.
+An earlier run of the same window found prices for 592 tickers and put the historical-membership return at 4.31%. For this run Yahoo returned prices for 571. The rule did not change in between, so differences of about one point mean little here. The PC keeps the prices it downloaded earlier, so its weekly runs still find 592.
 
 ## Filing-date audit
 
