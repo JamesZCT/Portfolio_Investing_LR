@@ -4,6 +4,20 @@
       "category": "market commentary",
       "decision_use": "information_only",
       "portfolio_weight": 0.0,
+      "published": "2026-12-25T09:14:00+00:00",
+      "signal": "cautionary",
+      "source": "Lance Roberts / RIA",
+      "source_tier": "commentary",
+      "title": "AI Data Center Risk: Demand Isn\u2019t The Problem, Financing Is.",
+      "unit": null,
+      "url": "https://realinvestmentadvice.com/resources/blog/ai-data-center-risk-demand-isnt-the-problem-financing-is/",
+      "value": null,
+      "why_it_matters": "Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules."
+    },
+    {
+      "category": "market commentary",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
       "published": "2026-12-21T09:38:39+00:00",
       "signal": "mixed",
       "source": "Lance Roberts / RIA",
@@ -55,27 +69,13 @@
       "url": "https://realinvestmentadvice.com/resources/blog/future-stock-market-returns-why-the-next-decade-wont-look-like-the-last/",
       "value": null,
       "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
-    },
-    {
-      "category": "market commentary",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-12T09:44:20+00:00",
-      "signal": "mixed",
-      "source": "Lance Roberts / RIA",
-      "source_tier": "commentary",
-      "title": "This Fed Rate Hike May Be A Policy Mistake",
-      "unit": null,
-      "url": "https://realinvestmentadvice.com/resources/blog/this-fed-rate-hike-may-be-a-policy-mistake/",
-      "value": null,
-      "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
     }
   ],
   "decision_policy": {
     "portfolio_weight": 0.0,
     "rule": "Information signs may explain conditions and create review questions, but they do not change target weights, trade instructions, or risk limits. Any future influence must be explicit, bounded, and recorded with a reason."
   },
-  "generated_at": "2026-12-24T22:38:38.107308+00:00",
+  "generated_at": "2026-12-26T02:36:45.363140+00:00",
   "market": "hk",
   "primary_signs": [
     {
@@ -140,7 +140,7 @@
   "source_status": [
     {
       "item_count": 5,
-      "latest_published": "2026-12-21T09:38:39+00:00",
+      "latest_published": "2026-12-25T09:14:00+00:00",
       "source": "Lance Roberts / RIA",
       "status": "ok",
       "url": "https://realinvestmentadvice.com/feed/"
