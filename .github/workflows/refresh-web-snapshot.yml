@@ -1,6 +1,13 @@
 name: Refresh Web Snapshot
 
+# The daily refresh. It runs on GitHub's machines, so it does not depend on any PC being on.
 on:
+  schedule:
+    # Before the open and after the close on weekdays, in New York time all year.
+    - cron: "30 8 * * 1-5"
+      timezone: "America/New_York"
+    - cron: "30 17 * * 1-5"
+      timezone: "America/New_York"
   workflow_dispatch:
     inputs:
       mode:
@@ -11,6 +18,11 @@ on:
         options:
           - real
           - sandbox
+      publish:
+        description: "Commit the snapshot and update the site. Turn off for a trial run that only keeps the files as an artifact."
+        default: true
+        required: true
+        type: boolean
       deploy_to_netlify:
         description: "Publish this run to Netlify production. Leave false for compute-only refreshes."
         default: false
@@ -19,12 +31,29 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+# Its own group, so a run that waits for the self-hosted PC can never hold this one back.
+concurrency:
+  group: cloud-snapshot
+  cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      changed: ${{ steps.push.outputs.changed }}
     env:
       SNAPSHOT_MODE: ${{ inputs.mode || 'real' }}
+      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+      # The optional local LLM workflow adds the written interpretation later, when the PC is on.
+      LLM_SENTIMENT_ENABLED: "false"
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      SEC_FUNDAMENTALS_ENABLED: "true"
+      SEC_DEEP_RESEARCH_LIMIT_PER_GROUP: "5"
+      SEC_CACHE_DIR: ${{ github.workspace }}/outputs/cache/sec
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
       NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
 
@@ -32,12 +61,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
+          fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: Install Python dependencies
         run: |
@@ -52,14 +84,18 @@ jobs:
 
       - name: Export web snapshot
         run: |
-          python scripts/export_web_snapshot.py --config config.yaml --out-dir web/public/data/us --mode "$SNAPSHOT_MODE" --lookback-days 900
-          python scripts/export_web_snapshot.py --config example_hk_config.yaml --out-dir web/public/data/hk --mode "$SNAPSHOT_MODE" --lookback-days 900
+          python scripts/export_web_snapshot.py --config config.yaml --config-provenance example_config.yaml --out-dir web/public/data/us --mode "$SNAPSHOT_MODE" --lookback-days 900
+          python scripts/export_web_snapshot.py --config example_hk_config.yaml --config-provenance example_hk_config.yaml --out-dir web/public/data/hk --mode "$SNAPSHOT_MODE" --lookback-days 900
           cp web/public/data/us/*.json web/public/data/
+
+      - name: Check the new data before it replaces the old data
+        if: ${{ env.SNAPSHOT_MODE == 'real' }}
+        run: python scripts/check_data_freshness.py
 
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: "20.19.x"
           cache: npm
           cache-dependency-path: web/package-lock.json
 
@@ -69,30 +105,25 @@ jobs:
           npm ci
           npm run build
 
-      - name: Commit refreshed snapshot
-        id: commit_snapshot
-        run: |
-          if git diff --quiet -- web/public/data; then
-            echo "No snapshot changes to commit."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/public/data
-          git commit -m "Refresh market data snapshot"
-          git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Keep the files of a trial run
+        if: ${{ env.PUBLISH != 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: trial-snapshot
+          path: web/public/data
+          retention-days: 3
+
+      - name: Push the refreshed data
+        id: push
+        if: ${{ env.PUBLISH == 'true' }}
+        run: python scripts/push_data.py --branch "$GITHUB_REF_NAME" --message "Refresh market data snapshot"
 
       - name: Deploy to Netlify
-        if: ${{ inputs.deploy_to_netlify == true && env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != '' }}
+        if: ${{ env.PUBLISH == 'true' && inputs.deploy_to_netlify == true && env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != '' }}
         run: npx netlify deploy --prod --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
 
-      - name: Report skipped Netlify deploy
-        if: ${{ inputs.deploy_to_netlify != true || env.NETLIFY_AUTH_TOKEN == '' || env.NETLIFY_SITE_ID == '' }}
-        run: |
-          echo "Netlify deploy skipped."
-          echo "changed=${{ steps.commit_snapshot.outputs.changed }}"
-          echo "manual_deploy_requested=${{ inputs.deploy_to_netlify == true }}"
-          echo "has_token=${{ env.NETLIFY_AUTH_TOKEN != '' }}"
-          echo "has_site_id=${{ env.NETLIFY_SITE_ID != '' }}"
+  # A push made with the workflow's own token starts no other workflow, so the site is deployed from here.
+  deploy_pages:
+    needs: refresh
+    if: ${{ github.ref == 'refs/heads/main' && needs.refresh.outputs.changed == 'true' }}
+    uses: ./.github/workflows/deploy-github-pages.yml

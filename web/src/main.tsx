@@ -733,6 +733,17 @@ function App() {
         </section>
       ) : null}
 
+      {health && isOutOfDate(health) ? (
+        <section className="error-band" role="alert">
+          <AlertTriangle size={18} />
+          <span>
+            <strong>{tr("This data is out of date.", "数据已过期。")}</strong>{" "}
+            {tr("The newest snapshot is from", "最新快照时间：")} {formatDateTime(health.generated_at, language)}
+            {tr(". Every price and signal below is from then.", "。以下价格和信号均为当时的数据。")}
+          </span>
+        </section>
+      ) : null}
+
       {dashboard ? (
         <>
           <MarketTruthBanner marketInfo={marketInfo} dashboard={dashboard} quotes={quotes} />
@@ -1106,19 +1117,19 @@ function RunHealthPanel({
   const research = sentiment?.summary.research_overlay;
   const informationSigns = sentiment?.summary.information_signs;
   const latestRuns = history?.runs.slice(0, 5) ?? [];
-  const status = health?.stale_price ? "stale" : "fresh";
+  const outOfDate = health ? isOutOfDate(health) : false;
   return (
     <section className="run-health">
-      <div className={`run-health-summary ${status}`}>
+      <div className={`run-health-summary ${outOfDate ? "stale" : "fresh"}`}>
         <div>
           <span>{tr("Scheduler Health", "调度器状态")}</span>
-          <strong>{health ? (health.stale_price ? tr("Needs review", "需要检查") : tr("Fresh", "正常")) : tr("Pending", "等待中")}</strong>
+          <strong>{health ? (outOfDate ? tr("Out of date", "已过期") : tr("Fresh", "正常")) : tr("Pending", "等待中")}</strong>
           <small>{tr("Snapshot", "快照")} {health ? formatDateTime(health.generated_at, language) : tr("not loaded", "尚未加载")}</small>
         </div>
         <div>
           <span>{tr("Market Data", "市场数据")}</span>
           <strong>{health?.price_as_of ?? tr("unknown", "未知")}</strong>
-          <small>{tr("price date is", "价格日期距今")} {health?.days_since_price ?? "?"} {tr("days old", "天")}</small>
+          <small>{tr("price date is", "价格日期距今")} {daysSince(health?.price_as_of) ?? "?"} {tr("days old", "天")}</small>
         </div>
         <div>
           <span>{tr("Local AI Layer", "本地 AI 层")}</span>
@@ -1150,6 +1161,17 @@ function RunHealthPanel({
       ) : null}
     </section>
   );
+}
+
+// The refresh can stop while this page stays online, so its age is worked out when the page is read.
+function isOutOfDate(health: HealthPayload) {
+  return health.stale_price || (health.fresh_until !== undefined && Date.now() > Date.parse(health.fresh_until));
+}
+
+function daysSince(date: string | null | undefined) {
+  if (!date) return null;
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  return Math.round((Date.parse(today) - Date.parse(date)) / 86_400_000);
 }
 
 function formatDateTime(value: string, language: Language = "en") {
