@@ -56,6 +56,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
           .\.venv\Scripts\python.exe scripts\export_historical_validation.py --config example_config.yaml --market us --mode real --years "$env:VALIDATION_YEARS"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\.venv\Scripts\python.exe scripts\export_historical_validation.py --config example_hk_config.yaml --market hk --mode real --years "$env:VALIDATION_YEARS"
           Copy-Item web\public\data\us\historical_validation.json web\public\data\historical_validation.json
 
