@@ -7,6 +7,24 @@ from typing import Any
 import pandas as pd
 
 
+def download_prices(tickers: list[str], **options: Any) -> pd.DataFrame:
+    """Download with yfinance and ask once more, one by one, for every ticker that came back empty.
+
+    yfinance downloads in parallel. When one ticker fails, it returns an empty column instead of an error. That
+    happens most on a new machine, where the parallel downloads create yfinance's cache together and lock each
+    other out ("database is locked").
+    """
+    import yfinance as yf
+
+    options = {"progress": False, "auto_adjust": True, "group_by": "ticker", **options}
+    frame = yf.download(tickers=tickers, threads=True, **options)
+    empty = [ticker for ticker in tickers if ticker not in frame or frame[ticker].isna().all(axis=None)]
+    if not empty:
+        return frame
+    second_try = yf.download(tickers=empty, threads=False, **options)
+    return pd.concat([frame.drop(columns=empty, level=0, errors="ignore"), second_try], axis=1).sort_index()
+
+
 def fetch_close_prices(tickers: list[str], lookback_days: int = 500) -> pd.DataFrame:
     return _fetch_adjusted_prices(tickers, date.today() - timedelta(days=lookback_days), "Close")
 
@@ -16,19 +34,10 @@ def fetch_open_prices(tickers: list[str], start: date) -> pd.DataFrame:
 
 
 def _fetch_adjusted_prices(tickers: list[str], start: date, field: str) -> pd.DataFrame:
-    import yfinance as yf
-
     if not tickers:
         raise ValueError("No tickers provided")
 
-    frame = yf.download(
-        tickers=tickers,
-        start=start.isoformat(),
-        progress=False,
-        auto_adjust=True,
-        group_by="ticker",
-        threads=True,
-    )
+    frame = download_prices(tickers, start=start.isoformat())
 
     if frame.empty:
         raise RuntimeError("No market data returned from yfinance")
@@ -78,21 +87,11 @@ def fetch_ohlc(ticker: str, lookback_days: int = 500) -> pd.DataFrame:
 
 
 def fetch_latest_quotes(tickers: list[str]) -> list[dict[str, Any]]:
-    import yfinance as yf
-
     symbols = [ticker.upper().strip() for ticker in tickers if ticker.strip()]
     if not symbols:
         raise ValueError("No tickers provided")
 
-    frame = yf.download(
-        tickers=symbols,
-        period="5d",
-        interval="1d",
-        progress=False,
-        auto_adjust=True,
-        group_by="ticker",
-        threads=True,
-    )
+    frame = download_prices(symbols, period="5d", interval="1d")
     if frame.empty:
         raise RuntimeError("No quote data returned from yfinance")
 
