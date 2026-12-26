@@ -19,6 +19,7 @@ These are research portfolios, not automatic orders. They never connect to a bro
 - Current snapshot output: `web/public/data/{market}/dashboard.json`
 - Walk-forward engine: `src/portfolio_agent/historical_validation.py`
 - Historical-membership experiment: `src/portfolio_agent/point_in_time.py`
+- SEC filings by filing date: `src/portfolio_agent/filing_history.py`
 - Nasdaq-100 index-core comparison: `src/portfolio_agent/strategy_comparison.py`
 - Independent factor evidence: `src/portfolio_agent/academic_factors.py`
 - Export command: `scripts/export_historical_validation.py`
@@ -83,6 +84,8 @@ The price-rule reconstruction uses the same technical ingredients as the opportu
 
 The test includes transaction costs. A unit test changes future prices and confirms that all earlier price-rule results remain unchanged.
 
+The export stops when Yahoo returns no prices for one of the configured assets. The optimizers would accept the gap and build other portfolios, and nothing in the result would show it.
+
 ## Survivorship-bias audit
 
 The US export now runs the identical monthly price rule on two different candidate sets:
@@ -107,10 +110,46 @@ The 2015-08-23 through 2025-08-23 research snapshot produced:
 | Identical monthly price rule | CAGR | Sharpe | Max drawdown |
 | --- | ---: | ---: | ---: |
 | SPY benchmark | 15.02% | 0.86 | -33.7% |
-| Final members replayed backward | 10.80% | 0.63 | -34.9% |
-| Historical membership | 4.31% | 0.32 | -39.2% |
+| Final members replayed backward | 11.00% | 0.63 | -34.9% |
+| Historical membership | 5.12% | 0.36 | -38.7% |
 
-The measured survivor-list CAGR gap was 6.49 percentage points. Price-history coverage was 81.3% by ticker and 88.9% across rebalance eligibility observations, so the historical-membership return is an incomplete free-data estimate rather than a final performance claim.
+The measured survivor-list CAGR gap was 5.88 percentage points. Price-history coverage was 78.4% by ticker and 87.0% across rebalance eligibility observations, so the historical-membership return is an incomplete free-data estimate rather than a final performance claim.
+
+An earlier run of the same window found prices for 592 tickers and put the historical-membership return at 4.31%. For this run Yahoo returned prices for 571. The rule did not change in between, so differences of about one point mean little here. The PC keeps the prices it downloaded earlier, so its weekly runs still find 592.
+
+## Filing-date audit
+
+A report for the year to December is filed in February. A test that already uses it in January knows something nobody knew. This audit walks down the same monthly price ranking of the historical members in three versions:
+
+1. `Historical membership rule` uses prices only. It is the second track of the audit above.
+2. `Historical members, filings known that day` skips companies whose SEC filings miss the live page's minimum scores: 55 for quality, 45 for financial strength and 50 for earnings. A figure counts from the day after it was filed, and a correction only once the correction was filed.
+3. `Historical members, filings read too early` is the biased control. A figure counts from the day after its period ends, already in its final version.
+
+The scores come from the function that the live opportunity map uses, called with the figures known on that day. It differs from the live page in three ways:
+
+- There is no value score. It would need share prices and share counts from before later splits, which are not available here.
+- The earnings score has no analyst estimates, because past estimates are not available.
+- Banks, insurers, REITs and companies without recent filings are not judged and stay in the ranking. The live page also leaves the first three to a person. Dropping companies without filings would bring back the survivorship bias, because they are mostly companies that later disappeared.
+
+The minimum scores are the ones the live page already used. None of them was tuned on this test. A company's industry is the one the SEC lists today. Tickers are matched to companies by the SEC's list of today, so a ticker that has since passed to another company is matched to the new one. It usually has no filings in the tested years and is then not judged.
+
+Over the same ten years:
+
+| Version | CAGR | Sharpe | Max drawdown | Passed, next month | Failed, next month | Gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Historical membership, prices only | 5.12% | 0.36 | -38.7% | | | |
+| Filings known that day | 4.02% | 0.31 | -37.6% | 1.04% | 1.09% | -0.05% (t = -0.2) |
+| Filings read too early | 3.69% | 0.29 | -37.9% | 1.11% | 1.07% | 0.03% (t = 0.1) |
+
+The last three columns compare every stock that the price ranking liked, not only the eight that were bought: 2,559 candidates passed, 6,223 failed and 1,946 could not be judged, over 119 months. They say more than the return of one portfolio of eight stocks.
+
+What this shows:
+
+- The filing check does not pick winners among stocks that the price ranking already likes. The stocks that passed did about as well in the next month as the stocks that failed.
+- Reading filings too early did not flatter the result in this window. That could not be known without the dates.
+- The portfolio return is sensitive to small changes. While the reading of the SEC figures was being corrected, the middle version came out at 5.8%, 5.1% and 4.0% a year. The gap between passed and failed candidates stayed within chance each time (t between -0.8 and -0.2).
+
+The filing check can still be useful as a brake against weak companies, but these ten years give no evidence that it adds return.
 
 ## QQQ challenger and risk-control experiment
 
@@ -171,21 +210,40 @@ The published validation is deliberately labeled `exploratory_not_production`.
 
 - The optimizer profile tracks still use their configured current candidate lists, so those tracks retain survivorship and selection bias.
 - The historical-membership experiment reduces that bias but still lacks complete delisting returns.
-- Historical point-in-time SEC filing fundamentals are not yet included.
-- The technical track therefore reconstructs the price gates, not the complete current opportunity-map score.
+- The filing-date audit covers quality, financial strength and growth. It has no value score, no analyst estimates and no judgement on banks, insurers and REITs.
+- The tests therefore reconstruct the price gates and most filing gates, not the complete current opportunity-map score.
 - Taxes, changing bid-ask spreads, market impact, and intraday execution are not modeled.
 
 Because of these limits, a high historical CAGR is a hypothesis to investigate, not proof that the strategy will repeat.
 
+## Forward record of the market screen
+
+The backtests above rebuild the past. The signal record does the opposite: it writes down what the screen said on a day, then waits.
+
+- A day is recorded once, from the first screen that was run after the 16:00 New York close, and is never changed afterwards.
+- The record covers the visible lists only: the 12 strongest names of the buy, hold and sell groups.
+- A return starts at the open of the next session, the first price a reader of the list could have paid, and ends at the open 1, 5 or 21 sessions later. SPY is measured over the same opens. Prices are adjusted for splits and dividends.
+- Excess return is the average, over days, of the list's equal-weight return minus SPY. The hit rate is the share of single signals on the side their label claims: buy above SPY, sell below SPY. Hold makes no claim, so it has no hit rate.
+- Turnover is the share of names replaced from one recorded session to the next. Drawdown is the deepest fall of a portfolio that holds each day's list for one session.
+- A return that is due but has no price, for example after a delisting, stays empty and is counted as missing.
+- The days up to December 24, 2026 come from screens that were committed to this repository on the day itself (`scripts/record_signals.py --from-git-history`). Days on which the refresh did not run are absent and cannot be rebuilt.
+
+Limits: returns are before costs and taxes. Neighbouring days hold mostly the same names over mostly the same sessions, so the number of periods that do not overlap says more about the evidence than the number of signals.
+
 ## Automation schedule
 
-The Windows self-hosted runner performs:
+GitHub's machines perform:
 
-- Weekdays 08:30 America/New_York: pre-open information and sentiment refresh.
+- Weekdays 08:30 America/New_York: pre-open information refresh.
 - Weekdays 17:30 America/New_York: post-close market and portfolio refresh.
+- Weekdays 20:15 America/New_York: a check that opens an issue if the published data is out of date.
+
+The Windows self-hosted runner adds, when the PC is on:
+
+- Weekdays 09:00 and 18:00 America/New_York: the same refresh with local LLM interpretation.
 - Saturday after the US trading week: US and Hong Kong ten-year validation refresh.
 
-The daily job commits public example JSON and deploys GitHub Pages. Netlify is manual-only. Ollama runs locally on the 3090 Ti; the hosted site serves the resulting JSON and does not host the model.
+Each refresh commits public example JSON and deploys GitHub Pages. Netlify is manual-only. Ollama runs locally on the 3090 Ti; the hosted site serves the resulting JSON and does not host the model.
 
 ## Private portfolio boundary
 

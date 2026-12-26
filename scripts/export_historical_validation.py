@@ -6,14 +6,15 @@ from pathlib import Path
 
 from portfolio_agent.academic_factors import build_academic_factor_evidence
 from portfolio_agent.config import load_config
-from portfolio_agent.data import fetch_close_prices
-from portfolio_agent.historical_validation import run_historical_validation
+from portfolio_agent.filing_history import load_filing_history
+from portfolio_agent.historical_validation import fetch_validation_prices, run_historical_validation
 from portfolio_agent.point_in_time import (
     fetch_point_in_time_prices,
     load_sp500_historical_universe,
     run_point_in_time_experiment,
 )
 from portfolio_agent.sandbox import generate_sandbox_prices
+from portfolio_agent.sec_fundamentals import SecFundamentalsClient
 from portfolio_agent.strategy_comparison import (
     load_nasdaq100_historical_universe,
     run_index_core_strategy_comparison,
@@ -44,22 +45,10 @@ def main() -> int:
         config_path = PROJECT_ROOT / config_path
     config = load_config(config_path)
 
-    history_days = int((args.years + 3) * 365.25)
-    tickers = sorted(
-        {
-            config.universe.benchmark,
-            *(
-                ticker
-                for profile in (config.optimization.profiles or {}).values()
-                for ticker in profile.assets
-            ),
-            *(ticker for ticker in config.universe.positions if ticker != "CASH"),
-        }
-    )
     if args.mode == "sandbox":
         prices = generate_sandbox_prices(config, days=int((args.years + 3) * 252))
     else:
-        prices = fetch_close_prices(tickers, lookback_days=history_days)
+        prices = fetch_validation_prices(config, args.years)
     point_in_time_experiment = None
     academic_factor_evidence = None
     strategy_comparison = None
@@ -77,13 +66,29 @@ def main() -> int:
                 benchmark=config.universe.benchmark,
             )
             prices = point_prices.combine_first(prices)
+            filings, filing_audit, filing_problem = None, None, None
+            try:
+                filings, filing_audit = load_filing_history(
+                    [
+                        ticker
+                        for ticker in point_prices
+                        if ticker != config.universe.benchmark and point_prices[ticker].notna().any()
+                    ],
+                    SecFundamentalsClient(),
+                )
+            except Exception as exc:
+                filing_problem = f"{type(exc).__name__}: {exc}"
             point_in_time_experiment = run_point_in_time_experiment(
                 config,
                 prices,
                 historical_universe,
                 years=args.years,
                 price_audit=price_audit,
+                filings=filings,
+                filing_audit=filing_audit,
             )
+            if filing_problem:
+                point_in_time_experiment["filing_experiment"] = {"status": "unavailable", "error": filing_problem}
         except Exception as exc:
             point_in_time_experiment = {
                 "status": "unavailable",

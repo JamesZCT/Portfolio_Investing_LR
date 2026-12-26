@@ -75,7 +75,7 @@ This is the likely best future route for a 3090 Ti or 3060 Ti machine.
 
 ### Recommended: Self-Hosted GitHub Actions Runner
 
-Use this route when the website should refresh automatically but the LLM should run on your own GPU machine, not inside Netlify or GitHub-hosted runners.
+Use this route when the website should also show LLM commentary, with the model on your own GPU machine, not inside Netlify or GitHub-hosted runners. The daily market data does not depend on it: `.github/workflows/refresh-web-snapshot.yml` refreshes that on GitHub's machines, and this workflow follows half an hour later when the PC is on.
 
 ```text
 NVIDIA PC

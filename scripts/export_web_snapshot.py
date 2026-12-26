@@ -15,6 +15,7 @@ from portfolio_agent.engine import (
     run_backtest_for_config,
     run_strategy_comparison_for_config,
 )
+from portfolio_agent.freshness import fresh_until
 from portfolio_agent.rules_catalog import rules_as_dicts
 from portfolio_agent.sandbox import generate_sandbox_prices
 from portfolio_agent.sentiment import build_sentiment_payload
@@ -229,6 +230,7 @@ def _build_health_payload(
     config_name = config_provenance or config_path.name
     return {
         "generated_at": generated_at.isoformat(),
+        "fresh_until": fresh_until(generated_at).isoformat(),
         "market": _market_from_config(config_path),
         "mode": mode,
         "lookback_days": lookback_days,

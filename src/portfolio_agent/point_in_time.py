@@ -4,7 +4,7 @@ from bisect import bisect_right
 from dataclasses import dataclass
 from io import StringIO
 from pathlib import Path
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from typing import Any
 
 import numpy as np
@@ -12,7 +12,10 @@ import pandas as pd
 
 from .backtest import compute_metrics, downsample_equity_curve, drift_weights
 from .config import AppConfig
-from .historical_validation import build_price_rule_target
+from .data import download_prices
+from .filing_history import CHECKED_SCORES, FilingHistory
+from .historical_validation import PriceRanking, rank_by_price_rule, target_from_ranking
+from .sec_fundamentals import RESEARCH_MINIMUMS
 
 
 SP500_HISTORY_COMMIT = "a91ef88fad5ace83bed1f3452f451247295bcd18"
@@ -21,6 +24,39 @@ SP500_HISTORY_URL = (
     f"{SP500_HISTORY_COMMIT}/sp_500_historical_components.csv"
 )
 SP500_HISTORY_PROJECT_URL = "https://github.com/hanshof/sp500_constituents"
+
+# Keyed by whether the figures are read too early.
+FILING_TRACKS = {
+    False: {
+        "track_id": "filed_fundamentals_rule",
+        "name_en": "Historical members, filings known that day",
+        "name_zh": "历史成分，当日已知财报",
+        "description_en": (
+            "The same price ranking, but companies whose SEC filings miss the minimum scores are skipped. "
+            "A filing counts from the day after it was filed."
+        ),
+        "description_zh": "沿用同一价格排名，但跳过 SEC 财报未达最低分的公司。财报从提交后的第二天起才算已知。",
+    },
+    True: {
+        "track_id": "early_fundamentals_rule",
+        "name_en": "Historical members, filings read too early",
+        "name_zh": "历史成分，提前读到财报",
+        "description_en": (
+            "Intentionally biased control: figures count from the end of their period, "
+            "with later corrections already included."
+        ),
+        "description_zh": "故意保留偏差的对照组：报告期一结束就使用数字，而且已包含之后的更正。",
+    },
+}
+FILING_LIMITATION = {
+    "en": (
+        "The filing check has no value score, because past share prices and share counts before later splits "
+        "are not available here."
+    ),
+    "zh": "财报检查不含估值分，因为这里没有拆股前的历史股价和股数。",
+    "en_missing": "This run used price evidence only, because SEC filings were not available.",
+    "zh_missing": "本次运行没有拿到 SEC 财报，因此只使用价格证据。",
+}
 
 
 @dataclass(frozen=True)
@@ -174,6 +210,8 @@ def run_point_in_time_experiment(
     rebalance_days: int = 21,
     transaction_cost_bps: float | None = None,
     price_audit: dict[str, Any] | None = None,
+    filings: FilingHistory | None = None,
+    filing_audit: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     prices = prices.sort_index()
     benchmark = config.universe.benchmark
@@ -214,6 +252,7 @@ def run_point_in_time_experiment(
         ),
         description_zh="故意保留偏差的对照组：整段历史都使用期末成分，再运行同一价格规则。",
     )
+    rankings: dict[pd.Timestamp, PriceRanking] = {}
     historical_track = _simulate_rule_track(
         config=config,
         prices=prices,
@@ -231,10 +270,34 @@ def run_point_in_time_experiment(
             "snapshot known on that date."
         ),
         description_zh="每次调仓只允许使用当时已知的 S&P 500 历史成分。",
+        rankings=rankings,
     )
+    filing_tracks: list[dict[str, Any]] = []
+    if filings is not None:
+        for too_early, texts in FILING_TRACKS.items():
+            track = _simulate_rule_track(
+                config=config,
+                prices=prices,
+                start=start,
+                end=end,
+                rebalance_days=rebalance_days,
+                transaction_cost_bps=costs,
+                universe=universe,
+                fixed_members=None,
+                rankings=rankings,
+                # A stock that cannot be judged stays in. Filings are missing most often for companies that later
+                # disappeared, so dropping those would bring back the survivorship bias.
+                accept=lambda ticker, day, too_early=too_early: (
+                    filings.passes(ticker, day.date(), too_early=too_early) is not False
+                ),
+                **texts,
+            )
+            del track["_universe_observations"], track["_covered_observations"]
+            track["selection_history"] = track["selection_history"][-12:]
+            filing_tracks.append(track)
     benchmark_track = _benchmark_track(prices, benchmark, start, end)
     benchmark_cagr = benchmark_track["metrics"]["cagr"]
-    for track in (benchmark_track, survivor_track, historical_track):
+    for track in (benchmark_track, survivor_track, historical_track, *filing_tracks):
         track["metrics"]["excess_cagr_vs_benchmark"] = (
             track["metrics"]["cagr"] - benchmark_cagr
         )
@@ -256,13 +319,13 @@ def run_point_in_time_experiment(
     historical_track["selection_history"] = historical_track["selection_history"][-24:]
     survivor_track["selection_history"] = survivor_track["selection_history"][-12:]
 
-    return {
+    payload = {
         "status": "partial_point_in_time",
         "evaluation_start_date": _date_string(start),
         "evaluation_end_date": _date_string(end),
         "benchmark": benchmark,
         "transaction_cost_bps": costs,
-        "tracks": [benchmark_track, survivor_track, historical_track],
+        "tracks": [benchmark_track, survivor_track, historical_track, *filing_tracks],
         "bias_effect": {
             "survivor_minus_historical_cagr": (
                 survivor_track["metrics"]["cagr"]
@@ -308,15 +371,72 @@ def run_point_in_time_experiment(
             "Yahoo price history is incomplete for some delisted and renamed securities.",
             "Missing CRSP delisting returns can still make failed holdings look better than reality.",
             "S&P 500 membership is a large-cap liquid proxy, not the full U.S. listed market.",
-            "The rule uses historical price evidence only; point-in-time fundamentals are not included.",
+            FILING_LIMITATION["en" if filing_tracks else "en_missing"],
         ],
         "limitations_zh": [
             "历史成分来自社区重建数据，不是 S&P 或 CRSP 官方数据库。",
             "Yahoo 对部分退市和更名证券的历史价格并不完整。",
             "缺少 CRSP 退市收益时，失败持仓仍可能被高估。",
             "S&P 500 只是大型高流动性股票代理，并非全部美国上市股票。",
-            "本轨道只使用当时价格证据，尚未加入逐时点基本面数据。",
+            FILING_LIMITATION["zh" if filing_tracks else "zh_missing"],
         ],
+    }
+    if filings is not None:
+        filed, early = filing_tracks
+        payload["filing_experiment"] = {
+            "status": "available",
+            "minimum_scores": {name: RESEARCH_MINIMUMS[name] for name in CHECKED_SCORES},
+            "coverage": filing_audit or {},
+            "effect": {
+                "filed_minus_price_rule_cagr": filed["metrics"]["cagr"] - historical_track["metrics"]["cagr"],
+                "early_minus_filed_cagr": early["metrics"]["cagr"] - filed["metrics"]["cagr"],
+            },
+            "evidence": {
+                "filed": _filing_evidence(prices, rankings, filings, too_early=False),
+                "early": _filing_evidence(prices, rankings, filings, too_early=True),
+            },
+        }
+    return payload
+
+
+def _filing_evidence(
+    prices: pd.DataFrame,
+    rankings: dict[pd.Timestamp, PriceRanking],
+    filings: FilingHistory,
+    *,
+    too_early: bool,
+) -> dict[str, Any]:
+    """Did the stocks that passed do better until the next rebalance than the stocks that failed?
+
+    This looks at every stock the price rule liked, not only at the eight that were bought, so it says more than the
+    return of one small portfolio.
+    """
+    counts = {"passed": 0, "failed": 0, "not_judged": 0}
+    months: list[tuple[float, float]] = []
+    days = sorted(rankings)
+    for day, next_day in zip(days, days[1:]):
+        names = list(rankings[day].qualified.index)
+        window = prices.loc[day:next_day, names].ffill()
+        returns = window.iloc[-1] / window.iloc[0] - 1.0
+        groups: dict[str, list[float]] = {"passed": [], "failed": [], "not_judged": []}
+        for ticker in names:
+            passed = filings.passes(ticker, day.date(), too_early=too_early)
+            group = "not_judged" if passed is None else "passed" if passed else "failed"
+            counts[group] += 1
+            if pd.notna(returns[ticker]):
+                groups[group].append(float(returns[ticker]))
+        if groups["passed"] and groups["failed"]:
+            months.append((float(np.mean(groups["passed"])), float(np.mean(groups["failed"]))))
+    gaps = np.array([passed - failed for passed, failed in months])
+    spread = float(gaps.std(ddof=1)) if len(gaps) > 1 else 0.0
+    return {
+        "candidates": counts,
+        "months": len(months),
+        "passed_mean_return": float(np.mean([passed for passed, _ in months])) if months else None,
+        "failed_mean_return": float(np.mean([failed for _, failed in months])) if months else None,
+        "mean_gap": float(gaps.mean()) if months else None,
+        "t_statistic": float(gaps.mean() / (spread / np.sqrt(len(gaps)))) if spread > 0 else None,
+        "months_passed_ahead": int((gaps > 0).sum()),
     }
 
 
@@ -335,7 +455,10 @@ def _simulate_rule_track(
     name_zh: str,
     description_en: str,
     description_zh: str,
+    rankings: dict[pd.Timestamp, PriceRanking] | None = None,
+    accept: Callable[[str, pd.Timestamp], bool] | None = None,
 ) -> dict[str, Any]:
+    rankings = {} if rankings is None else rankings
     evaluation = prices.loc[(prices.index >= start) & (prices.index <= end)]
     returns = prices.pct_change(fill_method=None)
     weights: dict[str, float] = {"CASH": 1.0}
@@ -363,11 +486,12 @@ def _simulate_rule_track(
         members = fixed_members or universe.members_as_of(dt)
         should_rebalance = offset % rebalance_days == 0
         if should_rebalance and members:
-            history = prices.loc[:dt]
-            desired, audit = build_price_rule_target(
+            if dt not in rankings:
+                rankings[dt] = rank_by_price_rule(config, prices.loc[:dt], assets=members)
+            desired, audit = target_from_ranking(
                 config,
-                history,
-                assets=members,
+                rankings[dt],
+                accept=None if accept is None else lambda ticker, day=dt: accept(ticker, day),
             )
             desired = _normalize_target(desired)
             turnover = 0.5 * sum(
@@ -462,21 +586,10 @@ def _download_adjusted_close(
     end: pd.Timestamp,
     batch_size: int,
 ) -> pd.DataFrame:
-    import yfinance as yf
-
     frames: list[pd.DataFrame] = []
     for offset in range(0, len(tickers), batch_size):
         batch = tickers[offset : offset + batch_size]
-        frame = yf.download(
-            tickers=batch,
-            start=_date_string(start),
-            end=_date_string(end),
-            progress=False,
-            auto_adjust=True,
-            group_by="ticker",
-            threads=True,
-            timeout=45,
-        )
+        frame = download_prices(batch, start=_date_string(start), end=_date_string(end), timeout=45)
         close = _extract_close(frame, batch)
         if not close.empty:
             frames.append(close)

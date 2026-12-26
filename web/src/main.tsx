@@ -44,6 +44,7 @@ import {
   OhlcPoint,
   SectorSignal,
   SentimentPayload,
+  SignalScoresPayload,
   StrategyComparisonPayload,
   StrategyRule,
   fetchBacktest,
@@ -57,11 +58,14 @@ import {
   fetchOhlc,
   fetchRules,
   fetchSentiment,
+  fetchSignalScores,
   fetchStrategyComparison,
   IS_STATIC_DATA_MODE
 } from "./api";
 import { ArchitectureExplorer } from "./ArchitectureExplorer";
+import { FilingDatePanel } from "./FilingDatePanel";
 import { MarketTimingPanel } from "./MarketTimingPanel";
+import { SignalRecordPanel } from "./SignalRecordPanel";
 import "./styles.css";
 
 type MarketProfileInfo = {
@@ -598,6 +602,7 @@ function App() {
   const [historicalValidation, setHistoricalValidation] = useState<HistoricalValidationPayload | null>(null);
   const [history, setHistory] = useState<HistoryPayload | null>(null);
   const [marketOpportunities, setMarketOpportunities] = useState<MarketOpportunitiesPayload | null>(null);
+  const [signalScores, setSignalScores] = useState<SignalScoresPayload | null>(null);
   const [researchPositions, setResearchPositions] = useState<Record<string, number>>({});
   const [hoverCandle, setHoverCandle] = useState<OhlcPoint | null>(null);
   const [loading, setLoading] = useState(false);
@@ -620,11 +625,12 @@ function App() {
         setOhlc(bootstrap.ohlc);
         setQuotes(bootstrap.quotes);
         setSentiment(bootstrap.sentiment);
-        const [healthPayload, historyPayload, opportunitiesPayload, validationPayload] = await fetchOptionalRunStatus(market);
+        const [healthPayload, historyPayload, opportunitiesPayload, validationPayload, signalScoresPayload] = await fetchOptionalRunStatus(market);
         setHealth(healthPayload);
         setHistory(historyPayload);
         setMarketOpportunities(opportunitiesPayload);
         setHistoricalValidation(validationPayload);
+        setSignalScores(signalScoresPayload);
         applyResearchPositions(bootstrap.dashboard.positions);
         setHoverCandle(null);
         return;
@@ -642,7 +648,7 @@ function App() {
         fetchLatestQuotes(quoteTickers, market)
       ]);
       const sentimentPayload = await fetchSentiment(market);
-      const [healthPayload, historyPayload, opportunitiesPayload, validationPayload] = await fetchOptionalRunStatus(market);
+      const [healthPayload, historyPayload, opportunitiesPayload, validationPayload, signalScoresPayload] = await fetchOptionalRunStatus(market);
       setDashboard(dash);
       setBacktest(bt);
       setStrategyComparison(comparison);
@@ -654,6 +660,7 @@ function App() {
       setHistory(historyPayload);
       setMarketOpportunities(opportunitiesPayload);
       setHistoricalValidation(validationPayload);
+      setSignalScores(signalScoresPayload);
       applyResearchPositions(dash.positions);
       setHoverCandle(null);
     } catch (err) {
@@ -733,6 +740,17 @@ function App() {
         </section>
       ) : null}
 
+      {health && isOutOfDate(health) ? (
+        <section className="error-band" role="alert">
+          <AlertTriangle size={18} />
+          <span>
+            <strong>{tr("This data is out of date.", "数据已过期。")}</strong>{" "}
+            {tr("The newest snapshot is from", "最新快照时间：")} {formatDateTime(health.generated_at, language)}
+            {tr(". Every price and signal below is from then.", "。以下价格和信号均为当时的数据。")}
+          </span>
+        </section>
+      ) : null}
+
       {dashboard ? (
         <>
           <MarketTruthBanner marketInfo={marketInfo} dashboard={dashboard} quotes={quotes} />
@@ -750,6 +768,14 @@ function App() {
           </section>
 
           {market === "us" && marketOpportunities ? <MarketOpportunityPanel payload={marketOpportunities} /> : null}
+
+          {signalScores ? (
+            <section className="portfolio-comparison-row">
+              <Panel title={tr("Signal Track Record", "信号历史表现")} icon={<BarChart3 size={18} />} className="wide-panel">
+                <SignalRecordPanel payload={signalScores} language={language} />
+              </Panel>
+            </section>
+          ) : null}
 
           <section className="metric-grid">
             <MetricCard
@@ -948,18 +974,22 @@ function MarketTruthBanner({
 
 async function fetchOptionalRunStatus(
   market: MarketProfile
-): Promise<[HealthPayload | null, HistoryPayload | null, MarketOpportunitiesPayload | null, HistoricalValidationPayload | null]> {
-  const [healthResult, historyResult, opportunitiesResult, validationResult] = await Promise.allSettled([
+): Promise<
+  [HealthPayload | null, HistoryPayload | null, MarketOpportunitiesPayload | null, HistoricalValidationPayload | null, SignalScoresPayload | null]
+> {
+  const [healthResult, historyResult, opportunitiesResult, validationResult, signalScoresResult] = await Promise.allSettled([
     fetchHealth(market),
     fetchHistory(market),
     fetchMarketOpportunities(market),
-    fetchHistoricalValidation(market)
+    fetchHistoricalValidation(market),
+    fetchSignalScores(market)
   ]);
   return [
     healthResult.status === "fulfilled" ? healthResult.value : null,
     historyResult.status === "fulfilled" ? historyResult.value : null,
     opportunitiesResult.status === "fulfilled" ? opportunitiesResult.value : null,
-    validationResult.status === "fulfilled" ? validationResult.value : null
+    validationResult.status === "fulfilled" ? validationResult.value : null,
+    signalScoresResult.status === "fulfilled" ? signalScoresResult.value : null
   ];
 }
 
@@ -1106,19 +1136,19 @@ function RunHealthPanel({
   const research = sentiment?.summary.research_overlay;
   const informationSigns = sentiment?.summary.information_signs;
   const latestRuns = history?.runs.slice(0, 5) ?? [];
-  const status = health?.stale_price ? "stale" : "fresh";
+  const outOfDate = health ? isOutOfDate(health) : false;
   return (
     <section className="run-health">
-      <div className={`run-health-summary ${status}`}>
+      <div className={`run-health-summary ${outOfDate ? "stale" : "fresh"}`}>
         <div>
           <span>{tr("Scheduler Health", "调度器状态")}</span>
-          <strong>{health ? (health.stale_price ? tr("Needs review", "需要检查") : tr("Fresh", "正常")) : tr("Pending", "等待中")}</strong>
+          <strong>{health ? (outOfDate ? tr("Out of date", "已过期") : tr("Fresh", "正常")) : tr("Pending", "等待中")}</strong>
           <small>{tr("Snapshot", "快照")} {health ? formatDateTime(health.generated_at, language) : tr("not loaded", "尚未加载")}</small>
         </div>
         <div>
           <span>{tr("Market Data", "市场数据")}</span>
           <strong>{health?.price_as_of ?? tr("unknown", "未知")}</strong>
-          <small>{tr("price date is", "价格日期距今")} {health?.days_since_price ?? "?"} {tr("days old", "天")}</small>
+          <small>{tr("price date is", "价格日期距今")} {daysSince(health?.price_as_of) ?? "?"} {tr("days old", "天")}</small>
         </div>
         <div>
           <span>{tr("Local AI Layer", "本地 AI 层")}</span>
@@ -1150,6 +1180,17 @@ function RunHealthPanel({
       ) : null}
     </section>
   );
+}
+
+// The refresh can stop while this page stays online, so its age is worked out when the page is read.
+function isOutOfDate(health: HealthPayload) {
+  return health.stale_price || (health.fresh_until !== undefined && Date.now() > Date.parse(health.fresh_until));
+}
+
+function daysSince(date: string | null | undefined) {
+  if (!date) return null;
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  return Math.round((Date.parse(today) - Date.parse(date)) / 86_400_000);
 }
 
 function formatDateTime(value: string, language: Language = "en") {
@@ -1651,6 +1692,8 @@ function PointInTimeBiasPanel({
           </tbody>
         </table>
       </div>
+
+      <FilingDatePanel experiment={experiment} language={language} />
 
       <div className="bias-disclosure">
         <strong>{tr("Why this is better, but not yet CRSP-grade", "为什么更可靠，但还未达到 CRSP 研究级")}</strong>
