@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-25T00:49:41+00:00",
+  "generated_at": "2026-12-30T22:35:45+00:00",
   "market": "us",
   "benchmark": "SPY",
   "entry": "Open of the session after the signal",
   "first_date": "2026-07-14",
-  "last_date": "2026-12-24",
-  "recorded_days": 30,
-  "market_days": 116,
-  "universe_coverage": 0.9986,
+  "last_date": "2026-12-30",
+  "recorded_days": 31,
+  "market_days": 119,
+  "universe_coverage": 0.9987,
   "benchmark_drawdown": -0.0392,
   "groups": [
     {
@@ -17,30 +17,30 @@
       "horizons": [
         {
           "sessions": 1,
-          "signals": 336,
+          "signals": 360,
           "missing": 0,
-          "days": 28,
-          "separate_periods": 28,
-          "average_excess": -0.0036,
-          "hit_rate": 0.4196
+          "days": 30,
+          "separate_periods": 30,
+          "average_excess": -0.0032,
+          "hit_rate": 0.4222
         },
         {
           "sessions": 5,
-          "signals": 300,
+          "signals": 336,
           "missing": 0,
-          "days": 25,
-          "separate_periods": 10,
-          "average_excess": -0.0072,
-          "hit_rate": 0.44
+          "days": 28,
+          "separate_periods": 11,
+          "average_excess": -0.007,
+          "hit_rate": 0.4435
         },
         {
           "sessions": 21,
-          "signals": 216,
+          "signals": 240,
           "missing": 0,
-          "days": 18,
+          "days": 20,
           "separate_periods": 3,
-          "average_excess": -0.0129,
-          "hit_rate": 0.4444
+          "average_excess": -0.0155,
+          "hit_rate": 0.4375
         }
       ]
     },
@@ -51,29 +51,29 @@
       "horizons": [
         {
           "sessions": 1,
-          "signals": 335,
+          "signals": 359,
           "missing": 1,
-          "days": 28,
-          "separate_periods": 28,
-          "average_excess": -0.0022,
+          "days": 30,
+          "separate_periods": 30,
+          "average_excess": -0.0025,
           "hit_rate": null
         },
         {
           "sessions": 5,
-          "signals": 299,
+          "signals": 335,
           "missing": 1,
-          "days": 25,
-          "separate_periods": 10,
-          "average_excess": -0.0119,
+          "days": 28,
+          "separate_periods": 11,
+          "average_excess": -0.0121,
           "hit_rate": null
         },
         {
           "sessions": 21,
-          "signals": 215,
+          "signals": 239,
           "missing": 1,
-          "days": 18,
+          "days": 20,
           "separate_periods": 3,
-          "average_excess": -0.0333,
+          "average_excess": -0.0292,
           "hit_rate": null
         }
       ]
@@ -85,30 +85,30 @@
       "horizons": [
         {
           "sessions": 1,
-          "signals": 335,
+          "signals": 359,
           "missing": 1,
-          "days": 28,
-          "separate_periods": 28,
-          "average_excess": 0.0069,
-          "hit_rate": 0.4776
+          "days": 30,
+          "separate_periods": 30,
+          "average_excess": 0.0067,
+          "hit_rate": 0.4791
         },
         {
           "sessions": 5,
-          "signals": 299,
+          "signals": 335,
           "missing": 1,
-          "days": 25,
-          "separate_periods": 10,
-          "average_excess": 0.0146,
-          "hit_rate": 0.4515
+          "days": 28,
+          "separate_periods": 11,
+          "average_excess": 0.0128,
+          "hit_rate": 0.4627
         },
         {
           "sessions": 21,
-          "signals": 215,
+          "signals": 239,
           "missing": 1,
-          "days": 18,
+          "days": 20,
           "separate_periods": 3,
-          "average_excess": 0.0591,
-          "hit_rate": 0.4
+          "average_excess": 0.0592,
+          "hit_rate": 0.4017
         }
       ]
     }

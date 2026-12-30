@@ -4,6 +4,34 @@
       "category": "market commentary",
       "decision_use": "information_only",
       "portfolio_weight": 0.0,
+      "published": "2026-12-28T09:39:00+00:00",
+      "signal": "mixed",
+      "source": "Lance Roberts / RIA",
+      "source_tier": "commentary",
+      "title": "Financial Advice From AI: Who Pays When It\u2019s Wrong?",
+      "unit": null,
+      "url": "https://realinvestmentadvice.com/resources/blog/financial-advice-from-ai-who-pays-when-its-wrong/",
+      "value": null,
+      "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
+    },
+    {
+      "category": "market commentary",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
+      "published": "2026-12-26T13:01:42+00:00",
+      "signal": "constructive",
+      "source": "Lance Roberts / RIA",
+      "source_tier": "commentary",
+      "title": "The Santa Rally Reclaims The 200-Day",
+      "unit": null,
+      "url": "https://realinvestmentadvice.com/resources/blog/the-santa-rally-reclaims-the-200-day/",
+      "value": null,
+      "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
+    },
+    {
+      "category": "market commentary",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
       "published": "2026-12-25T09:14:00+00:00",
       "signal": "cautionary",
       "source": "Lance Roberts / RIA",
@@ -41,43 +69,43 @@
       "url": "https://realinvestmentadvice.com/resources/blog/the-market-correction-is-pricing-a-slowdown-not-a-recession/",
       "value": null,
       "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
-    },
-    {
-      "category": "market commentary",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-18T09:03:00+00:00",
-      "signal": "mixed",
-      "source": "Lance Roberts / RIA",
-      "source_tier": "commentary",
-      "title": "Affordability Crisis: The One Thing No One Really Wants To Fix.",
-      "unit": null,
-      "url": "https://realinvestmentadvice.com/resources/blog/affordability-crisis-the-one-thing-no-one-really-wants-to-fix/",
-      "value": null,
-      "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
-    },
-    {
-      "category": "market commentary",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-14T09:26:07+00:00",
-      "signal": "mixed",
-      "source": "Lance Roberts / RIA",
-      "source_tier": "commentary",
-      "title": "Future Stock Market Returns Won\u2019t Look Like The Past",
-      "unit": null,
-      "url": "https://realinvestmentadvice.com/resources/blog/future-stock-market-returns-why-the-next-decade-wont-look-like-the-last/",
-      "value": null,
-      "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
     }
   ],
   "decision_policy": {
     "portfolio_weight": 0.0,
     "rule": "Information signs may explain conditions and create review questions, but they do not change target weights, trade instructions, or risk limits. Any future influence must be explicit, bounded, and recorded with a reason."
   },
-  "generated_at": "2026-12-26T02:36:45.363140+00:00",
+  "generated_at": "2026-12-30T22:35:37.332691+00:00",
   "market": "hk",
   "primary_signs": [
+    {
+      "category": "monetary policy / regulation",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
+      "published": "2026-12-30T19:00:00+00:00",
+      "signal": "event",
+      "source": "Federal Reserve",
+      "source_tier": "primary",
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "unit": null,
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "value": null,
+      "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
+    },
+    {
+      "category": "monetary policy / regulation",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
+      "published": "2026-12-29T19:00:00+00:00",
+      "signal": "event",
+      "source": "Federal Reserve",
+      "source_tier": "primary",
+      "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "unit": null,
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "value": null,
+      "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
+    },
     {
       "category": "monetary policy / regulation",
       "decision_use": "information_only",
@@ -105,34 +133,6 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
       "value": null,
       "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
-    },
-    {
-      "category": "monetary policy / regulation",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-17T16:00:00+00:00",
-      "signal": "event",
-      "source": "Federal Reserve",
-      "source_tier": "primary",
-      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-      "unit": null,
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-      "value": null,
-      "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
-    },
-    {
-      "category": "monetary policy / regulation",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-17T16:00:00+00:00",
-      "signal": "event",
-      "source": "Federal Reserve",
-      "source_tier": "primary",
-      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-      "unit": null,
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-      "value": null,
-      "why_it_matters": "Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting."
     }
   ],
   "sign_count": 9,
@@ -140,14 +140,14 @@
   "source_status": [
     {
       "item_count": 5,
-      "latest_published": "2026-12-25T09:14:00+00:00",
+      "latest_published": "2026-12-28T09:39:00+00:00",
       "source": "Lance Roberts / RIA",
       "status": "ok",
       "url": "https://realinvestmentadvice.com/feed/"
     },
     {
       "item_count": 4,
-      "latest_published": "2026-12-21T21:00:00+00:00",
+      "latest_published": "2026-12-30T19:00:00+00:00",
       "source": "Federal Reserve",
       "status": "ok",
       "url": "https://www.federalreserve.gov/feeds/press_all.xml"
