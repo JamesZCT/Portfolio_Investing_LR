@@ -55,15 +55,17 @@ class MemberPrices:
     audit: dict[str, Any]
 
     def under_these_names(self, other: HistoricalUniverse) -> HistoricalUniverse:
-        """Another list of members, with each company named as in `prices` while it was in the S&P 500 as well."""
+        """Another list of members, with each company named as in `prices` if it was in the S&P 500 as well."""
         stays: dict[str, list[Stay]] = {}
-        for stay in self.columns:
+        for stay in sorted(self.columns, key=lambda item: item.start):
             stays.setdefault(stay.ticker, []).append(stay)
         changes = {day for stay in self.columns for day in (stay.start, stay.end) if day is not None}
         days = sorted(set(other.dates) | {day for day in changes if other.start_date < day < other.end_date})
 
         def name(ticker: str, day: pd.Timestamp) -> str:
-            return next((self.columns[stay] for stay in stays.get(ticker, []) if stay.covers(day)), ticker)
+            # A list can use a ticker before the company had it. The Nasdaq list has NLOK when Symantec was still SYMC.
+            unfinished = (stay for stay in stays.get(ticker, []) if stay.end is None or day < stay.end)
+            return next((self.columns[stay] for stay in unfinished), ticker)
 
         members = (frozenset(name(ticker, day) for ticker in other.members_as_of(day)) for day in days)
         return replace(other, dates=tuple(days), members=tuple(members))

@@ -189,14 +189,15 @@ class MemberPriceTests(unittest.TestCase):
 
     def test_another_list_gets_the_same_names(self) -> None:
         nasdaq = HistoricalUniverse(
-            dates=(pd.Timestamp("2021-01-04"), pd.Timestamp("2022-12-01")),
+            dates=(pd.Timestamp("2009-06-01"), pd.Timestamp("2022-12-01")),
             members=(frozenset({"OLD", "FIRST", "OUTSIDER"}), frozenset({"NEW", "OUTSIDER"})),
             source_url="fixture",
             source_commit="fixture",
         )
         renamed = self._load(self._sec_rows()).under_these_names(nasdaq)
 
-        self.assertEqual(renamed.members_as_of("2021-02-01"), {"NEW", "SECOND", "OUTSIDER"})
+        for day in ("2009-07-01", "2021-02-01"):
+            self.assertEqual(renamed.members_as_of(day), {"NEW", "SECOND", "OUTSIDER"})
         self.assertEqual(renamed.members_as_of("2022-12-30"), {"NEW", "OUTSIDER"})
         self.assertEqual((renamed.start_date, renamed.end_date), (nasdaq.start_date, nasdaq.end_date))
 

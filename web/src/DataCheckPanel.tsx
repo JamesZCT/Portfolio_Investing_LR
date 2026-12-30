@@ -18,7 +18,7 @@ export function DataCheckPanel({ experiment, language }: { experiment: Experimen
       {luck && spy !== undefined ? (
         <p>
           {tr(
-            `The rule trades every ${luck.start_days} days but does not say on which day to begin. Begun on each of ${luck.start_days} days in a row, the historical members made ${percent(luck.historical.mean_cagr)} a year on average, from ${percent(luck.historical.lowest_cagr)} to ${percent(luck.historical.highest_cagr)}. Today's survivors made ${percent(luck.survivor.mean_cagr)} on average, and SPY made ${percent(spy)}. The curves above show the first start day only.`,
+            `The rule trades every ${luck.start_days} trading days but does not say on which day to begin. Begun on each of ${luck.start_days} days in a row, the historical members made ${percent(luck.historical.mean_cagr)} a year on average, from ${percent(luck.historical.lowest_cagr)} to ${percent(luck.historical.highest_cagr)}. Today's survivors made ${percent(luck.survivor.mean_cagr)} on average, and SPY made ${percent(spy)}. The curves above show the first start day only.`,
             `规则每 ${luck.start_days} 个交易日调仓一次，但没有规定从哪天开始。从连续 ${luck.start_days} 个交易日分别开始，历史成分平均年化 ${percent(luck.historical.mean_cagr)}，最低 ${percent(luck.historical.lowest_cagr)}，最高 ${percent(luck.historical.highest_cagr)}。今天的幸存名单平均 ${percent(luck.survivor.mean_cagr)}，SPY 为 ${percent(spy)}。上面的曲线只是从第一天开始的那一次。`
           )}
         </p>
