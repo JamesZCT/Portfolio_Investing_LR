@@ -32,6 +32,7 @@ The arrow from AI to portfolio rules is constrained. The transparent ML risk mod
 | Broad screen | `src/portfolio_agent/market_screener.py` | Fetches the eligible liquid US universe and builds momentum, 50/200-day, and entry-posture fields. |
 | SEC research | `src/portfolio_agent/sec_fundamentals.py` | Adds sector-aware filings, earnings, quality, value, cash-flow, and financial-strength evidence. |
 | Snapshot export | `scripts/export_web_snapshot.py` | Composes dashboard, news, opportunities, validation, health, and history JSON for static hosting. |
+| Freshness | `src/portfolio_agent/freshness.py`, `scripts/check_data_freshness.py` | Decides when a published snapshot is out of date, blocks stale data before publication, and keeps a GitHub issue open while the site is behind. |
 | API | `src/portfolio_agent/api.py` | Serves the same analysis contract for local interactive runs. |
 
 ## Financial analysis

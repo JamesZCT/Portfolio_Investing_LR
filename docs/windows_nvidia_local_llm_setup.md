@@ -212,7 +212,7 @@ After the runner is online:
 4. Confirm the workflow commits refreshed `web/public/data/*.json`.
 5. Confirm the GitHub Pages deployment succeeds. Netlify runs only when a manual dispatch sets `deploy_to_netlify=true`.
 
-The scheduled workflow can then refresh the hosted dashboard automatically without deploying the model to Netlify or repeatedly consuming OpenAI tokens.
+The scheduled workflow then adds LLM commentary to the hosted dashboard at 09:00 and 18:00 New York time without deploying the model to Netlify or repeatedly consuming OpenAI tokens. While the PC is off, the cloud refresh keeps the market data current without the commentary.
 
 ## References
 

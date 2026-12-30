@@ -179,13 +179,18 @@ Because of these limits, a high historical CAGR is a hypothesis to investigate, 
 
 ## Automation schedule
 
-The Windows self-hosted runner performs:
+GitHub's machines perform:
 
-- Weekdays 08:30 America/New_York: pre-open information and sentiment refresh.
+- Weekdays 08:30 America/New_York: pre-open information refresh.
 - Weekdays 17:30 America/New_York: post-close market and portfolio refresh.
+- Weekdays 20:15 America/New_York: a check that opens an issue if the published data is out of date.
+
+The Windows self-hosted runner adds, when the PC is on:
+
+- Weekdays 09:00 and 18:00 America/New_York: the same refresh with local LLM interpretation.
 - Saturday after the US trading week: US and Hong Kong ten-year validation refresh.
 
-The daily job commits public example JSON and deploys GitHub Pages. Netlify is manual-only. Ollama runs locally on the 3090 Ti; the hosted site serves the resulting JSON and does not host the model.
+Each refresh commits public example JSON and deploys GitHub Pages. Netlify is manual-only. Ollama runs locally on the 3090 Ti; the hosted site serves the resulting JSON and does not host the model.
 
 ## Private portfolio boundary
 

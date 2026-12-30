@@ -469,6 +469,8 @@ export type ResearchOverlay = {
 
 export type HealthPayload = {
   generated_at: string;
+  /** A newer snapshot must exist by this time. Missing in snapshots made before December 2026. */
+  fresh_until?: string;
   market: MarketProfile;
   mode: string;
   lookback_days: number;

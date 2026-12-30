@@ -17,7 +17,7 @@ The Free plan includes 300 credits per month. For this project, the expensive pa
 
 ## Operating Policy
 
-The RTX 3090 Ti Windows runner should refresh market data and LLM sentiment locally, then commit JSON snapshots to GitHub.
+GitHub's machines refresh market data twice each weekday and commit JSON snapshots to GitHub. The RTX 3090 Ti Windows runner adds LLM sentiment when the PC is on.
 
 Netlify production publishes should happen only when one of these is true:
 
@@ -38,5 +38,5 @@ Target budget: zero scheduled Netlify deploy credits. GitHub Pages handles routi
 
 ## Implemented Lower-Credit Architecture
 
-The self-hosted runner commits refreshed public JSON to GitHub. GitHub Pages rebuilds the app and serves those committed snapshots without consuming Netlify deploy credits.
+The refresh workflows commit refreshed public JSON to GitHub. GitHub Pages rebuilds the app and serves those committed snapshots without consuming Netlify deploy credits.
 

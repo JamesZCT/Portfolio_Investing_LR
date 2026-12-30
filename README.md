@@ -224,12 +224,23 @@ CSV format requirements:
 - uses `example_config.yaml`
 - workflow outputs are uploaded as artifacts
 
-3. Windows 3090 Ti public dashboard refresh
-- `.github/workflows/refresh-web-snapshot-local-llm.yml`
-- 08:30 America/New_York on weekdays: pre-open news, information signs, and local LLM interpretation
-- 17:30 America/New_York on weekdays: post-close prices, rules, opportunities, portfolio analysis, and local LLM interpretation
-- paired UTC schedules plus a New York time gate keep these times correct through daylight-saving changes
+3. Public dashboard refresh on GitHub's machines
+- `.github/workflows/refresh-web-snapshot.yml`
+- 08:30 America/New_York on weekdays: pre-open news and information signs
+- 17:30 America/New_York on weekdays: post-close prices, rules, opportunities, and portfolio analysis
+- new data is checked before it replaces the old data, then GitHub Pages is deployed
+- run it by hand with `publish=false` for a trial that changes nothing and keeps the files as an artifact
+
+4. Data freshness check
+- `.github/workflows/data-freshness.yml`, 20:15 America/New_York on weekdays
+- opens one issue, "Market data is out of date", on the evening a refresh is missed, and closes it when the data is fresh again
+- the dashboard shows the same warning at the top of the page
+- the rule is in `src/portfolio_agent/freshness.py`
+
+5. Windows 3090 Ti extras, when the PC is on
+- `.github/workflows/refresh-web-snapshot-local-llm.yml` runs half an hour after each cloud refresh and publishes the same data with local LLM interpretation
 - `.github/workflows/weekly-historical-validation.yml` runs after the Friday trading week to refresh the ten-year walk-forward study
+- nothing else waits for the PC, so the daily data stays current while it is off
 
 ## Netlify hosting
 
@@ -279,14 +290,18 @@ This public repository is demo-only. Do not wire personal holdings or brokerage 
 
 The repository includes:
 - `.github/workflows/ci.yml`: runs Python compile checks, unit tests, API sandbox smoke tests, snapshot export, and frontend build on push/PR.
-- `.github/workflows/refresh-web-snapshot.yml`: refreshes `web/public/data/*.json` on a market-day schedule or manual trigger.
-- `.github/workflows/refresh-web-snapshot-local-llm.yml`: refreshes snapshots on a self-hosted `local-llm` runner and enables Ollama/OpenAI-compatible sentiment only when the local model health check passes.
+- `.github/workflows/refresh-web-snapshot.yml`: refreshes `web/public/data/*.json` twice each weekday on GitHub's machines, or by manual trigger.
+- `.github/workflows/data-freshness.yml`: opens an issue when a refresh is missed and closes it when the data is fresh again.
+- `.github/workflows/refresh-web-snapshot-local-llm.yml`: optional second refresh on a self-hosted `local-llm` runner that enables Ollama/OpenAI-compatible sentiment only when the local model health check passes.
 - `.github/workflows/weekly-historical-validation.yml`: refreshes the US/HK ten-year walk-forward validation on the 3090 Ti runner and republishes GitHub Pages.
 - `.github/workflows/daily-portfolio-agent.yml`: runs the research agent and uploads report artifacts.
 
 Required private repository secrets for hands-free deploys:
 - `NETLIFY_AUTH_TOKEN`: Netlify personal access token used by GitHub Actions to deploy the rebuilt site.
 - `NETLIFY_SITE_ID`: Netlify site id for deployment.
+
+Repository secret for SEC filings research:
+- `SEC_USER_AGENT`: a name and a monitored contact email, which the SEC requires. Without it the snapshot is still published, without SEC research.
 
 Optional private repository secrets:
 - `PORTFOLIO_CONFIG_YAML`: use this only in a private repo/fork. Public workflows in this repo intentionally use `example_config.yaml`.
@@ -315,11 +330,11 @@ The public demo is also designed to run as a pure static site on free static hos
 - GitHub Pages: `https://jameszct.github.io/Portfolio_Investing_LR/`
 - Netlify: retained as a backup/manual production channel while credits are limited
 
-GitHub Pages uses `VITE_DATA_MODE=static`, so it reads the committed `web/public/data/*.json` snapshots directly and does not call Netlify Functions or any hosted LLM. When the self-hosted 3090 Ti refresh workflow commits new JSON to `main`, GitHub Pages republishes the updated static dashboard from that commit.
+GitHub Pages uses `VITE_DATA_MODE=static`, so it reads the committed `web/public/data/*.json` snapshots directly and does not call Netlify Functions or any hosted LLM. When a refresh workflow pushes new JSON to `main`, it also republishes GitHub Pages from that commit.
 
 Usage controls:
 - The hosted dashboard loads its default real-data view through `/api/bootstrap`, reducing startup function calls from several requests to one.
-- The local refresh workflow updates data on the 3090 Ti runner but does not deploy to Netlify on every run.
+- The refresh workflows update the data but do not deploy to Netlify on every run.
 - Netlify production deploys happen only when `deploy_to_netlify=true` is selected manually.
 - `/api/quotes` provides live quotes on demand, while heavier strategy and backtest data comes from refreshed snapshots.
 - News RSS is fetched during snapshot refresh, not on every page load.
