@@ -380,10 +380,10 @@ def _price_limitation(price_audit: dict[str, Any] | None, language: str) -> str:
         }[language]
     return {
         "en": (
-            f"Yahoo has deleted {from_sec} of these companies. Their prices come from the SEC's fails-to-deliver files, "
-            "without dividends and with gaps of some days."
+            f"Yahoo has no usable prices for {from_sec} of these companies. Theirs come from the SEC's fails-to-deliver "
+            "files, without dividends and with gaps of some days."
         ),
-        "zh": f"Yahoo 已删除其中 {from_sec} 家公司，价格取自 SEC 的 fails-to-deliver 文件：不含分红，有些日子没有价格。",
+        "zh": f"Yahoo 没有其中 {from_sec} 家公司的可用价格，改用 SEC 的 fails-to-deliver 文件：不含分红，有些日子没有价格。",
     }[language]
 
 

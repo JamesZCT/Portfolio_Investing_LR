@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from portfolio_agent import point_in_time, sp500_members
-from portfolio_agent.point_in_time import cached_prices
+from portfolio_agent.point_in_time import HistoricalUniverse, cached_prices
 from portfolio_agent.sec_fundamentals import SecFundamentalsClient
 from portfolio_agent.sec_prices import FAILS_PAGE_URL, load_sec_rows, sec_closes
 from portfolio_agent.sp500_members import Stay, load_sp500_members, load_stays, parse_stays
@@ -187,6 +187,19 @@ class MemberPriceTests(unittest.TestCase):
         # Without prices nothing shows that MERGED is worth more than SECOND was, so both count as one company.
         self.assertEqual(without["tickers_without_price"], ["GONE", "SECOND"])
 
+    def test_another_list_gets_the_same_names(self) -> None:
+        nasdaq = HistoricalUniverse(
+            dates=(pd.Timestamp("2021-01-04"), pd.Timestamp("2022-12-01")),
+            members=(frozenset({"OLD", "FIRST", "OUTSIDER"}), frozenset({"NEW", "OUTSIDER"})),
+            source_url="fixture",
+            source_commit="fixture",
+        )
+        renamed = self._load(self._sec_rows()).under_these_names(nasdaq)
+
+        self.assertEqual(renamed.members_as_of("2021-02-01"), {"NEW", "SECOND", "OUTSIDER"})
+        self.assertEqual(renamed.members_as_of("2022-12-30"), {"NEW", "OUTSIDER"})
+        self.assertEqual((renamed.start_date, renamed.end_date), (nasdaq.start_date, nasdaq.end_date))
+
     def test_goes_on_with_yahoo_when_the_sec_does_not_answer(self) -> None:
         loaded = self._load(httpx.ConnectError("no answer"))
 
@@ -273,7 +286,7 @@ class DownloadTests(unittest.TestCase):
 
 class CheckTests(unittest.TestCase):
     def test_a_list_with_too_few_members_is_refused(self) -> None:
-        with self.assertRaisesRegex(ValueError, "7 members|members on"):
+        with self.assertRaisesRegex(ValueError, "has 1 members on 1997-01-01"):
             parse_stays(INTERVALS, CHANGES)
 
 

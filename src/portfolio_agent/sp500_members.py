@@ -8,7 +8,7 @@ fits.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from io import StringIO
 from pathlib import Path
 from typing import Any
@@ -50,8 +50,23 @@ class Stay:
 class MemberPrices:
     prices: pd.DataFrame
     universe: HistoricalUniverse
+    columns: dict[Stay, str]
     from_sec: frozenset[str]
     audit: dict[str, Any]
+
+    def under_these_names(self, other: HistoricalUniverse) -> HistoricalUniverse:
+        """Another list of members, with each company named as in `prices` while it was in the S&P 500 as well."""
+        stays: dict[str, list[Stay]] = {}
+        for stay in self.columns:
+            stays.setdefault(stay.ticker, []).append(stay)
+        changes = {day for stay in self.columns for day in (stay.start, stay.end) if day is not None}
+        days = sorted(set(other.dates) | {day for day in changes if other.start_date < day < other.end_date})
+
+        def name(ticker: str, day: pd.Timestamp) -> str:
+            return next((self.columns[stay] for stay in stays.get(ticker, []) if stay.covers(day)), ticker)
+
+        members = (frozenset(name(ticker, day) for ticker in other.members_as_of(day)) for day in days)
+        return replace(other, dates=tuple(days), members=tuple(members))
 
 
 def load_sp500_members(
@@ -105,7 +120,7 @@ def load_stays(*, cache_dir: str | Path | None = None) -> tuple[list[Stay], str]
         response.raise_for_status()
         commit = response.text.strip()
         return parse_stays(*_list_files(commit, cache_dir)), commit
-    except (httpx.HTTPError, ValueError, KeyError):
+    except (httpx.HTTPError, ValueError):
         return parse_stays(*_list_files(SP500_HISTORY_COMMIT, cache_dir)), SP500_HISTORY_COMMIT
 
 
@@ -115,8 +130,9 @@ def parse_stays(intervals: str, changes: str) -> list[Stay]:
     A ticker can pass to another company on the day it is given up. ACE took over Chubb and its ticker CB on 2016-01-15.
     The list then shows one unbroken stay for CB, which has to be cut on that day.
     """
-    frame = pd.read_csv(StringIO(intervals), parse_dates=["start_date", "end_date"], keep_default_na=False)
-    log = pd.read_csv(StringIO(changes), parse_dates=["date"], keep_default_na=False)
+    dates, change = ["start_date", "end_date"], ["date", "action", "ticker", "reason", "related"]
+    frame = pd.read_csv(StringIO(intervals), usecols=["ticker", *dates], parse_dates=dates, keep_default_na=False)
+    log = pd.read_csv(StringIO(changes), usecols=change, parse_dates=["date"], keep_default_na=False)
     log = log[log["reason"] == "rename"]
     added = {(row.date, row.ticker) for row in log.itertuples() if row.action == "add"}
     removed = {(row.date, row.ticker) for row in log.itertuples() if row.action == "remove"}
@@ -191,6 +207,7 @@ def price_members(
     return MemberPrices(
         prices=prices,
         universe=universe,
+        columns=columns,
         from_sec=frozenset(from_sec),
         audit=_audit(prices, universe, from_sec, sessions, first_day, splits),
     )

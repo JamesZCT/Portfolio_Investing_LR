@@ -88,7 +88,8 @@ def load_nasdaq100_historical_universe(
                 source_commit=source_commit,
             )
         )
-        document = yaml.safe_load(text) or {}
+        # Everything stays text. YAML would read ON, the ticker of ON Semiconductor, as "true".
+        document = yaml.load(text, Loader=yaml.BaseLoader) or {}
         jan_members = frozenset(
             _yahoo_symbol(ticker)
             for ticker in document.get("tickers_on_Jan_1", [])
@@ -445,14 +446,14 @@ def run_index_core_strategy_comparison(
         },
         "limitations_en": [
             "Nasdaq-100 membership is community-reconstructed, not an official licensed history.",
-            "Yahoo has deleted some past members and lists others under a newer ticker, so part of the old Nasdaq-100 is missing.",
+            "Past members that Yahoo has deleted are missing, unless they were also in the S&P 500.",
             "The active sleeve uses price factors only; point-in-time fundamentals are not yet included.",
             "The RIA-inspired track is a public proxy, not RIA's proprietary MFBR or audited client performance.",
             "One ten-year window is evidence, not a reliable forecast of future excess return.",
         ],
         "limitations_zh": [
             "Nasdaq-100 历史成分来自社区重建，不是官方授权的完整历史数据库。",
-            "Yahoo 已删除部分旧成分股，另一些只能用新代码查到，因此早年的 Nasdaq-100 仍有缺漏。",
+            "被 Yahoo 删除的旧成分股仍然缺失，除非它当时也在 S&P 500 里。",
             "主动选股部分目前只用价格因子，尚未加入逐时点基本面。",
             "RIA 启发轨道只是公开代理，不是 RIA 的专有 MFBR 或经审计客户业绩。",
             "单一十年区间只能提供证据，不能可靠预测未来超额收益。",

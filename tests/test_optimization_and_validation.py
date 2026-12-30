@@ -197,7 +197,7 @@ class OptimizationAndValidationTests(unittest.TestCase):
 
     def test_limitations_say_where_the_prices_of_deleted_companies_come_from(self) -> None:
         prices, universe = _point_in_time_fixture()
-        for from_sec, expected in ((163, "Yahoo has deleted 163 of these companies"), (0, "Yahoo price history is incomplete")):
+        for from_sec, expected in ((163, "Yahoo has no usable prices for 163 of these"), (0, "Yahoo price history is incomplete")):
             payload = run_point_in_time_experiment(
                 self.config, prices, universe, years=3, price_audit={"tickers_priced_from_sec": from_sec}
             )
@@ -241,6 +241,13 @@ class OptimizationAndValidationTests(unittest.TestCase):
         self.assertEqual(universe.members_as_of("2020-01-01"), {"AAPL", "MSFT"})
         self.assertEqual(universe.members_as_of("2020-12-21"), {"AAPL", "OKTA"})
         self.assertEqual(universe.members_as_of("2021-12-20"), {"AAPL", "NVDA"})
+
+    def test_reads_the_ticker_on_as_a_ticker(self) -> None:
+        text = "year: 2024\ntickers_on_Jan_1:\n  - AAPL\n  - ON\nchanges:\n  2024-06-24:\n    difference:\n      - ON\n"
+        universe = load_nasdaq100_historical_universe(start_year=2024, end_year=2024, source_texts={2024: text})
+
+        self.assertEqual(universe.members_as_of("2024-01-02"), {"AAPL", "ON"})
+        self.assertEqual(universe.members_as_of("2024-06-24"), {"AAPL"})
 
     def test_dynamic_qqq_challenger_respects_predeclared_ranges(self) -> None:
         prices, universe = _strategy_comparison_fixture()

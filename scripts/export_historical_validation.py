@@ -102,7 +102,8 @@ def main() -> int:
                 cache_key="nasdaq100",
             )
             if members is not None:
-                comparison_prices = comparison_prices.combine_first(members.prices)
+                nasdaq_universe = members.under_these_names(nasdaq_universe)
+                comparison_prices = members.prices.combine_first(comparison_prices)
             strategy_comparison = run_index_core_strategy_comparison(
                 comparison_prices,
                 nasdaq_universe,
