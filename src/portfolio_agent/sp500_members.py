@@ -77,13 +77,16 @@ def load_sp500_members(
         except (httpx.HTTPError, RuntimeError) as exc:
             sec_problem = f"{type(exc).__name__}: {str(exc)[:200]}"
     yahoo_tickers = {stay: _yahoo_tickers(stay, stays, lookup) for stay in stays}
+    price_file = root / f"sp500-members-{commit[:12]}.csv.gz"
     yahoo, _ = cached_prices(
         {ticker for tickers in yahoo_tickers.values() for ticker in tickers} | {benchmark, EQUAL_WEIGHT_FUND},
         start=start,
         end=end,
-        path=root / f"sp500-members-{commit[:12]}.csv.gz",
+        path=price_file,
         still_listed={stay.ticker for stay in stays if stay.end is None},
     )
+    for older in set(root.glob("sp500-members-*.csv.gz")) - {price_file}:
+        older.unlink()
     members = price_members(
         stays, yahoo_tickers, yahoo, lookup, benchmark=benchmark, first_day=first_day, commit=commit
     )
@@ -290,20 +293,20 @@ def _audit(
     first_day: pd.Timestamp,
     splits: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """How many of the companies and of their days in the index have a price."""
+    """How many of the companies have prices, and how much of their time in the index is priced from the SEC."""
     first_tested_day = first_day + pd.DateOffset(years=1)
     days = sessions[(sessions >= first_tested_day) & (sessions <= universe.end_date)]
     names = sorted(universe.unique_members(first_tested_day, universe.end_date))
     member = pd.DataFrame([[name in members for name in names] for members in map(universe.members_as_of, days)], days, names)
     priced = member & prices.reindex(index=days, columns=names).notna()
     by_sec = [name for name in names if name in from_sec]
-    member_days = int(member.to_numpy().sum())
+    with_price = int(priced.any().sum())
     return {
         "requested_tickers": len(names),
-        "tickers_with_any_price": int(priced.any().sum()),
+        "tickers_with_any_price": with_price,
         "tickers_priced_from_sec": int(priced[by_sec].any().sum()),
-        "ticker_price_coverage": float(priced.to_numpy().sum() / member_days) if member_days else 0.0,
-        "sec_price_share": float(priced[by_sec].to_numpy().sum() / member_days) if member_days else 0.0,
+        "ticker_price_coverage": with_price / len(names),
+        "sec_price_share": float(priced[by_sec].to_numpy().sum() / member.to_numpy().sum()),
         "sec_splits_removed": splits,
         "tickers_without_price": [name for name in names if not priced[name].any()],
     }

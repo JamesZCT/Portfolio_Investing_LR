@@ -8,7 +8,11 @@ from portfolio_agent.academic_factors import build_academic_factor_evidence
 from portfolio_agent.config import load_config
 from portfolio_agent.filing_history import load_filing_history
 from portfolio_agent.historical_validation import fetch_validation_prices, run_historical_validation
-from portfolio_agent.point_in_time import fetch_point_in_time_prices, run_point_in_time_experiment
+from portfolio_agent.point_in_time import (
+    EQUAL_WEIGHT_FUND,
+    fetch_point_in_time_prices,
+    run_point_in_time_experiment,
+)
 from portfolio_agent.sandbox import generate_sandbox_prices
 from portfolio_agent.sec_fundamentals import SecFundamentalsClient
 from portfolio_agent.sp500_members import load_sp500_members
@@ -66,13 +70,9 @@ def main() -> int:
                 try:
                     # A stock that Yahoo no longer has is not in the SEC's list of today's tickers either. Its ticker
                     # may stand there for another company.
+                    funds = {config.universe.benchmark, EQUAL_WEIGHT_FUND}
                     filings, filing_audit = load_filing_history(
-                        [
-                            ticker
-                            for ticker in members.prices
-                            if ticker != config.universe.benchmark and ticker not in members.from_sec
-                        ],
-                        sec,
+                        [ticker for ticker in members.prices if ticker not in members.from_sec | funds], sec
                     )
                 except Exception as exc:
                     sec_problem = f"{type(exc).__name__}: {exc}"

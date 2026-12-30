@@ -11,7 +11,8 @@ import httpx
 import numpy as np
 import pandas as pd
 
-from portfolio_agent import sp500_members
+from portfolio_agent import point_in_time, sp500_members
+from portfolio_agent.point_in_time import cached_prices
 from portfolio_agent.sec_fundamentals import SecFundamentalsClient
 from portfolio_agent.sec_prices import FAILS_PAGE_URL, load_sec_rows, sec_closes
 from portfolio_agent.sp500_members import Stay, load_sp500_members, load_stays, parse_stays
@@ -175,29 +176,49 @@ class MemberPriceTests(unittest.TestCase):
 
         self.assertLessEqual(gone.last_valid_index(), pd.Timestamp("2022-03-01"))
 
-    def test_the_audit_counts_member_days(self) -> None:
+    def test_the_audit_says_who_has_prices_and_from_where(self) -> None:
         full = self._load(self._sec_rows()).audit
         without = self._load(None).audit
 
-        self.assertEqual(full["tickers_without_price"], [])
-        self.assertGreater(full["ticker_price_coverage"], 0.99)
-        self.assertGreater(full["sec_price_share"], 0.3)
-        self.assertEqual(without["sec_price_share"], 0.0)
-        self.assertIn("GONE", without["tickers_without_price"])
+        self.assertEqual((full["requested_tickers"], full["tickers_priced_from_sec"]), (7, 4))
+        self.assertEqual(full["ticker_price_coverage"], 1.0)
+        self.assertTrue(0.2 < full["sec_price_share"] < 0.5, full["sec_price_share"])
+        self.assertEqual((without["ticker_price_coverage"], without["sec_price_share"]), (4 / 6, 0.0))
+        # Without prices nothing shows that MERGED is worth more than SECOND was, so both count as one company.
+        self.assertEqual(without["tickers_without_price"], ["GONE", "SECOND"])
 
-    def _load(self, rows: pd.DataFrame | None) -> sp500_members.MemberPrices:
-        asked: list[set[str]] = []
+    def test_goes_on_with_yahoo_when_the_sec_does_not_answer(self) -> None:
+        loaded = self._load(httpx.ConnectError("no answer"))
 
-        def cached_prices(tickers: set[str], **_: object) -> tuple[pd.DataFrame, int]:
-            asked.append(set(tickers))
+        self.assertEqual(loaded.from_sec, frozenset())
+        self.assertTrue(loaded.prices["NEW"].notna().all())
+        self.assertIn("no answer", loaded.audit["sec_price_problem"])
+        self.assertIsNone(self._load(self._sec_rows()).audit["sec_price_problem"])
+
+    def test_keeps_only_the_prices_of_the_newest_list(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            names = ("sp500-members-older.csv.gz", "sp500-members-test.csv.gz", "nasdaq100-prices-older.csv.gz")
+            for name in names:
+                (Path(folder) / name).touch()
+            self._load(None, folder)
+
+            self.assertEqual({path.name for path in Path(folder).iterdir()}, set(names[1:]))
+
+    def _load(
+        self, rows: pd.DataFrame | Exception | None, folder: str | None = None
+    ) -> sp500_members.MemberPrices:
+        """`rows` is what the SEC's files hold, or how asking for them fails."""
+
+        def known_prices(tickers: set[str], **_: object) -> tuple[pd.DataFrame, int]:
             return self.yahoo.reindex(columns=sorted(tickers)), len(tickers)
 
         with (
+            tempfile.TemporaryDirectory() as empty,
             patch.object(sp500_members, "load_stays", return_value=(self.stays, "test")),
-            patch.object(sp500_members, "cached_prices", side_effect=cached_prices),
-            patch.object(sp500_members, "load_sec_rows", return_value=rows),
+            patch.object(sp500_members, "cached_prices", side_effect=known_prices),
+            patch.object(sp500_members, "load_sec_rows", side_effect=[rows]),
         ):
-            return load_sp500_members(years=2, sec=None if rows is None else object())
+            return load_sp500_members(years=2, sec=None if rows is None else object(), cache_dir=folder or empty)
 
     def _sec_rows(self) -> pd.DataFrame:
         """What the SEC would list: most days, under the ticker of the time, priced at the close of the day before."""
@@ -221,6 +242,33 @@ class MemberPriceTests(unittest.TestCase):
                     if stay.start <= day <= min(end, pd.Timestamp(last.get(company, "2099-01-01"))) and rng.random() < 0.7:
                         rows.append((day, f"number-{ticker}", ticker, closes[before]))
         return pd.DataFrame(rows, columns=["day", "security", "symbol", "price"])
+
+
+class DownloadTests(unittest.TestCase):
+    def test_nothing_is_kept_when_yahoo_refuses_to_answer(self) -> None:
+        listed = [f"T{number}" for number in range(10)]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "prices.csv.gz"
+            with self.assertRaisesRegex(RuntimeError, "2 of 10 stocks that still trade"):
+                self._ask([*listed, "GONE"], path, answered=listed[2:], listed=listed)
+
+            self.assertFalse(path.exists())
+
+    def test_a_stock_that_yahoo_deleted_is_asked_for_once(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "prices.csv.gz"
+            downloads = [self._ask(["T0", "T1", "GONE"], path, answered=["T0", "T1"], listed=["T0", "T1"]) for _ in range(2)]
+
+        self.assertEqual([count for _, count in downloads], [3, 0])
+        for prices, _ in downloads:
+            self.assertEqual(prices.notna().any().to_dict(), {"GONE": False, "T0": True, "T1": True})
+
+    def _ask(
+        self, tickers: list[str], path: Path, *, answered: list[str], listed: list[str]
+    ) -> tuple[pd.DataFrame, int]:
+        answer = pd.DataFrame(100.0, index=SESSIONS, columns=answered)
+        with patch.object(point_in_time, "_download_adjusted_close", return_value=answer):
+            return cached_prices(tickers, start=SESSIONS[0], end=SESSIONS[-1], path=path, still_listed=listed)
 
 
 class CheckTests(unittest.TestCase):

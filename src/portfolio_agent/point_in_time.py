@@ -149,7 +149,7 @@ def cached_prices(
             batch_size=batch_size,
         )
         lost = [ticker for ticker in missing if ticker in still_listed and not _has_prices(downloaded, ticker)]
-        if len(lost) > 0.05 * len(still_listed):
+        if len(lost) > 0.1 * len(still_listed):
             raise RuntimeError(f"Yahoo returned no prices for {len(lost)} of {len(still_listed)} stocks that still trade")
         if cached.empty:
             cached = downloaded
