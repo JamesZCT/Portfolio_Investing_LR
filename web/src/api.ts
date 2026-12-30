@@ -634,8 +634,15 @@ export type HistoricalValidationPayload = {
       requested_tickers?: number;
       tickers_with_any_price?: number;
       ticker_price_coverage?: number;
-      downloaded_tickers?: number;
+      tickers_priced_from_sec?: number;
+      sec_price_share?: number;
+      sec_price_problem?: string | null;
     };
+    start_day_check?: { start_days: number } & Record<
+      "historical" | "survivor",
+      { mean_cagr: number; lowest_cagr: number; highest_cagr: number }
+    >;
+    equal_weight_check?: { members_cagr: number; fund: string; fund_cagr: number | null } | null;
     filing_experiment?: {
       status: string;
       error?: string;

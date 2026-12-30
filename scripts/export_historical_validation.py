@@ -8,13 +8,10 @@ from portfolio_agent.academic_factors import build_academic_factor_evidence
 from portfolio_agent.config import load_config
 from portfolio_agent.filing_history import load_filing_history
 from portfolio_agent.historical_validation import fetch_validation_prices, run_historical_validation
-from portfolio_agent.point_in_time import (
-    fetch_point_in_time_prices,
-    load_sp500_historical_universe,
-    run_point_in_time_experiment,
-)
+from portfolio_agent.point_in_time import fetch_point_in_time_prices, run_point_in_time_experiment
 from portfolio_agent.sandbox import generate_sandbox_prices
 from portfolio_agent.sec_fundamentals import SecFundamentalsClient
+from portfolio_agent.sp500_members import load_sp500_members
 from portfolio_agent.strategy_comparison import (
     load_nasdaq100_historical_universe,
     run_index_core_strategy_comparison,
@@ -57,38 +54,39 @@ def main() -> int:
         and args.mode == "real"
         and not args.skip_point_in_time
     ):
-        historical_universe = None
+        members = None
         try:
-            historical_universe = load_sp500_historical_universe()
-            point_prices, price_audit = fetch_point_in_time_prices(
-                historical_universe,
-                years=args.years,
-                benchmark=config.universe.benchmark,
-            )
-            prices = point_prices.combine_first(prices)
-            filings, filing_audit, filing_problem = None, None, None
             try:
-                filings, filing_audit = load_filing_history(
-                    [
-                        ticker
-                        for ticker in point_prices
-                        if ticker != config.universe.benchmark and point_prices[ticker].notna().any()
-                    ],
-                    SecFundamentalsClient(),
-                )
-            except Exception as exc:
-                filing_problem = f"{type(exc).__name__}: {exc}"
+                sec, sec_problem = SecFundamentalsClient(), None
+            except ValueError as exc:
+                sec, sec_problem = None, str(exc)
+            members = load_sp500_members(years=args.years, benchmark=config.universe.benchmark, sec=sec)
+            filings, filing_audit = None, None
+            if sec is not None:
+                try:
+                    # A stock that Yahoo no longer has is not in the SEC's list of today's tickers either. Its ticker
+                    # may stand there for another company.
+                    filings, filing_audit = load_filing_history(
+                        [
+                            ticker
+                            for ticker in members.prices
+                            if ticker != config.universe.benchmark and ticker not in members.from_sec
+                        ],
+                        sec,
+                    )
+                except Exception as exc:
+                    sec_problem = f"{type(exc).__name__}: {exc}"
             point_in_time_experiment = run_point_in_time_experiment(
                 config,
-                prices,
-                historical_universe,
+                members.prices,
+                members.universe,
                 years=args.years,
-                price_audit=price_audit,
+                price_audit=members.audit,
                 filings=filings,
                 filing_audit=filing_audit,
             )
-            if filing_problem:
-                point_in_time_experiment["filing_experiment"] = {"status": "unavailable", "error": filing_problem}
+            if sec_problem:
+                point_in_time_experiment["filing_experiment"] = {"status": "unavailable", "error": sec_problem}
         except Exception as exc:
             point_in_time_experiment = {
                 "status": "unavailable",
@@ -96,18 +94,19 @@ def main() -> int:
             }
         try:
             nasdaq_universe = load_nasdaq100_historical_universe()
-            nasdaq_prices, _ = fetch_point_in_time_prices(
+            comparison_prices, _ = fetch_point_in_time_prices(
                 nasdaq_universe,
                 years=args.years,
                 benchmark="QQQ",
                 extra_tickers=("SPY", "BIL"),
                 cache_key="nasdaq100",
             )
-            prices = nasdaq_prices.combine_first(prices)
+            if members is not None:
+                comparison_prices = comparison_prices.combine_first(members.prices)
             strategy_comparison = run_index_core_strategy_comparison(
-                prices,
+                comparison_prices,
                 nasdaq_universe,
-                sp500_universe=historical_universe,
+                sp500_universe=None if members is None else members.universe,
                 years=args.years,
             )
         except Exception as exc:

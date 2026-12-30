@@ -63,6 +63,7 @@ import {
   IS_STATIC_DATA_MODE
 } from "./api";
 import { ArchitectureExplorer } from "./ArchitectureExplorer";
+import { DataCheckPanel } from "./DataCheckPanel";
 import { FilingDatePanel } from "./FilingDatePanel";
 import { MarketTimingPanel } from "./MarketTimingPanel";
 import { SignalRecordPanel } from "./SignalRecordPanel";
@@ -1692,6 +1693,8 @@ function PointInTimeBiasPanel({
           </tbody>
         </table>
       </div>
+
+      <DataCheckPanel experiment={experiment} language={language} />
 
       <FilingDatePanel experiment={experiment} language={language} />
 

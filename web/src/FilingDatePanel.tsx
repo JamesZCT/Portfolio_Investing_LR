@@ -79,8 +79,8 @@ export function FilingDatePanel({ experiment, language }: { experiment: Experime
       </p>
       <p>
         {tr(
-          `The next-month columns compare every stock the price ranking liked, over ${filed.months} months. A t value below 2 can easily be chance. ${passed} candidates passed, ${failed} failed, and ${unjudged} could not be judged and stayed in: banks, insurers, REITs and companies without recent filings.`,
-          `“下一个月”两列比较价格排名看好的全部股票，共 ${filed.months} 个月。t 值低于 2 时，很可能只是巧合。候选中 ${passed} 次通过，${failed} 次未通过，${unjudged} 次无法判断并保留：银行、保险、REIT 和没有近期财报的公司。`
+          `The next-month columns compare every stock the price ranking liked, over ${filed.months} months. A t value below 2 can easily be chance. ${passed} candidates passed, ${failed} failed, and ${unjudged} could not be judged and stayed in: banks, insurers, REITs and companies whose filings are old or could not be found.`,
+          `“下一个月”两列比较价格排名看好的全部股票，共 ${filed.months} 个月。t 值低于 2 时，很可能只是巧合。候选中 ${passed} 次通过，${failed} 次未通过，${unjudged} 次无法判断并保留：银行、保险、REIT，以及财报过旧或查不到的公司。`
         )}
         {early.months !== filed.months ? tr(` The early version has ${early.months} months.`, `提前读的版本为 ${early.months} 个月。`) : ""}
       </p>

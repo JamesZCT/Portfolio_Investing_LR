@@ -209,12 +209,18 @@ class SecFundamentalsClient:
         return payload
 
     def _download_json(self, url: str) -> dict[str, Any]:
+        payload = json.loads(self.download(url, accept="application/json"))
+        if not isinstance(payload, dict):
+            raise ValueError(f"SEC endpoint returned an unsupported payload for {url}")
+        return payload
+
+    def download(self, url: str, *, accept: str = "*/*") -> bytes:
         elapsed = time.monotonic() - self._last_request_at
         if elapsed < self.request_interval_seconds:
             time.sleep(self.request_interval_seconds - elapsed)
         headers = {
             "User-Agent": self.user_agent,
-            "Accept": "application/json",
+            "Accept": accept,
             "Accept-Encoding": "gzip, deflate",
         }
         contact = re.search(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", self.user_agent)
@@ -224,10 +230,7 @@ class SecFundamentalsClient:
             response = client.get(url)
             self._last_request_at = time.monotonic()
             response.raise_for_status()
-            payload = response.json()
-        if not isinstance(payload, dict):
-            raise ValueError(f"SEC endpoint returned an unsupported payload for {url}")
-        return payload
+            return response.content
 
 
 def enrich_shortlist_with_sec(
