@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 
 from portfolio_agent.academic_factors import parse_ken_french_daily_table
 from portfolio_agent.config import load_config
-from portfolio_agent.historical_validation import run_historical_validation
+from portfolio_agent.historical_validation import fetch_validation_prices, run_historical_validation
 from portfolio_agent.optimization import build_optimization_payload
 from portfolio_agent.point_in_time import (
     HistoricalUniverse,
@@ -78,6 +79,15 @@ class OptimizationAndValidationTests(unittest.TestCase):
         self.assertTrue(payload["integrity"]["survivorship_bias"])
         self.assertFalse(payload["integrity"]["fundamental_layer_included"])
         self.assertGreaterEqual(len(payload["tracks"]), 5)
+
+    def test_validation_stops_when_yahoo_has_no_prices_for_an_asset(self) -> None:
+        prices = generate_sandbox_prices(self.config, days=1100, seed=17)
+        with patch("portfolio_agent.historical_validation.fetch_close_prices", return_value=prices):
+            self.assertIs(fetch_validation_prices(self.config, years=3), prices)
+
+            prices["BND"] = np.nan
+            with self.assertRaisesRegex(RuntimeError, "no prices for BND"):
+                fetch_validation_prices(self.config, years=3)
 
     def test_future_price_changes_do_not_change_past_rule_track(self) -> None:
         prices = generate_sandbox_prices(self.config, days=1200, seed=23)

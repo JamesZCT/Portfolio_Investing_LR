@@ -636,6 +636,25 @@ export type HistoricalValidationPayload = {
       ticker_price_coverage?: number;
       downloaded_tickers?: number;
     };
+    filing_experiment?: {
+      status: string;
+      error?: string;
+      minimum_scores?: Record<string, number>;
+      coverage?: Record<string, number>;
+      effect?: { filed_minus_price_rule_cagr: number; early_minus_filed_cagr: number };
+      evidence?: Record<
+        "filed" | "early",
+        {
+          candidates: { passed: number; failed: number; not_judged: number };
+          months: number;
+          passed_mean_return: number | null;
+          failed_mean_return: number | null;
+          mean_gap: number | null;
+          t_statistic: number | null;
+          months_passed_ahead: number;
+        }
+      >;
+    };
     integrity?: Record<string, boolean | string>;
     limitations_en?: string[];
     limitations_zh?: string[];

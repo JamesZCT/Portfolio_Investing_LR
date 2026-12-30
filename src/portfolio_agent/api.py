@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import load_config
-from .data import fetch_close_prices, fetch_latest_quotes, fetch_ohlc, synthesize_ohlc_from_close
+from .data import fetch_latest_quotes, fetch_ohlc, synthesize_ohlc_from_close
 from .engine import (
     backtest_to_payload,
     result_to_dashboard_payload,
@@ -19,7 +19,7 @@ from .engine import (
     run_strategy_comparison_for_config,
 )
 from .rules_catalog import rules_as_dicts
-from .historical_validation import run_historical_validation
+from .historical_validation import fetch_validation_prices, run_historical_validation
 from .sandbox import generate_sandbox_prices
 from .sentiment import build_sentiment_payload
 
@@ -223,22 +223,10 @@ def historical_validation(
     try:
         resolved = _resolve_config(config_path)
         cfg = load_config(resolved)
-        history_days = int((years + 3) * 365.25)
-        tickers = sorted(
-            {
-                cfg.universe.benchmark,
-                *(ticker for ticker in cfg.universe.positions if ticker != "CASH"),
-                *(
-                    ticker
-                    for profile in (cfg.optimization.profiles or {}).values()
-                    for ticker in profile.assets
-                ),
-            }
-        )
         prices = (
             generate_sandbox_prices(cfg, days=int((years + 3) * 252))
             if mode == "sandbox"
-            else fetch_close_prices(tickers, lookback_days=history_days)
+            else fetch_validation_prices(cfg, years)
         )
         payload = run_historical_validation(cfg, prices, years=years)
         payload["mode"] = mode
