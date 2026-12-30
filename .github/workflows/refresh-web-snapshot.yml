@@ -86,7 +86,15 @@ jobs:
         run: |
           python scripts/export_web_snapshot.py --config config.yaml --config-provenance example_config.yaml --out-dir web/public/data/us --mode "$SNAPSHOT_MODE" --lookback-days 900
           python scripts/export_web_snapshot.py --config example_hk_config.yaml --config-provenance example_hk_config.yaml --out-dir web/public/data/hk --mode "$SNAPSHOT_MODE" --lookback-days 900
-          cp web/public/data/us/*.json web/public/data/
+
+      # A pricing problem here must not hold back the daily data, so a failure only marks this step.
+      - name: Record the day's signals and score the older ones
+        if: ${{ env.SNAPSHOT_MODE == 'real' }}
+        continue-on-error: true
+        run: python scripts/record_signals.py
+
+      - name: Copy the US files to the address older pages use
+        run: cp web/public/data/us/*.json web/public/data/
 
       - name: Check the new data before it replaces the old data
         if: ${{ env.SNAPSHOT_MODE == 'real' }}

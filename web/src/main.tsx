@@ -44,6 +44,7 @@ import {
   OhlcPoint,
   SectorSignal,
   SentimentPayload,
+  SignalScoresPayload,
   StrategyComparisonPayload,
   StrategyRule,
   fetchBacktest,
@@ -57,11 +58,13 @@ import {
   fetchOhlc,
   fetchRules,
   fetchSentiment,
+  fetchSignalScores,
   fetchStrategyComparison,
   IS_STATIC_DATA_MODE
 } from "./api";
 import { ArchitectureExplorer } from "./ArchitectureExplorer";
 import { MarketTimingPanel } from "./MarketTimingPanel";
+import { SignalRecordPanel } from "./SignalRecordPanel";
 import "./styles.css";
 
 type MarketProfileInfo = {
@@ -598,6 +601,7 @@ function App() {
   const [historicalValidation, setHistoricalValidation] = useState<HistoricalValidationPayload | null>(null);
   const [history, setHistory] = useState<HistoryPayload | null>(null);
   const [marketOpportunities, setMarketOpportunities] = useState<MarketOpportunitiesPayload | null>(null);
+  const [signalScores, setSignalScores] = useState<SignalScoresPayload | null>(null);
   const [researchPositions, setResearchPositions] = useState<Record<string, number>>({});
   const [hoverCandle, setHoverCandle] = useState<OhlcPoint | null>(null);
   const [loading, setLoading] = useState(false);
@@ -620,11 +624,12 @@ function App() {
         setOhlc(bootstrap.ohlc);
         setQuotes(bootstrap.quotes);
         setSentiment(bootstrap.sentiment);
-        const [healthPayload, historyPayload, opportunitiesPayload, validationPayload] = await fetchOptionalRunStatus(market);
+        const [healthPayload, historyPayload, opportunitiesPayload, validationPayload, signalScoresPayload] = await fetchOptionalRunStatus(market);
         setHealth(healthPayload);
         setHistory(historyPayload);
         setMarketOpportunities(opportunitiesPayload);
         setHistoricalValidation(validationPayload);
+        setSignalScores(signalScoresPayload);
         applyResearchPositions(bootstrap.dashboard.positions);
         setHoverCandle(null);
         return;
@@ -642,7 +647,7 @@ function App() {
         fetchLatestQuotes(quoteTickers, market)
       ]);
       const sentimentPayload = await fetchSentiment(market);
-      const [healthPayload, historyPayload, opportunitiesPayload, validationPayload] = await fetchOptionalRunStatus(market);
+      const [healthPayload, historyPayload, opportunitiesPayload, validationPayload, signalScoresPayload] = await fetchOptionalRunStatus(market);
       setDashboard(dash);
       setBacktest(bt);
       setStrategyComparison(comparison);
@@ -654,6 +659,7 @@ function App() {
       setHistory(historyPayload);
       setMarketOpportunities(opportunitiesPayload);
       setHistoricalValidation(validationPayload);
+      setSignalScores(signalScoresPayload);
       applyResearchPositions(dash.positions);
       setHoverCandle(null);
     } catch (err) {
@@ -761,6 +767,14 @@ function App() {
           </section>
 
           {market === "us" && marketOpportunities ? <MarketOpportunityPanel payload={marketOpportunities} /> : null}
+
+          {signalScores ? (
+            <section className="portfolio-comparison-row">
+              <Panel title={tr("Signal Track Record", "信号历史表现")} icon={<BarChart3 size={18} />} className="wide-panel">
+                <SignalRecordPanel payload={signalScores} language={language} />
+              </Panel>
+            </section>
+          ) : null}
 
           <section className="metric-grid">
             <MetricCard
@@ -959,18 +973,22 @@ function MarketTruthBanner({
 
 async function fetchOptionalRunStatus(
   market: MarketProfile
-): Promise<[HealthPayload | null, HistoryPayload | null, MarketOpportunitiesPayload | null, HistoricalValidationPayload | null]> {
-  const [healthResult, historyResult, opportunitiesResult, validationResult] = await Promise.allSettled([
+): Promise<
+  [HealthPayload | null, HistoryPayload | null, MarketOpportunitiesPayload | null, HistoricalValidationPayload | null, SignalScoresPayload | null]
+> {
+  const [healthResult, historyResult, opportunitiesResult, validationResult, signalScoresResult] = await Promise.allSettled([
     fetchHealth(market),
     fetchHistory(market),
     fetchMarketOpportunities(market),
-    fetchHistoricalValidation(market)
+    fetchHistoricalValidation(market),
+    fetchSignalScores(market)
   ]);
   return [
     healthResult.status === "fulfilled" ? healthResult.value : null,
     historyResult.status === "fulfilled" ? historyResult.value : null,
     opportunitiesResult.status === "fulfilled" ? opportunitiesResult.value : null,
-    validationResult.status === "fulfilled" ? validationResult.value : null
+    validationResult.status === "fulfilled" ? validationResult.value : null,
+    signalScoresResult.status === "fulfilled" ? signalScoresResult.value : null
   ];
 }
 

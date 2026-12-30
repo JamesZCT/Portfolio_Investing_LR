@@ -1872,6 +1872,29 @@ meter {
   min-width: 0;
 }
 
+.signal-record {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.signal-record p {
+  margin: 0;
+  color: #4e5c63;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.signal-record table {
+  min-width: 760px;
+}
+
+.signal-record td small {
+  display: block;
+  margin-top: 2px;
+  color: #6c7b82;
+}
+
 .validation-limitations {
   border-left: 4px solid #b75a45;
   background: #fff4f0;
