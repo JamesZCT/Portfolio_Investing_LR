@@ -95,27 +95,54 @@ The US export now runs the identical monthly price rule on two different candida
 
 Both tracks use the same signal, rebalance frequency, position cap, trend filter, and transaction cost. The difference is therefore a direct estimate of the effect of using the final survivor list in this experiment.
 
-The historical membership source is the MIT-licensed `hanshof/sp500_constituents` dataset pinned to a recorded Git commit. It is community-reconstructed, not official S&P data. Yahoo adjusted-close history is cached outside the repository and the published result reports:
+### Members and their prices
 
-- unique historical and final members
-- removed members retained in the candidate history
-- tickers with any available price history
-- price-eligible observations at rebalance dates
-- the last 24 rebalance dates and the stocks selected using information available then
+The member list is the MIT-licensed `fja05680/sp500`. It has 498 to 507 members on every day since 1996. The export reads its newest version. When that cannot be read or has an impossible number of members, the export uses the commit it was tested with. The list is community-reconstructed, not official S&P data.
 
-This substantially reduces survivor-list bias but does not eliminate it. Yahoo lacks complete history and delisting returns for some removed or renamed securities. A research-grade result requires CRSP permanent identifiers and delisting returns, or another audited point-in-time database.
+A past member needs more than its old ticker. Yahoo keeps a company under its newest ticker only, gives an old ticker to whoever uses it now, and deletes the whole history of a company that disappears. `src/portfolio_agent/sp500_members.py` therefore looks a member up under its ticker of that time and under its later ones, and accepts Yahoo's history only if it covers the stay in the index and moved like the SEC's price of that time. When nothing on Yahoo fits, the price comes from the SEC.
 
-The 2015-08-23 through 2025-08-23 research snapshot produced:
+The SEC's [fails-to-deliver files](https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data) list every security with undelivered shares, day by day, with its closing price of the day before. They stay online after a company is gone. A large company is listed on half to three quarters of all days, and the last price stands in on the others. The files contain no dividends and are not adjusted for splits. Splits are recognised by their size and taken out.
 
-| Identical monthly price rule | CAGR | Sharpe | Max drawdown |
-| --- | ---: | ---: | ---: |
-| SPY benchmark | 15.02% | 0.86 | -33.7% |
-| Final members replayed backward | 11.00% | 0.63 | -34.9% |
-| Historical membership | 5.12% | 0.36 | -38.7% |
+The first run downloads about 290 of these files (under 400 MB) into `~/.cache/portfolio_agent/point_in_time/`, and later runs only add new ones. Without `SEC_USER_AGENT`, or when the SEC does not answer, the test goes on with Yahoo alone and says so.
 
-The measured survivor-list CAGR gap was 5.88 percentage points. Price-history coverage was 78.4% by ticker and 87.0% across rebalance eligibility observations, so the historical-membership return is an incomplete free-data estimate rather than a final performance claim.
+### What the missing stocks changed
 
-An earlier run of the same window found prices for 592 tickers and put the historical-membership return at 4.31%. For this run Yahoo returned prices for 571. The rule did not change in between, so differences of about one point mean little here. The PC keeps the prices it downloaded earlier, so its weekly runs still find 592.
+Until December 2026 the test used another list, which had only 460 members in 2013, and looked prices up by ticker. Yahoo had none for 157 of 727 tickers. The same rule over the same ten years, 2015-08-23 to 2025-08-23, in which SPY made 15.02% a year:
+
+| Members and prices | Members with a price at a rebalance | CAGR, first start day | CAGR, average of 21 start days | Lowest and highest |
+| --- | ---: | ---: | ---: | ---: |
+| Old list, Yahoo by ticker | 87.0% | 5.12% | 6.60% | 0.6% to 11.5% |
+| Full list, Yahoo only | 89.1% | 4.18% | 6.30% | 0.4% to 11.8% |
+| Full list, Yahoo and SEC | 99.5% | 2.86% | 4.86% | -0.7% to 11.2% |
+
+The gaps made the rule look about 1.7 points a year better than it was. Today's members replayed backward stay at 11.0% to 11.2%, because they have complete prices either way.
+
+Two checks say that hardly anything is missing now:
+
+- All members held in equal parts and rebalanced every quarter made 12.08% a year. The fund RSP, which does this with real money, made 11.88% after its fee of 0.20%. With the old list and prices the same sum gave 12.88%, one point too much.
+- For 471 current members the SEC's price equals Yahoo's unadjusted close of the day before on 99.4% of all days.
+
+What is still missing:
+
+- The dividends of the companies that are priced from the SEC, about 8% to 10% of what the rule held.
+- The price of most failed companies after they left the exchange. SVB Financial, for example, keeps its last price of March 9, 2023.
+- Spin-offs of these companies. The files show them as a loss: CSC on 2015-11-30, TEGNA on 2017-06-02 and Wyndham on 2018-06-01.
+
+A research-grade result requires CRSP permanent identifiers and delisting returns, or another audited point-in-time database.
+
+### Current result
+
+The window of the test now ends with the newest change in the list, so it moves on every few weeks. From 2016-12-21 to 2026-12-21:
+
+| Identical monthly price rule | CAGR | Sharpe | Max drawdown | CAGR, average of 21 start days | Lowest and highest |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SPY benchmark | 14.28% | 0.82 | -33.7% | | |
+| Final members replayed backward | 13.19% | 0.68 | -34.0% | 13.34% | 5.2% to 18.9% |
+| Historical membership | 3.80% | 0.29 | -41.1% | 5.48% | -0.3% to 14.3% |
+
+All 699 companies of these ten years have prices, 106 of them from the SEC, and 99.6% of the members could be ranked at a rebalance. Held in equal parts they made 11.57% a year, and RSP made 11.32%.
+
+The rule trades every 21 trading days, and nothing in it says on which day to begin. The first three columns begin on the first day of the window. Begun a few days later, the same rule can end several points higher or lower. That is luck, so the average over all start days is the number to compare. On that average the survivor list makes the rule look 7.9 points a year better than it was, and the rule made 8.8 points a year less than SPY.
 
 ## Filing-date audit
 
@@ -131,17 +158,17 @@ The scores come from the function that the live opportunity map uses, called wit
 - The earnings score has no analyst estimates, because past estimates are not available.
 - Banks, insurers, REITs and companies without recent filings are not judged and stay in the ranking. The live page also leaves the first three to a person. Dropping companies without filings would bring back the survivorship bias, because they are mostly companies that later disappeared.
 
-The minimum scores are the ones the live page already used. None of them was tuned on this test. A company's industry is the one the SEC lists today. Tickers are matched to companies by the SEC's list of today, so a ticker that has since passed to another company is matched to the new one. It usually has no filings in the tested years and is then not judged.
+The minimum scores are the ones the live page already used. None of them was tuned on this test. A company's industry is the one the SEC lists today. Tickers are matched to companies by the SEC's list of today. The companies whose prices come from the SEC's fails-to-deliver files are no longer in that list, so they are not judged either.
 
 Over the same ten years:
 
 | Version | CAGR | Sharpe | Max drawdown | Passed, next month | Failed, next month | Gap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Historical membership, prices only | 5.12% | 0.36 | -38.7% | | | |
-| Filings known that day | 4.02% | 0.31 | -37.6% | 1.04% | 1.09% | -0.05% (t = -0.2) |
-| Filings read too early | 3.69% | 0.29 | -37.9% | 1.11% | 1.07% | 0.03% (t = 0.1) |
+| Historical membership, prices only | 3.80% | 0.29 | -41.1% | | | |
+| Filings known that day | 1.93% | 0.20 | -40.0% | 1.06% | 0.97% | 0.09% (t = 0.3) |
+| Filings read too early | 1.33% | 0.16 | -38.1% | 1.09% | 0.96% | 0.13% (t = 0.4) |
 
-The last three columns compare every stock that the price ranking liked, not only the eight that were bought: 2,559 candidates passed, 6,223 failed and 1,946 could not be judged, over 119 months. They say more than the return of one portfolio of eight stocks.
+The last three columns compare every stock that the price ranking liked, not only the eight that were bought: 2,822 candidates passed, 6,785 failed and 3,000 could not be judged, over 119 months. They say more than the return of one portfolio of eight stocks.
 
 What this shows:
 
@@ -179,16 +206,18 @@ The 2016-06-22 through 2026-06-22 snapshot produced:
 | Strategy | CAGR | Sharpe | Max drawdown | Excess CAGR vs QQQ |
 | --- | ---: | ---: | ---: | ---: |
 | Passive QQQ | 22.19% | 1.01 | -35.12% | 0.00% |
-| Static index core | 15.70% | 0.95 | -28.83% | -6.50% |
-| Dynamic QQQ challenger | 15.47% | 0.94 | -29.76% | -6.72% |
-| RIA-inspired public proxy | 11.45% | 0.80 | -33.72% | -10.74% |
+| Static index core | 15.70% | 0.95 | -28.89% | -6.50% |
+| Dynamic QQQ challenger | 15.43% | 0.94 | -29.84% | -6.77% |
+| RIA-inspired public proxy | 11.51% | 0.81 | -33.72% | -10.68% |
 | QQQ volatility control | 15.69% | 0.94 | -27.12% | -6.51% |
 
-The dynamic challenger did not beat QQQ in this window. It reduced maximum drawdown by about 5.36 percentage points, but captured only about 72% of both QQQ up days and down days. That trade-off explains why risk controls can improve the ride while lagging a long, concentrated technology bull market.
+The dynamic challenger did not beat QQQ in this window. It reduced maximum drawdown by about 5.3 percentage points, but captured only about 72% of both QQQ up days and down days. That trade-off explains why risk controls can improve the ride while lagging a long, concentrated technology bull market.
 
 The RIA-inspired track is not Lance Roberts' or RIA's proprietary Money Flow Buy/Sell model and is not a representation of client performance. Public descriptions of trend, positive-week participation, breadth, and exposure management are converted into a transparent research proxy. The page labels this distinction explicitly.
 
-This comparison still does not eliminate all survivorship bias. The membership history is community-reconstructed, Yahoo does not provide complete delisting returns, and the active sleeve does not yet use point-in-time filing fundamentals. It is a reproducible public-data test, not a forecast that any strategy will outperform QQQ next decade.
+Members that were also in the S&P 500 use the prices of the audit above. Of all members at a rebalance, 1.7% have no price: Yahoo has deleted them, and the S&P 500 list does not cover them. They are mainly Seagen, Ctrip, Splunk, Qurate, Shire and, until 2017, Maxim. Before December 2026 it was 11.6%.
+
+This comparison still does not eliminate all survivorship bias. The membership history is community-reconstructed, a failed company's price after it left the exchange is mostly unknown, and the active sleeve does not yet use point-in-time filing fundamentals. It is a reproducible public-data test, not a forecast that any strategy will outperform QQQ next decade.
 
 ## Independent factor evidence
 
@@ -209,7 +238,7 @@ Momentum beat the market in raw return during this window, but with a lower Shar
 The published validation is deliberately labeled `exploratory_not_production`.
 
 - The optimizer profile tracks still use their configured current candidate lists, so those tracks retain survivorship and selection bias.
-- The historical-membership experiment reduces that bias but still lacks complete delisting returns.
+- The historical-membership experiment reduces that bias, but it does not know what most failed companies were worth after they left the exchange.
 - The filing-date audit covers quality, financial strength and growth. It has no value score, no analyst estimates and no judgement on banks, insurers and REITs.
 - The tests therefore reconstruct the price gates and most filing gates, not the complete current opportunity-map score.
 - Taxes, changing bid-ask spreads, market impact, and intraday execution are not modeled.

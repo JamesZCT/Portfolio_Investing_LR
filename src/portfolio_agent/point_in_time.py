@@ -2,9 +2,8 @@ from __future__ import annotations
 
 from bisect import bisect_right
 from dataclasses import dataclass
-from io import StringIO
 from pathlib import Path
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Collection, Iterable
 from typing import Any
 
 import numpy as np
@@ -18,12 +17,8 @@ from .historical_validation import PriceRanking, rank_by_price_rule, target_from
 from .sec_fundamentals import RESEARCH_MINIMUMS
 
 
-SP500_HISTORY_COMMIT = "a91ef88fad5ace83bed1f3452f451247295bcd18"
-SP500_HISTORY_URL = (
-    "https://raw.githubusercontent.com/hanshof/sp500_constituents/"
-    f"{SP500_HISTORY_COMMIT}/sp_500_historical_components.csv"
-)
-SP500_HISTORY_PROJECT_URL = "https://github.com/hanshof/sp500_constituents"
+# The S&P 500 in equal parts, with a fee of 0.20% a year.
+EQUAL_WEIGHT_FUND = "RSP"
 
 # Keyed by whether the figures are read too early.
 FILING_TRACKS = {
@@ -92,54 +87,6 @@ class HistoricalUniverse:
         return set().union(*selected)
 
 
-def load_sp500_historical_universe(
-    *,
-    cache_dir: str | Path | None = None,
-    source_url: str = SP500_HISTORY_URL,
-    source_commit: str = SP500_HISTORY_COMMIT,
-) -> HistoricalUniverse:
-    cache_root = _cache_root(cache_dir)
-    cache_root.mkdir(parents=True, exist_ok=True)
-    membership_path = cache_root / f"sp500-membership-{source_commit[:12]}.csv"
-
-    if membership_path.exists():
-        text = membership_path.read_text(encoding="utf-8")
-    else:
-        import httpx
-
-        response = httpx.get(source_url, follow_redirects=True, timeout=60)
-        response.raise_for_status()
-        text = response.text
-        membership_path.write_text(text, encoding="utf-8")
-
-    frame = pd.read_csv(StringIO(text), parse_dates=["date"]).sort_values("date")
-    frame = frame.dropna(subset=["date", "tickers"]).drop_duplicates("date", keep="last")
-    if frame.empty:
-        raise RuntimeError("Historical S&P 500 membership source returned no snapshots")
-
-    dates: list[pd.Timestamp] = []
-    members: list[frozenset[str]] = []
-    for row in frame.itertuples(index=False):
-        tickers = frozenset(
-            _yahoo_symbol(item)
-            for item in str(row.tickers).split(",")
-            if str(item).strip()
-        )
-        if not tickers:
-            continue
-        dates.append(pd.Timestamp(row.date).tz_localize(None))
-        members.append(tickers)
-    if not dates:
-        raise RuntimeError("Historical S&P 500 membership source contained no usable symbols")
-
-    return HistoricalUniverse(
-        dates=tuple(dates),
-        members=tuple(members),
-        source_url=source_url,
-        source_commit=source_commit,
-    )
-
-
 def fetch_point_in_time_prices(
     universe: HistoricalUniverse,
     *,
@@ -147,26 +94,51 @@ def fetch_point_in_time_prices(
     benchmark: str = "SPY",
     extra_tickers: Iterable[str] = (),
     cache_dir: str | Path | None = None,
-    cache_key: str = "sp500",
+    cache_key: str,
     batch_size: int = 60,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     end = universe.end_date + pd.Timedelta(days=7)
     start = universe.end_date - pd.DateOffset(years=years + 2)
-    requested = sorted(
+    requested = (
         universe.unique_members(start, universe.end_date)
         | {benchmark}
         | {str(ticker).upper() for ticker in extra_tickers}
     )
-    cache_root = _cache_root(cache_dir)
-    cache_root.mkdir(parents=True, exist_ok=True)
-    price_path = (
-        cache_root / f"{cache_key}-prices-{universe.source_commit[:12]}.csv.gz"
+    prices, downloaded = cached_prices(
+        requested,
+        start=start,
+        end=end,
+        path=cache_root(cache_dir) / f"{cache_key}-prices-{universe.source_commit[:12]}.csv.gz",
+        still_listed=universe.members_as_of(universe.end_date),
+        batch_size=batch_size,
     )
+    any_price = [ticker for ticker in prices if prices[ticker].notna().any()]
+    audit = {
+        "requested_tickers": len(requested),
+        "tickers_with_any_price": len(any_price),
+        "ticker_price_coverage": len(any_price) / len(requested) if requested else 0.0,
+        "downloaded_tickers": downloaded,
+    }
+    return prices, audit
 
-    if price_path.exists():
-        cached = pd.read_csv(price_path, index_col=0, parse_dates=True).sort_index()
-    else:
-        cached = pd.DataFrame()
+
+def cached_prices(
+    tickers: Iterable[str],
+    *,
+    start: pd.Timestamp,
+    end: pd.Timestamp,
+    path: Path,
+    still_listed: Collection[str],
+    batch_size: int = 60,
+) -> tuple[pd.DataFrame, int]:
+    """Adjusted closes between two dates, from the file at `path` or from Yahoo, and how many were downloaded.
+
+    A ticker without prices is remembered as such. So nothing is saved when Yahoo has no prices for many stocks that
+    still trade: then it refused to answer, and the gaps would stay in every later run.
+    """
+    requested = sorted(set(tickers))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cached = pd.read_csv(path, index_col=0, parse_dates=True).sort_index() if path.exists() else pd.DataFrame()
 
     missing = [ticker for ticker in requested if ticker not in cached.columns]
     if missing:
@@ -176,6 +148,9 @@ def fetch_point_in_time_prices(
             end=end,
             batch_size=batch_size,
         )
+        lost = [ticker for ticker in missing if ticker in still_listed and not _has_prices(downloaded, ticker)]
+        if len(lost) > 0.1 * len(still_listed):
+            raise RuntimeError(f"Yahoo returned no prices for {len(lost)} of {len(still_listed)} stocks that still trade")
         if cached.empty:
             cached = downloaded
         else:
@@ -186,19 +161,10 @@ def fetch_point_in_time_prices(
             if ticker not in cached:
                 cached[ticker] = np.nan
         cached = cached.sort_index().sort_index(axis=1)
-        cached.to_csv(price_path, compression="gzip")
+        cached.to_csv(path, compression="gzip")
 
-    prices = cached.reindex(columns=requested).loc[
-        (cached.index >= start) & (cached.index <= end)
-    ]
-    any_price = [ticker for ticker in requested if prices[ticker].notna().any()]
-    audit = {
-        "requested_tickers": len(requested),
-        "tickers_with_any_price": len(any_price),
-        "ticker_price_coverage": len(any_price) / len(requested) if requested else 0.0,
-        "downloaded_tickers": len(missing),
-    }
-    return prices, audit
+    prices = cached.reindex(columns=requested).loc[(cached.index >= start) & (cached.index <= end)]
+    return prices, len(missing)
 
 
 def run_point_in_time_experiment(
@@ -295,6 +261,9 @@ def run_point_in_time_experiment(
             del track["_universe_observations"], track["_covered_observations"]
             track["selection_history"] = track["selection_history"][-12:]
             filing_tracks.append(track)
+    start_days = _start_day_check(
+        config, prices, universe, current_members, rankings, start, end, rebalance_days, costs
+    )
     benchmark_track = _benchmark_track(prices, benchmark, start, end)
     benchmark_cagr = benchmark_track["metrics"]["cagr"]
     for track in (benchmark_track, survivor_track, historical_track, *filing_tracks):
@@ -336,9 +305,11 @@ def run_point_in_time_experiment(
                 - historical_track["metrics"]["sharpe"]
             ),
         },
+        "start_day_check": start_days,
+        "equal_weight_check": _equal_weight_check(prices, universe, start, end),
         "universe_audit": {
-            "membership_source": "hanshof/sp500_constituents",
-            "membership_source_url": SP500_HISTORY_PROJECT_URL,
+            "membership_source": universe.source_url.removeprefix("https://github.com/"),
+            "membership_source_url": universe.source_url,
             "membership_source_commit": universe.source_commit,
             "membership_license": "MIT",
             "membership_is_official": False,
@@ -368,15 +339,16 @@ def run_point_in_time_experiment(
         },
         "limitations_en": [
             "Historical membership is community-reconstructed, not official S&P or CRSP data.",
-            "Yahoo price history is incomplete for some delisted and renamed securities.",
-            "Missing CRSP delisting returns can still make failed holdings look better than reality.",
+            _price_limitation(price_audit, "en"),
+            "The price of a failed company after it left the exchange is often unknown, so failed holdings can still "
+            "look better than they were.",
             "S&P 500 membership is a large-cap liquid proxy, not the full U.S. listed market.",
             FILING_LIMITATION["en" if filing_tracks else "en_missing"],
         ],
         "limitations_zh": [
             "历史成分来自社区重建数据，不是 S&P 或 CRSP 官方数据库。",
-            "Yahoo 对部分退市和更名证券的历史价格并不完整。",
-            "缺少 CRSP 退市收益时，失败持仓仍可能被高估。",
+            _price_limitation(price_audit, "zh"),
+            "倒闭公司离开交易所之后的价格往往查不到，失败持仓仍可能被高估。",
             "S&P 500 只是大型高流动性股票代理，并非全部美国上市股票。",
             FILING_LIMITATION["zh" if filing_tracks else "zh_missing"],
         ],
@@ -397,6 +369,85 @@ def run_point_in_time_experiment(
             },
         }
     return payload
+
+
+def _price_limitation(price_audit: dict[str, Any] | None, language: str) -> str:
+    from_sec = (price_audit or {}).get("tickers_priced_from_sec")
+    if not from_sec:
+        return {
+            "en": "Yahoo price history is incomplete for some delisted and renamed securities.",
+            "zh": "Yahoo 对部分退市和更名证券的历史价格并不完整。",
+        }[language]
+    return {
+        "en": (
+            f"Yahoo has no usable prices for {from_sec} of these companies. Theirs come from the SEC's fails-to-deliver "
+            "files, without dividends and with gaps of some days."
+        ),
+        "zh": f"Yahoo 没有其中 {from_sec} 家公司的可用价格，改用 SEC 的 fails-to-deliver 文件：不含分红，有些日子没有价格。",
+    }[language]
+
+
+def _start_day_check(
+    config: AppConfig,
+    prices: pd.DataFrame,
+    universe: HistoricalUniverse,
+    current_members: frozenset[str],
+    rankings: dict[pd.Timestamp, PriceRanking],
+    start: pd.Timestamp,
+    end: pd.Timestamp,
+    rebalance_days: int,
+    transaction_cost_bps: float,
+) -> dict[str, Any]:
+    """The same two tracks, begun on each day of the first month.
+
+    Nothing in the rule says on which day of the month to trade, so the spread between these runs is luck.
+    """
+    result: dict[str, Any] = {"start_days": rebalance_days}
+    for name, fixed_members, known in (("historical", None, dict(rankings)), ("survivor", current_members, {})):
+        returns = [
+            _simulate_rule_track(
+                config=config,
+                prices=prices,
+                start=start,
+                end=end,
+                rebalance_days=rebalance_days,
+                transaction_cost_bps=transaction_cost_bps,
+                universe=universe,
+                fixed_members=fixed_members,
+                rankings=known,
+                first_rebalance=day,
+            )["metrics"]["cagr"]
+            for day in range(rebalance_days)
+        ]
+        result[name] = {"mean_cagr": float(np.mean(returns)), "lowest_cagr": min(returns), "highest_cagr": max(returns)}
+    return result
+
+
+def _equal_weight_check(
+    prices: pd.DataFrame, universe: HistoricalUniverse, start: pd.Timestamp, end: pd.Timestamp
+) -> dict[str, Any] | None:
+    """All members in equal parts, next to the fund that does the same with real money.
+
+    A gap much larger than the fund's fee means that members or prices are missing or wrong.
+    """
+    if EQUAL_WEIGHT_FUND not in prices:
+        return None
+    days = prices.index[(prices.index >= start) & (prices.index <= end)]
+    # The fund trades on the third Friday of March, June, September and December.
+    fridays = [day for day in pd.date_range(start, end, freq="WOM-3FRI") if day.month % 3 == 0]
+    trades = [days[0], *(days[days <= day][-1] for day in fridays if day > days[0]), days[-1]]
+    value = 1.0
+    for day, next_day in zip(trades, trades[1:]):
+        names = [name for name in universe.members_as_of(day) if name in prices and pd.notna(prices.at[day, name])]
+        held = prices.loc[day:next_day, names].ffill()
+        value *= float((held.iloc[-1] / held.iloc[0]).mean())
+    fund = prices.loc[days, EQUAL_WEIGHT_FUND].dropna()
+    years = max(1, len(days) - 1) / 252.0
+    return {
+        "members_cagr": value ** (1 / years) - 1,
+        "fund": EQUAL_WEIGHT_FUND,
+        "fund_cagr": float(fund.iloc[-1] / fund.iloc[0]) ** (1 / years) - 1 if len(fund) else None,
+    }
 
 
 def _filing_evidence(
@@ -450,13 +501,14 @@ def _simulate_rule_track(
     transaction_cost_bps: float,
     universe: HistoricalUniverse,
     fixed_members: frozenset[str] | None,
-    track_id: str,
-    name_en: str,
-    name_zh: str,
-    description_en: str,
-    description_zh: str,
+    track_id: str = "",
+    name_en: str = "",
+    name_zh: str = "",
+    description_en: str = "",
+    description_zh: str = "",
     rankings: dict[pd.Timestamp, PriceRanking] | None = None,
     accept: Callable[[str, pd.Timestamp], bool] | None = None,
+    first_rebalance: int = 0,
 ) -> dict[str, Any]:
     rankings = {} if rankings is None else rankings
     evaluation = prices.loc[(prices.index >= start) & (prices.index <= end)]
@@ -484,7 +536,7 @@ def _simulate_rule_track(
         weights = drift_weights(weights, day_returns.fillna(0.0), portfolio_return)
 
         members = fixed_members or universe.members_as_of(dt)
-        should_rebalance = offset % rebalance_days == 0
+        should_rebalance = offset >= first_rebalance and (offset - first_rebalance) % rebalance_days == 0
         if should_rebalance and members:
             if dt not in rankings:
                 rankings[dt] = rank_by_price_rule(config, prices.loc[:dt], assets=members)
@@ -598,6 +650,10 @@ def _download_adjusted_close(
     return pd.concat(frames, axis=1).sort_index()
 
 
+def _has_prices(frame: pd.DataFrame, ticker: str) -> bool:
+    return ticker in frame and bool(frame[ticker].notna().any())
+
+
 def _extract_close(frame: pd.DataFrame, tickers: list[str]) -> pd.DataFrame:
     if frame.empty:
         return pd.DataFrame()
@@ -611,13 +667,13 @@ def _extract_close(frame: pd.DataFrame, tickers: list[str]) -> pd.DataFrame:
     return pd.DataFrame()
 
 
-def _cache_root(value: str | Path | None) -> Path:
+def cache_root(value: str | Path | None) -> Path:
     if value is not None:
         return Path(value).expanduser()
     return Path.home() / ".cache" / "portfolio_agent" / "point_in_time"
 
 
-def _yahoo_symbol(value: str) -> str:
+def yahoo_symbol(value: str) -> str:
     return value.strip().upper().replace(".", "-")
 
 

@@ -63,6 +63,7 @@ import {
   IS_STATIC_DATA_MODE
 } from "./api";
 import { ArchitectureExplorer } from "./ArchitectureExplorer";
+import { DataCheckPanel } from "./DataCheckPanel";
 import { FilingDatePanel } from "./FilingDatePanel";
 import { MarketTimingPanel } from "./MarketTimingPanel";
 import { SignalRecordPanel } from "./SignalRecordPanel";
@@ -1656,7 +1657,11 @@ function PointInTimeBiasPanel({
             {tr("Removed members retained", "保留已移除成员")} <strong>{audit.removed_members_included}</strong>
           </span>
           <span>
-            {tr("Price-history coverage", "历史价格覆盖")} <strong>{percent(audit.ticker_price_coverage ?? 0)}</strong>
+            {tr("Members with prices", "有价格的成员")}
+            {audit.tickers_priced_from_sec
+              ? tr(`, ${audit.tickers_priced_from_sec} of them from SEC files`, `，其中 ${audit.tickers_priced_from_sec} 家来自 SEC 文件`)
+              : ""}{" "}
+            <strong>{percent(audit.ticker_price_coverage ?? 0)}</strong>
           </span>
           <span>
             {tr("Rebalance eligibility coverage", "调仓可评分覆盖")} <strong>{percent(audit.rebalance_price_coverage)}</strong>
@@ -1692,6 +1697,8 @@ function PointInTimeBiasPanel({
           </tbody>
         </table>
       </div>
+
+      <DataCheckPanel experiment={experiment} language={language} />
 
       <FilingDatePanel experiment={experiment} language={language} />
 

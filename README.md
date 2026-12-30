@@ -85,6 +85,8 @@ It combines:
 - applies the new target starting on the following trading day
 - includes configured transaction costs and compares every track with the market benchmark
 - compares today's S&P 500 membership replayed backward with historical point-in-time membership under the identical rule
+- takes the prices of former members that Yahoo no longer has from the SEC's fails-to-deliver files, and checks the whole set against the equal-weight fund RSP
+- shows how far the result depends on the day of the month on which the rule starts
 - publishes membership, removed-ticker, price-coverage, rebalance-selection, and remaining-bias audits
 - adds independent Ken French/CRSP market and momentum evidence
 - reads SEC filings only from the day after they were filed, and compares that with reading them too early on purpose

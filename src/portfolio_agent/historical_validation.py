@@ -319,45 +319,33 @@ def rank_by_price_rule(
     *,
     assets: set[str] | frozenset[str] | list[str] | tuple[str, ...],
 ) -> PriceRanking:
-    latest_history_date = pd.Timestamp(history.index.max())
-    eligible_assets = [
-        ticker
-        for ticker in sorted(assets)
-        if ticker != config.universe.benchmark
-        and ticker in history
-        and history[ticker].notna().sum() >= 253
-    ]
-    rows = []
-    for ticker in eligible_assets:
-        close = history[ticker].dropna().tail(253)
-        if len(close) < 253:
-            continue
-        if pd.Timestamp(close.index[-1]) < latest_history_date - pd.Timedelta(days=10):
-            continue
-        latest = float(close.iloc[-1])
-        ma50 = float(close.tail(50).mean())
-        ma200 = float(close.tail(200).mean())
-        high = float(close.max())
-        low = float(close.min())
-        rows.append(
-            {
-                "ticker": ticker,
-                "return_1y": latest / float(close.iloc[0]) - 1.0,
-                "distance_ma50": latest / ma50 - 1.0,
-                "distance_ma200": latest / ma200 - 1.0,
-                "range_position": (latest - low) / (high - low) if high > low else 0.5,
-                "inverse_range_width": -(high / low - 1.0) if low > 0 else -10.0,
-                "gate": (
-                    latest > ma50
-                    and latest > ma200
-                    and ma50 > ma200
-                    and latest <= ma50 * 1.20
-                ),
-            }
-        )
+    names = [ticker for ticker in sorted(assets) if ticker != config.universe.benchmark and ticker in history]
+    first_recent_row = history.index.searchsorted(pd.Timestamp(history.index.max()) - pd.Timedelta(days=10))
+    eligible, rows = [], []
+    for ticker, column in zip(names, history[names].to_numpy(dtype=float).T):
+        known = np.flatnonzero(~np.isnan(column))
+        if len(known) >= 253 and known[-1] >= first_recent_row:
+            eligible.append(ticker)
+            rows.append(column[known[-253:]])
     if not rows:
         return PriceRanking(pd.DataFrame(), 0, False)
-    screen = pd.DataFrame(rows).set_index("ticker")
+
+    close = np.array(rows)
+    latest = close[:, -1]
+    ma50, ma200 = close[:, -50:].mean(axis=1), close[:, -200:].mean(axis=1)
+    high, low = close.max(axis=1), close.min(axis=1)
+    moved, positive = high > low, low > 0
+    screen = pd.DataFrame(
+        {
+            "return_1y": latest / close[:, 0] - 1.0,
+            "distance_ma50": latest / ma50 - 1.0,
+            "distance_ma200": latest / ma200 - 1.0,
+            "range_position": np.divide(latest - low, high - low, out=np.full(len(close), 0.5), where=moved),
+            "inverse_range_width": 1.0 - np.divide(high, low, out=np.full(len(close), 11.0), where=positive),
+            "gate": (latest > ma50) & (latest > ma200) & (ma50 > ma200) & (latest <= ma50 * 1.20),
+        },
+        index=pd.Index(eligible, name="ticker"),
+    )
     score = (
         0.30 * screen["return_1y"].rank(pct=True)
         + 0.20 * screen["distance_ma50"].rank(pct=True)

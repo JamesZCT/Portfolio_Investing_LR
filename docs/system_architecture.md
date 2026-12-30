@@ -47,7 +47,8 @@ The arrow from AI to portfolio rules is constrained. The transparent ML risk mod
 | Optimizer | `src/portfolio_agent/optimization.py` | Long-only constrained defensive, balanced, and aggressive research allocations. |
 | Backtest | `src/portfolio_agent/backtest.py` | Transaction-cost-aware portfolio simulation. |
 | Historical validation | `src/portfolio_agent/historical_validation.py` | Next-day-effective walk-forward testing and integrity disclosures. |
-| Membership controls | `src/portfolio_agent/point_in_time.py` | Reconstructs historical constituent membership to reduce survivor-list bias. |
+| Membership controls | `src/portfolio_agent/point_in_time.py` | Runs the same rule on the members of each past day and on today's members, to measure survivor-list bias. |
+| Past members and prices | `src/portfolio_agent/sp500_members.py`, `src/portfolio_agent/sec_prices.py` | Follows each S&P 500 member through ticker changes and finds its prices on Yahoo or, for companies Yahoo has deleted, in the SEC's files. |
 | Filing dates | `src/portfolio_agent/filing_history.py` | Scores a company from the SEC filings that were known on a past date, and measures what reading them too early would change. |
 | QQQ comparison | `src/portfolio_agent/strategy_comparison.py` | Tests passive QQQ, dynamic allocation, RIA-inspired public proxy, and volatility control. |
 
