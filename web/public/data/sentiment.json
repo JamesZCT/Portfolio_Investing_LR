@@ -1,35 +1,9 @@
 {
   "articles": [
     {
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5wRFlpMDN5Q0ZJX250ODVUa3hIV0ZMTzNPMU1neGFVMXJrNG5WWVZ2ejBIN2I0cXBmbmpRTjhtc2JNQ18xNmxDbXkyRlk3VGRLbDk4MW0wdlVQcG9zazhCbFNTeUp1RFJPckZYcWE5NW1FSm52a2Zr0gF8QVVfeXFMTVpIREVQYXhDYlBYeU52dEZER2x2c0VvYjU4SkZnUDhUYVhrWVZmaHJDYUU4cmF6UWd4dVRSR0U5VHhNNmhLZXVuN0N0RkZydHpqb0xsSDJpa1MwMjF3UnkzenRmLWt3T01USlpIUkdIQTJieEJjMTlvcmdoVg?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-31T10:58:43+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "CNBC",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "MARKET",
-      "title": "Dow drops nearly 500 points as tech weakness drags market to a third losing day - CNBC"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNRWJGS1BLWFlqemdsX2ZsTXFncW91MURmcGFUNXctaURvdjVEdnlqUXdrRVA1eVh4OUZhNTVQT29MYXNPZlFULU5VcEJxRnNSVVBEWDV3d3FiVEFxOW5ibGl3V3RWU25XazUyMFdYc3NyVklJUDlpSE8xOS1uVk83aE4yWXRkVkdZa2dvNFBfaWk1UEZ6TWtNM2hR?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-28T22:14:11+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Investopedia",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "MARKET",
-      "title": "Markets News, Dec. 28, 2026: Major Indexes Fall to Start Holiday-Shortened Week After U.S. Launches Strikes Against Cuba - Investopedia"
-    },
-    {
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8wVEFBeTRRTjBtc0dGbE41VVBQM1JGUWFNTGVScmNyQ3hnTlZPclA5TmpGSzVCQi1Ub0JQMldCZEVuMVBMUkh1WjA2UUpTNDhYRGxxYjVDWXZ1Z0VBVjdTSk5pbmpzRVpDelFOdlJwQ0x4cjF3VkdF0gF8QVVfeXFMT0c5ajZKYWhLR2NZN0xvaG9uZ1V3ZnBrdkhDOTFLaWp5UDU4STdzcmJTcDJvbXM4M2hkT2Z2TUFFUVlYS1ZhNUtJTVBwRldXN2VndlNhNTBMTmhySXVRWExDVGREVmpBR1hQWjZuWFVQUFZjRExMYkFpUHh4dw?oc=5",
       "matched_terms": [],
-      "published": "2026-12-31T13:07:54+00:00",
+      "published": "2026-12-31T21:26:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "CNBC",
@@ -37,53 +11,25 @@
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "Stock futures fall as traders limp into final trading day of 2026: Live updates - CNBC"
+      "title": "Stocks end 2026 on 4-day losing streak, cutting S&P 500's gain for the year to 6%: Live updates - CNBC"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOSkVMX0E3cEVxbnpkc0wtQlFYR1Q5N2pFVldOOElQSXliT3JMNHdsUTRjbmRzSGdvcjFkcE44Q2xraU1HRTg0c1NhZ0o3NTVsdmQ1RlhaX2VVbkM4dTdNSklRS3FQN2VSNnNiOTdoTDRWYkc5ajFDTGdJZWRNU2txcjNfcklnbmJ5MXNKdU81TDZBMVVwRmZvRXZfNkdKSWRwTWtXS21QSGs1dGxQVU1Pek9sQmk2RFJ6bUkyYnVCM0E2eEk1MW8tR2Z3TW9EZ09h?oc=5",
-      "matched_terms": [
-        "ai"
-      ],
-      "published": "2026-12-29T19:00:00+00:00",
-      "sentiment_label": "positive",
-      "sentiment_score": 0.16,
-      "source": "Yahoo Finance",
-      "themes": [
-        "AI / semiconductors"
-      ],
-      "ticker": "MARKET",
-      "title": "The AI trade has swallowed the stock market. Investors are barely noticing \u2014 yet. - Yahoo Finance"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTW40eXcxOEdQU3k3dnU0TUYwTWhxeW9VU25WdS1xTGx6RzBhNE5BNWM0cnNUNjVnRG1iSjh2Qy1SWE1ld0NGNTFhSjRkRFprYXdLYUJxRzNibGo0MVBKZHJPMjQ1UkJPdVZ5OHFfdWVDUFdRQWMyVkh3RUpiNlhuTW56MEZrMzBwazV4R3JUbmhGU1RVN2ZlVWRJR2hQcklVa0xURWU3bzNFYTdvdkI5Tnl4WHZaeTdHMnE5d3BR?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUnM3Y2M4cGZmVGRMXzdaUUNHNktqRGoxazVmTGUtS0FMOGhqeGlRSG1pNUw1NnVkZEJmZklHV2N3bTdQUmZfaUJmRmtVTHZNVDM4UlZaOFRQcU4ydU1OQ01LZ3JiSlFDZ1UyNVVWR0dudzlzYnhoMGN4aUxCRU43eVZRVXVrckxnaEk5dEZQcUhENWpPejJNeVBSYU96M3hQMzYwdGJSSzBMckV3YnU3VVZn?oc=5",
       "matched_terms": [],
-      "published": "2026-12-28T21:05:53+00:00",
+      "published": "2026-12-30T21:04:12+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "Yahoo Finance",
       "themes": [
-        "AI / semiconductors"
+        "rates / inflation"
       ],
       "ticker": "MARKET",
-      "title": "Stock market today: Dow, S&P 500, Nasdaq slip, pressured by chip curb concerns and US attack on Cuba - Yahoo Finance"
+      "title": "Stock market today: Dow, S&P 500, Nasdaq fall as Fed minutes bolster chances of multiple 2027 rate hikes - Yahoo Finance"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPTy1oNF80cWp0bWU5OVYzb0h1R2lPOUlfMkdNU1Y5Z0laNFhYcTdKemtGUjd1MlZFbHNYaU80dndNM19WVHROZFpHRWFQY0ExcGEwa0JwU0pQOWtkMEVLajFTbDJhbmRlRzY1ZzNud2ttS1hHenk0T3k5M2V2TW95cjdTREkydVp0RzNaRTdJMlNTZERMYmFuNmQybmZ5SEtFQWpONHpVaVhPQ21ZWVd3TDNKX3EwZEo2NE5aRDNmLXNsUndGcmkzcXdyNTNoRUZHb2wyX1FQWUxRNkprdllBOW9jd2k?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOOFFncjJ5U2JfaGlOaFYtcGhXZzNfRmdWWHVacm9WMU9mVVo3eXA1SW1sNHd1NWo3c0prRnlGN3NmbS10YTJ1c1J3cThzMG9MOHhpUWpXM3RxVnVCemxZQWhDNm9FVGF4NDRUUmVhTTdYUVhMaXROVjlvZWJxM0RaUU5KVjZ3UHo0VmJ4T2Nhb3ZiSUxlRUJqN2JvZFlIM0stNE9jWmE5TjExS3pYRmNGOC1JUlVtb0NtQk15RkQ2NXdESlUtNXZqcWdQcGR6cFNXX3E5dVdzcXBMeGl0bTZGQQ?oc=5",
       "matched_terms": [],
-      "published": "2026-12-30T20:39:22+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Yahoo Finance",
-      "themes": [
-        "macro risk"
-      ],
-      "ticker": "MARKET",
-      "title": "US enacts first law regulating prediction market bets, banning contracts tied to war, terrorism - Yahoo Finance"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdVktbll0R3JKOC1jVnVJelUwTDRHR3ctRlpDMHc3QlBmcWJweWUwZWRwOHd5emdKak5VeTNaUTR5Um9uU0VmeDJmcDU1QWtJd3VMemdGT2FPMm1fZFJTNGU3RnpJSk9Yb0tUV255SFpaYjhrckl5T1UwMF9WY2hHVVBwVDlDd2NTZkxmeEZvWkRkWnJSbVcyUTZnSTA5SGNidFAtcDB4Z3l0VldtRjdKblJzckxMb3BncFVNMWRXbno1QmZlbzNlM3Vhbm5VZGNX?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-27T08:00:00+00:00",
+      "published": "2026-12-31T21:11:27+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "Yahoo Finance",
@@ -91,12 +37,77 @@
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "Is the stock market open on New Year's Eve and New Year's Day? - Yahoo Finance"
+      "title": "Stock market today: Dow, S&P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump - Yahoo Finance"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQ0l4d1FlNmV4VEpvOUFrRWRtNHg5ekF2OUlpWFZSU3BuVzJjUXVlYUw5VGljcnhYRWctd0pZdnpIRm5xbDNnaDA5UjBXQVdUNXFiTFBBRk9WTGZ4YVJEZ3NhNVpNQ0N4cC1CdnV0LTAtN2tzT05Ob05VeUwyb0pFTlBfdzBNRHF1M0t3QjdxYWxzNm1kcmRqRS1R?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRXFzWmVwRVotTUdaVDM0S1lveWVjZ1VWT1JsMmI3RWJxNDNnck85OG5ETWFjSHhFWGJOWTdvazd3eUQ5cVQyTG1mTEZHM3JqU0FlWnBGbEZmVnoxN1Utd1g1Q2hoQ1FPamNycndfb1ppV1p1RDhHeVpXeTBtb2o2eDNIOFhfYWRGUjV3S0JES1ZmNjlzZFprbi11RmtSNUZDVHBlaHZ4SlA4TFRkRENmVURFY3Nfb2JaQnNjOXBqczdYWXFNR1A1Q1Nlbw?oc=5",
       "matched_terms": [],
-      "published": "2026-12-28T10:00:56+00:00",
+      "published": "2026-12-31T20:09:00+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "WSJ",
+      "themes": [
+        "rates / inflation"
+      ],
+      "ticker": "MARKET",
+      "title": "Stocks Fall as Oil, Treasury Yields Jump on Prospect of Attack on Iran - WSJ"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUDNnbVVFVnhCdHNocG51b1JmMnpLM2h2NVlwSzRBOC1pWTBSck1XV0pfSXVPZFFGUXVPUVFvUDR6Z0R4M056OUQxNVV5d1pTT2ZCdHIzdTNCVUxjaWJDaHBCb1hlbFhYamltRTdrTlN4ZUlVemNPZ3ptalBBbGo2dThDd191eUVqWFFZN3VEcFMtcEwwdWFlQ0xzc2JMZl9jRWx4Ti10dHVsTzVjd3BZaUNRS2pia0x5?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-31T21:37:00+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "MarketWatch",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Stock Market on Dec. 31, 2026: Dow, S&P 500 and Nasdaq end lower in the final session of 2026 as investors fret over jumps in oil prices and bond yields \u2014 live updates - MarketWatch"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPMjltU1p6N2p1NUxiOTN5a1hjVGJFNXNDcl9QRF9fa0E5RDRZOHBlaHNQLW04ZzVyUDZaM0ZOeDJDQ2xyc3hWR3BHQWo0Q3U4TGs3MVpwaFo0UHhidk8teGhEUmpkaUhpR3dIVmlUdjJ4azVQT1owOGdSR0l4bWk4c1JrcmZuODN4N3h2UVJfYlFnRkZzZnkxeWFPLTNkbDBXcjZqakpNR0RxOEFzTnBBTnJpbVVITEJ3N2ZMS1dhazh1b1NhVThRN0Y0MmJoRFVmZGcwZjhjQUxLZk90NjhaVDBwMW9XTXllR0FzMFJsRE1yTzN6SUhNcTVHeWZ2V2l5Rjc4Q3gtVEUyQQ?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-31T08:50:02+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "The Motley Fool",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Donald Trump Is About to Enter the Third Year of His Second Term. Here's What 76 Years of Stock Market History Suggests Will Happen Next. - The Motley Fool"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQOE9IWndVc2x0b3hXbFduM1pWLThZcXFnWlM1Yk1vTkFPSTdNTVJoT01qMlZ5aUw0OEJKYmFCdUVndVdYLXE1SXBlTklqOFBweWFoTE1yN0pYVUFQV0p4dU0wUVc4OVQ0MXhtbTBSLU1nZ05oSWNhd2pxZ2t5LWZ2MEZ5MWZWc205VzFWYWY2NFNqZUo0RE5WR2FOWWdIZw?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-31T13:18:48+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Seeking Alpha",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Is the stock market open on New Year's Eve and New Year's Day? (VOO) - Seeking Alpha"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOY2tJa2NFT095ZVR1VHJJM3RpRmtrWlBKMnYyWUp1amtYMUcxdVNDV3R6aHJiaWhfaWYwSjhiMmczX3gycUpnSWZqSldLN3NHVlJGOVB3WXp6dnEtNFlzLTZsdTdXT1JITmNIamJwMGRXT1dTVWJneGw1V2Zxb2JSalZtUUtXQU01NUhFd0tkRlA4N1pzOTlwTXhKM0lCVTZyUVVxZjRka1J2RF9TUWhSSl9EYjR2RWhjTVpxSHJSdHFCWENveVQw?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-31T05:01:00+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Barron's",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Is the Stock Market Open Today? Here Are the Trading Hours for New Year\u2019s Eve and New Year\u2019s Day. - Barron's"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQXZPRXU1LUdqX0s3ZE5fWUlwZ0I5SEJtVGVxLV9RRjYzcEhWZkp5VGZreXJ6My1xa0xZaWRBRXZtM0ZPTTRTZmh2WTBVbHBmb00xQ3JkclBQZTRZZlBrNU9fUUl1cVJyZjk1N1B3N05NTHdSbFZpN3VBMEFKaFlmVTRrOUFhQm1TN3hzVmJmeHNxaDRRRWF5dm9nbkRNRW5XT2FUV09DNzZvQ2N2VGFCaHY1QmltRjh6VU5ucFVEclRoR2VFMl9J?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-31T15:45:27+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "Yahoo Finance",
@@ -104,7 +115,7 @@
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "Analysis-US stock bull market under pressure as 2027 kicks off - Yahoo Finance"
+      "title": "Wall Street sees S&P 500 rising in 2027 \u2014 but it's split on how high it can go - Yahoo Finance"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVVpuOGR6V3BsUmlOOUFVaVpjMGFtd0V6aE1lbVFRN213WVBRUFpjUDYzdUkyeDMzcEFmczdqLUE5QU1VUnVlZDZKeHF6MGM4R05DVEhwZnk2aGZpck9BNzltZzJXcWYxcGF4SlU2NWF1Nkg5NWE0X3ZnTVlEX0lSNWZEMXBPUTVGcWQySll0Sk45UzRVVjB5clJ0bw?oc=5",
@@ -140,6 +151,21 @@
       "title": "2027 S&P 500 Market Outlook: Earnings Growth May Not Be Enough (SPX) - Seeking Alpha"
     },
     {
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUTZWcnlOelBRQnEyYmNYZzZHaFEzYXRIYWlmb0VJajhlMXJTQjQxanRwZHdPc3h1djVidjdzR0txSDk5dDJCZV9VOFBzbUswYWtMcUZERXYxNnQ5TGFyRF9BczV0ck1maUJsYmRCd3E1eGsyX3FXUGJ3TmpTelM4ZlVEX1Z4VEtXVWlrcS1TY3JQcndLU00wcERVdnNMTWpLNHNxZkxHbU8yNV9hOXhxYXdkaXl6SjJ5Nlhfc0M4OE9TWDQ?oc=5",
+      "matched_terms": [
+        "selloff"
+      ],
+      "published": "2026-12-31T21:05:07+00:00",
+      "sentiment_label": "negative",
+      "sentiment_score": -0.36,
+      "source": "FXEmpire",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Nasdaq 100 and S&P500: Futures Break Support as Stock Market Selloff Deepens - FXEmpire"
+    },
+    {
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVzVIY2VFOGlvR29YLS1CTVRMMjhWNEFZS0dmQmU2OWZidGZEcTB3TDVLdUdJZUZnYnpRSE5sX01QRlVZWmM2SGoxMXBEZDd4VGhyeVJZYTF1bER0TmpBNnpLSzhHUUxCbFhqU05HWFdBWkdQV2pBa0lfTzN6aUR2RFkxbnFycGpORFh2RkNZZEc0elZJeWd5X3VkQkhfTzBMQndmUl9lLWlmOWF2?oc=5",
       "matched_terms": [
         "ai"
@@ -155,32 +181,6 @@
       "title": "Equities end lower as AI worries, rising yields stir caution - Reuters"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xWEJSUmxNNlg4ZmpIdzM0eUZFVzNWbDJHOU5RQkU4cnR0VkI4TkFZaWZUMGU4a3hDNXJnZ2pMTUpSWHB2RHJSLTNyR25sVzJnLUJVX1V6cTF3aFQzWmJvX3lXcXljZWNvV3NLdA?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-28T08:00:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "CME Group",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "MARKET",
-      "title": "E-mini S&P 500 Futures - CME Group"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOd0s2Q1ZHMmFRVmNaZGdEMld4QnhMUElSZ0pDT0xSZ1lhMlZlTzFRbFVpOE5vN2VuSm5PbWFabmE1dnU4dGxMb1N3andZNTJWZU1ycnd1WkM0SVBCOVNPMjBQd0p6azRQRTFXZ0xycC0zNkNHX2haOHBXZGFBUGladXdKSVNtbF9HaGZ1bWhpakJvMXhrLWdqQUoxdUREbTIyZlNabDUtRklvd2xRWW1EY2QxQQ?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-31T03:14:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "FXEmpire",
-      "themes": [
-        "rates / inflation"
-      ],
-      "ticker": "MARKET",
-      "title": "Dow Jones and S&P 500: Tech Selling Deepens Ahead of Fed Minutes - FXEmpire"
-    },
-    {
       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWnRwc2NwUkF6X1ZBTGZHVlI4a0djb05fcFF3am5MSkhhVDZzbXZpdk5CTzlnU3ctUXlMX2FPUHJoN2x6Y2wyRFRuYjZWS0F6STFiUk5NdExLQUFZVzY1Unc2RENnQVFxMFIyeS1QZ09oeDE5Y3BYWlA1TUctUVBxcEpXSi1hMTdMazRKQXFNOHJDcXhjbjNlSkktcDdTNWxXaTVMTGZFM280SjVXeVVyTlA5MHVQRE5N?oc=5",
       "matched_terms": [],
       "published": "2026-12-24T17:39:00+00:00",
@@ -194,37 +194,38 @@
       "title": "Stock Market Outlook For 2027\u2014What Investors Can Expect In The First 6 Months - Forbes"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPRmdjYzNQM3lMTFozZFFVaU1xbUJzNWhTMzJZSEhNeU4zLVBhSmhzMEE1Mkhrb2Y5ZkVFVTJDb3RsRU1raVlfOGVRcFpkWGp5RkhjdHZUZ1gycFdkNXNxdk5rNU40dzZxWXlURmFfYzhoa0RFS2NGUnM5T0hqZFlWYkNHU1dackxNR1pmNWdrQzNLZkJOM1BZc1pjRnB1cWExbmUwYUxLckhRNThiVTNqLXp5SmtCSzBiZmlRdjdKR1BWbW52U0JnUGstY2ROQndEby1z?oc=5",
-      "matched_terms": [
-        "rally"
-      ],
-      "published": "2026-12-31T11:07:37+00:00",
-      "sentiment_label": "positive",
-      "sentiment_score": 0.32,
-      "source": "TradingView",
-      "themes": [
-        "AI / semiconductors"
-      ],
-      "ticker": "NVDA",
-      "title": "Evercore Sees S&P 500 Surging 18% to 8,800 in 2027 -- Nvidia Could Lead the Rally - TradingView"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOXzBIVlM3cENQQkdQdmdsSjhoSHFMUnpQaWhPdHlqSDlhdHNTeVBPQ3AwejViRC1veklyRC1ILUFvT1p2bEZ1UXhib3RkcnVxaDVNYlg3X09PMk1zbzFtZ3ZUeWwxWFFMUXFvSFhpME5VQUljSU40MDVFaWN1UW8tUUFQQlVTcDVHellxb2pPeEtqd3AwMmd3d0F5ODdTZw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQVzBTWm5NVThuM3pFQmRuUHhoaFRiOTBVQmt2RUJYNVpQVmsxM0UwQ29kM1oxM1FabHJkWWRqN2V3Z1kwR3NZbXU1bmpCa3NPdzZZUTRJZnh2emRmX0M0d0RTOXV1OFVsd1RVRG54TnJqSW1McEEwdnlfZEdRS2hjUkwyWjVtemp5STFhbHk3amtOQXBRRVE?oc=5",
       "matched_terms": [],
-      "published": "2026-12-30T18:25:32+00:00",
+      "published": "2026-12-28T22:50:26+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
-      "source": "Forex.com",
+      "source": "Seeking Alpha",
       "themes": [
         "general market"
       ],
       "ticker": "MARKET",
-      "title": "S&P 500 Analysis: Is Caution Returning to Markets? - Forex.com"
+      "title": "2027 Market Outlook - I'm Betting On Value Over The S&P 500 (NYSEARCA:VTV) - Seeking Alpha"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMWRQeUNTdVNIUXBRWHU3WXpaYmR6bS1OaVUxRGMwU01zWkVvMC1waW55VkVxOVRBaU9KUXZuM25RekYxRDFFdVVvNndFc091YVppU1hITkstejVsT1lWNFhVUjdHN2daaU45MV9yTE11Y05LYkxTRWMwT2V6NWk2X3BxOWVkbWNUTnNYQTJTcjhUQm5UeEJnNHJaWWxERlJKRUtHWXhjYnM0ZDNiQ19UQ2tmZ2ZmNk1YZXoteA?oc=5",
+      "matched_terms": [
+        "rally",
+        "selloff"
+      ],
+      "published": "2026-12-31T18:41:52+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": -0.039999999999999994,
+      "source": "FXEmpire",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Dow Jones and S&P500: Oil Rally Adds Pressure to Year-End Stock Selloff - FXEmpire"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaEVOMlNKclRQcGxOSU1fTkhrQmRvc2FiQ2FiQ2c1TTNUUy1JcUR5QndOMHZhSFFjQ2JUNXFJMUhRQjdSVG50WjJySFVQcy1sUzZXRTU1NUJqQ0ZXazhSN0p1NXRTLV9VS2ZiLXBEMTdUbF90cTlXWEFfc0RXaXFBdGJIX2FqZ3BUcFc1emlKd0E1MEtVbnpaVTZpTEJqR1d1clZWaXBIUmZhNGJDS2N3QUJxMFg4SmNlWnBTSnpkOHY?oc=5",
       "matched_terms": [],
-      "published": "2026-12-30T22:04:56+00:00",
+      "published": "2026-12-28T01:28:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "Reuters",
@@ -232,7 +233,33 @@
         "rates / inflation"
       ],
       "ticker": "MARKET",
-      "title": "World shares stay down after hawkish Fed minutes, oil drops - Reuters"
+      "title": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year - Reuters"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMHRtd3RJbEJWdmRnOVQ0UkhtRGpZU0hXMjF4VnpZZHR6WkxGZkE1MFIxU1NXb1VXNEZMUDlWUmxqczhwaFZKRkN3U29PbDM5ZXBPRWVZN3dJYkNuVC03TkNJTjdrMUg2N294N3V6WFpsTGFtc0xmX3FSTVZ1UXpiRjAxeVZucTdQQnpMSGx3bWlHRUVxb3V3ZmN3Q3dZUWhQWkFtUmUwQQ?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-30T16:12:04+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Euronext Markets: Real-time Stock Market Data | live",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "MARKET",
+      "title": "Global, Wall Street shares slip ahead of Federal Reserve minutes - Euronext Markets: Real-time Stock Market Data | live"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSTliRlcyekN2dGJiYmJnb2xzY2N0ZFN4VnhtNG5teHlPcHdGY0x2SllSbGpBT1Q2Q3NGMkRDd1VKbnc3QmRDbjBYcGxIVUFsVnM2ck1UczFTbmpVQXk0WGFBSE1NY1BobFVTWC05WXRvb28tM2F4X2lRUjhkVHF6ajlhSjBadElhWXlWdU91UF91RXZha29UNk9MU3Q?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-30T01:31:29+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Yahoo Finance",
+      "themes": [
+        "rates / inflation"
+      ],
+      "ticker": "MARKET",
+      "title": "Wednesday\u2019s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027 - Yahoo Finance"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNbVdXcXpLWFpqSU5WMmZRc1FkNmJaUWg0MEk2N3c1eWhBRUQ3NFJRaFZjbWx3SUR6elh6ZnlFZVowM1FwSnZqdkV2cVpsNklVOVhlTEVmaDJKdFhqTi1uMkN2TkdYblh5Uy0xYnJjeHhsTDdiRWFmRm5melFXM28xM0ozaGlUSk9GbDYzTHE5YnNvbTBqTUJ2Z0M4Y2kzZldTRGhLMWZuSGozTGlBVmgzSzdQWC1RS0Jqd3huNFlEdXVEYmFfbkZkTGdFV3Q5RlhFX0FVb3VRUlcyaTlnT1RXMFFmemd3U3FFa1Jxek5mejc?oc=5",
@@ -248,19 +275,6 @@
       "title": "The Fed Hiked Rates Again, and History Says Stocks Often Wobble. Here's What the Smartest Investors Are Doing Right Now. - The Motley Fool"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQczdydE5nZE5rQTNNNENCcm5fNmhTZWZXSDRTbV95QlRnOWExVGs2dTBUM1IwZTEtS0ExdEVheGpuRF9EejlGWmVYSHJrdDROQzk2MXYteUpSODYwUGd0X01CTU1Jc0JIUXJ6WFc0aFNIekdhLWtZdi0zTlhhZlR2ZG9MMTJtc1ZJQXFfNkZ4ZWd2VnFBMmlIZDN4c01fRWxoRXFkQldzUFg?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-30T16:12:04+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Yahoo Finance",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "MARKET",
-      "title": "Global, Wall Street shares slip ahead of Federal Reserve minutes - Yahoo Finance"
-    },
-    {
       "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOVUFqZU1tUGR3TGxURHRndkkwZldMYy1vOXFLVFlhNkxJWmtZSTk3bE5YNmdhZmFrV2RHdm9kMmZiTkRwQ2Yxeng5QUtkcGVuRzFOeGpFTUFRVmhqb1RIS0xJbWNYSEwtdzJjMFVyeXNHejltYXNfY2pNYk8yS0htakMwak5tQ2NYUUxuNlIxV0FNVGhpd0NXa3dVLV9scGU0cE14Z0dEcUxaNkd0TDRfTTdmWWRYQUdfWnZlWjVvMW00eGdaQVFyanN1cmJlcjVCTVJrVmR2OWRHRFNDUUxVblo5ZFBtUm5UdXNMRHAxdzJveFpVZ3c?oc=5",
       "matched_terms": [],
       "published": "2026-12-30T04:12:27+00:00",
@@ -272,32 +286,6 @@
       ],
       "ticker": "MARKET",
       "title": "Federal Reserve Board Releases Interim Final Rule: Capital Treatment Of TARP Preferred Stock - Legal 500"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0hiSzVhOWNoUTIxU2xFekN1VFYybHBZTnVFQ2Q3dEpLSkFBZDA1dHM2SUs0LTgzaXZJdy02c0NQU2VZbHZ1YklDTWhKNzNaeUhpUXd2REVKbExIV2NwVTl5RE12aEcyaERQODkzdjUyRUw5ZXkxdUxuNFRwS3pEVW04Tm1TY01QU29udUJyMTZBNU1rQW9LZGxfZw?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-30T01:20:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Nasdaq",
-      "themes": [
-        "rates / inflation"
-      ],
-      "ticker": "MARKET",
-      "title": "Wednesday\u2019s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027 - Nasdaq"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeGhCcF81ZUZyLTREVzA0WHdiRTRIZHlKWU92ajFTLUxBVGtwS08yelFsZmNZc3lBNVA2WWlrX3hKaUxwTmNLeVI5RkwtbTZSMXF5NnRkYklrajU5eFVrRkJGc2swdnhxMU9pWWZSMnVkLUNudGtIQVNsZlB5eDdrWXJSVlg2WEV0MVZRM2F6QQ?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-30T16:37:37+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Finimize",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "MARKET",
-      "title": "US Stocks Slip As Investors Await Federal Reserve Minutes - Finimize"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5fZG5JQ2ROeEZ4YUMyS0tKLWdBNEVRSUV6UHNwQmdIeU5sb1VRWmloUGZXckkzNTY4MFc3TmhxNzFDcUhPNWJCc3ZfYm81X2UzTHo0WHcxU0dCZmJhcDlJVV90bnpuZ3NTdkFtZDZGazc4QTRGaHFNOHVTSTlwSFnSAYQBQVVfeXFMTUUxck9xSFdQdGkxSHVpRElGVmRYUVVXaXhDQlJMZ011bUM0TmJzTmVUcGdOYXRROE5mM1lZc3VCNU5Nejk2SWNDU3A4TmRWVEVDVGR1MXBYV0x4MnBqdEtDYkxfUk01WHN2XzdTV3VHVmcwRV8zd3B5LVNQa1k2OGZCajdO?oc=5",
@@ -341,35 +329,9 @@
       "title": "Schwab's Dividend ETF Is Beating the S&P 500 by Its Widest Annual Margin Ever. Here's Which One I Expect to Win in 2027. - Nasdaq"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQaks1dzVTVFp0UzVkelFfdko3b0lPRGE4cHVmTHpkMUVrMWp6OWZ2aW9pMUg4ZVlHS3hOUXVTTndhQVgtQWFUeHBNUDJ2blBxUVNRYzhQMDhOeFZiOXVsbUNhdEZfb0lXN1l4d0RLMFhibFphSHhocmVWbnByUkdfYlVRLVZoTUZ0ejh3alAzUm1mQWstYklCb2FTck9UWVlIdWVGeEt3NEo2VFlJNGZtcXZMMWdla2pSZS0tSGIxNA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOQUd2eVFsVDMxS25QREtjVEZ6QWRSMGRhZE5GRzdtM0ZzM3g2WkVIdTVJQTdrQ2VEV1piQjRLU2x1SVFvdHFzZVd6cVJraWJ0dEpZMHZlYnZ2YkphT1JEbnhKbU5MeWw5ZnJKN2RUYWlqcFVGNUxfS0VFZFdpbGp0SlpNTnBFaXJnM01Ob1RuTmlWUQ?oc=5",
       "matched_terms": [],
-      "published": "2026-12-31T11:35:06+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Seeking Alpha",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "SPY",
-      "title": "S&P 500 has fallen on every year-end trading day since 2021: Can 2026 break the trend? (SPY) - Seeking Alpha"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMUJ0bmhraXE0TUwxTUs5OGdtcExmMWZLakFvcm55UUdvMjJZa2RGbEZpZnFoTFZIRnhhT0pWYXRPR0h0NDJydUVkVXljUlBaTl9jT2x5czV2TzVyTkdWWUYxOWhCUGhOQzJtZ2JPMHhmWHdGaUZCa09IZG5fWU9CYVhhLTJlRXloR1ZVSEdudGRtZXhjQi1kTW1SWjMtVjNzVzhPZENsbGV1TTJPN3BPWDdQcG9rZw?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-31T10:27:00+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "24/7 Wall St.",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "SPY",
-      "title": "These 2 S&P 500 ETFs Could Be Better Buys Than VOO Heading Into 2027 - 24/7 Wall St."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSEY4MmNhVTctZEtkTmRrXzFrYzhfWGtTUEZNcjhfb240aTU4LThGd2tDRE1KSHh0SkZCOFJjWC1WdEVKRk92Zzlhbi1sYkN1UlZlRHJlUHFMblNubDEzaXI3c3B2Z0RETjNWT1JqdGVLS0NWcjJ1aXpZallhRWEwSVNwUVZHMkg4eUFweUYwbEs?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-30T22:57:02+00:00",
+      "published": "2026-12-31T13:55:02+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "Yahoo Finance",
@@ -377,7 +339,22 @@
         "general market"
       ],
       "ticker": "SPY",
-      "title": "If I Only Had $100 per Month to Invest, Here's the ETF I'd Buy Without a Second Thought - Yahoo Finance"
+      "title": "The S&P 500 Isn't as Passive as Most Investors Think. Here's What Happens Behind the Scenes. - Yahoo Finance"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQR2NKQlp4RG4yTUdTc0JTaWhFaVQzd016cFFaU2NGdnBEeVV1LXJSQURmYzJRSXNHSS0zVjJlM1lfRHRtWkxUZDV1Y0t3dWdUeURnWERZNDdJaVh4Sm5sMVFYVWk5UGVQM1FVVEpiaXpCTmRNa0NiWVRHbktOdUN3RDBvbU5WXzlPZ254dlZyRWVwZ25iWGdYaGhFbzRXbXE5NmRWMWY0SjlRLTBMcUs4NGFGcHJ1bm5SX3JpQWZHRWpVd0ZoWmg5cXAyMUFmWTlUQk95YmhsaGQ5VWZTNHFJdTZPR2dKVjlVd0ExNDRvemV4TTVNNlpZTA?oc=5",
+      "matched_terms": [
+        "dividend"
+      ],
+      "published": "2026-12-31T05:04:01+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.2,
+      "source": "The Motley Fool",
+      "themes": [
+        "earnings"
+      ],
+      "ticker": "SPY",
+      "title": "Schwab's Dividend ETF Is Beating the S&P 500 by Its Widest Annual Margin Ever. Here's Which One I Expect to Win in 2027. - The Motley Fool"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBWNHEtUXB4cGhnbWlSTlRFbmJBQTZHd3M1NEJkcVVjNmVKZVRCeVFoRmZ4NmxEelhzeXRrUHF6WVFBQnhqMTF4UjdPR2RVa0dFMkxvSm04VHIwMjBKX0hvZUV1dmdjbXJMbDVSMWxqQQ?oc=5",
@@ -393,9 +370,37 @@
       "title": "The Best S&P 500 ETFs to Buy - Morningstar"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcGI1QTdjQnBiVVptOEFIVTJHMWY1eUc5RjB4R3RBanlaTENLMVJGRzU0aFRGLW1hSWNJTlZSekFLNnZ4WElmS3YxZlM2aVpZNENPd3JyOW9TZFh0T25hc1llbHJFY1JZcmRtMzRxT2JUNkdkbEJRQ19VbHdybVNURG9JM1ExRlIzc3l1R0ZTZGZrdEFHSzFHMmVocHo1NF82b3dyYXZYLS02R201MFNZbm9R?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZFlZLVFQN2toVnpmaVBrVkE3Z29tajNJa181TlJwMFE3NzN5M1BhbVRoNEZaZHdfc2F3bXZMZ2p3ZjEyalUwQUJadzhlV1Q4bzVvWHlPdG5OZS1adElEdTd6LVlVWmhXdmZJaUlaX0F5azBUMnZjUVNEOFBOUTJmSi1mbkk2ZEpKSEhNY3o2T0V4MmM2ZHc?oc=5",
+      "matched_terms": [
+        "beat"
+      ],
+      "published": "2026-12-31T18:02:00+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.4,
+      "source": "24/7 Wall St.",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "SPY",
+      "title": "This Boring Dollar Fund Beat the S&P 500 in 2026 - 24/7 Wall St."
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQaks1dzVTVFp0UzVkelFfdko3b0lPRGE4cHVmTHpkMUVrMWp6OWZ2aW9pMUg4ZVlHS3hOUXVTTndhQVgtQWFUeHBNUDJ2blBxUVNRYzhQMDhOeFZiOXVsbUNhdEZfb0lXN1l4d0RLMFhibFphSHhocmVWbnByUkdfYlVRLVZoTUZ0ejh3alAzUm1mQWstYklCb2FTck9UWVlIdWVGeEt3NEo2VFlJNGZtcXZMMWdla2pSZS0tSGIxNA?oc=5",
       "matched_terms": [],
-      "published": "2026-12-30T17:50:00+00:00",
+      "published": "2026-12-31T11:35:06+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Seeking Alpha",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "SPY",
+      "title": "S&P 500 has fallen on every year-end trading day since 2021: Can 2026 break the trend? (SPY) - Seeking Alpha"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOenZKRUhLOUtiVzBwUHFXYVM1YjRJcFRpcDNOeGNTMWNtdUtmeHY5MUViVXR1a0p2cnVfWVJVS0dZTU5XWXd6SVpkQnNMUzlFRUdIQm9jMTNPYnctekVVbm5MN2xlbUo4UDBMU0pvTUJ1cDJRV3ZzQ3RxTkpKOHQ5bVVKSG5MVXhzTThvclI5RXpKdTMwZHJvMktJUE56Vzky?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-31T03:05:00+00:00",
       "sentiment_label": "neutral",
       "sentiment_score": 0.0,
       "source": "Nasdaq",
@@ -403,33 +408,22 @@
         "general market"
       ],
       "ticker": "SPY",
-      "title": "45 Years of History Shows: It's Almost Never 'Too Late' to Buy SPY -- if You Can Do This One Thing - Nasdaq"
+      "title": "Here's How Fast You Could Get $100,000 With the S&P 500 vs. Cash Savings Accounts - Nasdaq"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPckgwNUZRQkkyeGQwdTk3LWxCeE9OTXh6QWR0WDZJNzhsN0liVkVKWDZOWHpsMUtWeFNJUlF1U2JnMkk3LU0xRHRfaE1pcXlLV0FLOWxRMVplc2xQUHBQWXhKREprNHpyUlVGQkJPU0J1LV9vZXBlTldJQ3NmWkNBVE1aYkRJdkNDZktRT2RVbzI0UUFJZFRCaTZyVkc1WE0yeEVaZ1h2VFVpNWtFWmc?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-31T11:14:01+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaEZZODR5VUtKeV9UVnJYdGRrUmdmTWRVRGFyWGZFUGM3cThveDJueDNld1M5S0o4Mk9zUWM0WC12RG80VExsTm1uRHVvNW5aME1vTGNnZFZCTDV3S3ZrTXliWVBEblQwUUFQR3VTVnl6Rk85VjF0VnJReHpYalV6UmJiOTBzSEpqSU00alpUSWtQMTFIQ3Z4SnUwZzFuaVpJWEJGaTVsbFVWZVZXeHJwa2lXOHd0eVF1MnphTHRkc0E?oc=5",
+      "matched_terms": [
+        "beat"
+      ],
+      "published": "2026-12-31T17:00:02+00:00",
+      "sentiment_label": "positive",
+      "sentiment_score": 0.4,
       "source": "The Motley Fool",
       "themes": [
         "general market"
       ],
       "ticker": "SPY",
-      "title": "This ETF Trounced the S&P 500 in 2026 -- and Could Do It Again in 2027 - The Motley Fool"
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVW4wSW5qaFpKYVRmLTI0alB4ZnNJeXZYa3JmYnpKaV90ZjJBMjAwelVWelNlZVZEUGhReE83N001T1RfZm9DT08ybDlFbU9ReUNOV2pRWDR5SGdkY2xMdl85N21icVp1dHJrNHBXVHI0eFRNLWFYdU1MVTBacVNzRnUwZUxmcWh3TXYydGFTcnJRZ1k?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-31T03:17:52+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Yahoo Finance",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "SPY",
-      "title": "Here's How Fast You Could Get $100,000 With the S&P 500 vs. Cash Savings Accounts - Yahoo Finance"
+      "title": "This Overlooked Corner of the Stock Market Beat the S&P 500 Over 35 Years. Is It Time to Buy Again? - The Motley Fool"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTDFnM3dIUTZIeTRDeWJhZWZQY2FGZ3B1N3lHZGl5V0hoLUlKQUczeFJ5N25DWi1NTGZ5bnF3cjFtdWlFRUNhWU5tUTVkUW91dzE3RWxSb2JaQXRGOWdPcHlmTV9HTFJxaF9XZEJ0cTE1dlhvb2ZzZHRTNDVtMERJMnZhZ0tBQ25QcndvLWJTanRlcFU1WjZ3?oc=5",
@@ -445,19 +439,6 @@
       "title": "What's Going On With Apple Stock? - Benzinga"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOS3RIdWN1VHVKOGlRcVVZWkJTWVNPa1FtdjVFOC1yeHhqQjZOWEpMbjFYX2ZpdVNVSnIweFdfSkJuSlJwQWV5SC0xWXk3QVdEbEwyRlJGSTBpXzlVaXd3a2FOcmI0M0tCN1NDYzhzODB4RXpTbmxvLXFQamFSOFFLWHFGeGl1eHUwbTg1ZmZFazlzNFNsbmNrYlVOYnc?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-30T14:35:02+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Yahoo Finance",
-      "themes": [
-        "general market"
-      ],
-      "ticker": "AAPL",
-      "title": "Apple Handed Shareholders $102.1 Billion in Fiscal 2026 - Yahoo Finance"
-    },
-    {
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZEFBMU84MDlFRlFPczBwMGNHaFJIZlFYbFNQYy1LQWZkUG02RW5GUmw3Rjdyem1odXozazJBT2pGd0FSeGUyTmNVMHg1Y0kwdmFCaU85b2E4RGNUT2VqZUc1T2MyenBDT3lxXzBuUDNZQkN3R3RzTnVzNWxyaDl2cGxvVHhyUUQ1TGxoWWJBVFk0VHFXMFJrQWdFclk0QlNwRXJXYV9n?oc=5",
       "matched_terms": [],
       "published": "2026-12-30T17:28:12+00:00",
@@ -471,20 +452,48 @@
       "title": "Apple stock leads Mag 7 this year, but $345 level stands in the way (AAPL) - Seeking Alpha"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPM3RQRlJycnJrNS03X1lXdDFyWEhrMjZFVmh2YXBlLS1kZ21mRmYzUktqa2RJMEtxT2d2Vnc1U01FVkkwZG9GQmZJaWc5cTRnaVRtRUFoRWx2Y1p3c3ZXZE9OcDQtd3BEbFhYZUZ0d3pPTGVIVGZiZWFtSzNHUHV4dWU0NUc0UjZDRUxyZ291MVQ5NG5DRHpMRWRZM2hia3V0WXpZdG1R?oc=5",
-      "matched_terms": [],
-      "published": "2026-12-29T21:14:08+00:00",
-      "sentiment_label": "neutral",
-      "sentiment_score": 0.0,
-      "source": "Barchart.com",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQZnh5M2NURVozYVM4bFNVLXo5SXFhOFlMOGMtN2E1ZkVpMjlzMVdrUC1BbXMxOEdldEgxbXdMQjlPZDJVQkhHZjVCakN0UVdKM0Jvb1Y3Nk5VMG1fdXNYWkFBTHRQdVJMaUdkTFR6Y0ZOYXVZWjU2cldPM2R2Q2MyTDBFdF9RakNwekJZdWJra29UVkZ1YUF0RlVrbXBBY2pvdlFvWlY0QXJMdk9DQU1vYkp0d1NoWGNVTG9sVW45LVg0SzB6TmNEWUltd1oxWGtSVlBVYlpPbmlxRFh2YndVUTl1WQ?oc=5",
+      "matched_terms": [
+        "selloff"
+      ],
+      "published": "2026-12-31T14:47:00+00:00",
+      "sentiment_label": "negative",
+      "sentiment_score": -0.36,
+      "source": "24/7 Wall St.",
       "themes": [
         "general market"
       ],
       "ticker": "AAPL",
-      "title": "Why Yorkville Ives Is Still Bullish on Apple Stock for 2027 - Barchart.com"
+      "title": "Jim Cramer Says Apple's 2016 Selloff Shows the Danger of Confusing a Falling Stock With a Failing Business - 24/7 Wall St."
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxObERhQUVYT2hDeHdhcl9VUDRULW8xOGYzSExkYUFXTmYwWkJ2V2NLbzV6Wjc0bGhtYnljWUMwbm9aRG9hdUc4aWpvaHVZLXZxUm9vaXZEbWM5OXAtUl92cG9Tc3dJaFNoUFJDWFc0c2k0Uzc4ZU03N3JLUERUakxjOFdvcnRQREFDRlNHZ21Wcmt3X2VHSm9Pa0FYcU1Vc1pOOElBU1hCd3g?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-31T18:17:00+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Investor's Business Daily",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "AAPL",
+      "title": "Find A Juicy Return From Rangebound Apple Stock With An Iron Condor Strategy - Investor's Business Daily"
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOS3RIdWN1VHVKOGlRcVVZWkJTWVNPa1FtdjVFOC1yeHhqQjZOWEpMbjFYX2ZpdVNVSnIweFdfSkJuSlJwQWV5SC0xWXk3QVdEbEwyRlJGSTBpXzlVaXd3a2FOcmI0M0tCN1NDYzhzODB4RXpTbmxvLXFQamFSOFFLWHFGeGl1eHUwbTg1ZmZFazlzNFNsbmNrYlVOYnc?oc=5",
+      "matched_terms": [],
+      "published": "2026-12-30T14:35:02+00:00",
+      "sentiment_label": "neutral",
+      "sentiment_score": 0.0,
+      "source": "Yahoo Finance",
+      "themes": [
+        "general market"
+      ],
+      "ticker": "AAPL",
+      "title": "Apple Handed Shareholders $102.1 Billion in Fiscal 2026 - Yahoo Finance"
     }
   ],
-  "generated_at": "2026-12-31T13:37:44.688416+00:00",
+  "generated_at": "2026-12-31T22:33:25.355687+00:00",
   "market": "us",
   "mode": "real",
   "summary": {
@@ -492,12 +501,12 @@
       "analysis": null,
       "model": null,
       "note": "LLM summarization is intentionally optional and currently disabled to avoid token costs.",
-      "prompt_template": "You are a cautious portfolio research agent. Use the headlines, market-regime facts, private research notes and public information signs when present, and rule-based portfolio constraints to explain market sentiment and produce a conditional, non-execution investment posture. Do not promise returns. Return JSON with sentiment, risks, watchlist, research-note conflicts, and recommended posture. Public information signs have zero decision weight: use them to explain and form questions, never to override price, allocation, or risk rules.\n\nBenchmark: SPY\nRule engine posture: balanced\nNews score: 0.030\nPrivate research overlay status: not_configured\nPrivate research notes: []\nPublic information signs: [{'title': 'Minutes of the Federal Open Market Committee, December 8-9, 2026', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Agencies release annual asset-size thresholds under Community Reinvestment Act regulations', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement ta', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Financial Advice From AI: Who Pays When It\u2019s Wrong?', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights.', 'decision_use': 'information_only'}, {'title': 'The Santa Rally Reclaims The 200-Day', 'source': 'Lance Roberts / RIA', 'signal': 'constructive', 'why_it_matters': \"Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity.\", 'decision_use': 'information_only'}, {'title': 'AI Data Center Risk: Demand Isn\u2019t The Problem, Financing Is.', 'source': 'Lance Roberts / RIA', 'signal': 'cautionary', 'why_it_matters': 'Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules.', 'decision_use': 'information_only'}, {'title': 'Do Dividend Stocks Protect You When Liquidity Drains?', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights.', 'decision_use': 'information_only'}]\nHeadlines: ['Dow drops nearly 500 points as tech weakness drags market to a third losing day - CNBC', 'Markets News, Dec. 28, 2026: Major Indexes Fall to Start Holiday-Shortened Week After U.S. Launches Strikes Against Cuba - Investopedia', 'Stock futures fall as traders limp into final trading day of 2026: Live updates - CNBC', 'The AI trade has swallowed the stock market. Investors are barely noticing \u2014 yet. - Yahoo Finance', 'Stock market today: Dow, S&P 500, Nasdaq slip, pressured by chip curb concerns and US attack on Cuba - Yahoo Finance', 'US enacts first law regulating prediction market bets, banning contracts tied to war, terrorism - Yahoo Finance', \"Is the stock market open on New Year's Eve and New Year's Day? - Yahoo Finance\", 'Analysis-US stock bull market under pressure as 2027 kicks off - Yahoo Finance', \"2027 Stock Market Outlook: It Rests Largely On AI, Earnings, Inflation \u2014 And Of Course, The Fed - Investor's Business Daily\", '2027 S&P 500 Market Outlook: Earnings Growth May Not Be Enough (SPX) - Seeking Alpha']",
+      "prompt_template": "You are a cautious portfolio research agent. Use the headlines, market-regime facts, private research notes and public information signs when present, and rule-based portfolio constraints to explain market sentiment and produce a conditional, non-execution investment posture. Do not promise returns. Return JSON with sentiment, risks, watchlist, research-note conflicts, and recommended posture. Public information signs have zero decision weight: use them to explain and form questions, never to override price, allocation, or risk rules.\n\nBenchmark: SPY\nRule engine posture: balanced\nNews score: 0.023\nPrivate research overlay status: not_configured\nPrivate research notes: []\nPublic information signs: [{'title': 'Minutes of the Federal Open Market Committee, December 8-9, 2026', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Agencies release annual asset-size thresholds under Community Reinvestment Act regulations', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement ta', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy', 'source': 'Federal Reserve', 'signal': 'event', 'why_it_matters': 'Official releases can change rate, liquidity, regulatory, or economic expectations; review the underlying release before acting.', 'decision_use': 'information_only'}, {'title': 'Financial Advice From AI: Who Pays When It\u2019s Wrong?', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights.', 'decision_use': 'information_only'}, {'title': 'The Santa Rally Reclaims The 200-Day', 'source': 'Lance Roberts / RIA', 'signal': 'constructive', 'why_it_matters': \"Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity.\", 'decision_use': 'information_only'}, {'title': 'AI Data Center Risk: Demand Isn\u2019t The Problem, Financing Is.', 'source': 'Lance Roberts / RIA', 'signal': 'cautionary', 'why_it_matters': 'Technical and positioning commentary can identify conditions to test against current price trend, drawdown, and concentration rules.', 'decision_use': 'information_only'}, {'title': 'Do Dividend Stocks Protect You When Liquidity Drains?', 'source': 'Lance Roberts / RIA', 'signal': 'mixed', 'why_it_matters': 'Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights.', 'decision_use': 'information_only'}]\nHeadlines: [\"Stocks end 2026 on 4-day losing streak, cutting S&P 500's gain for the year to 6%: Live updates - CNBC\", 'Stock market today: Dow, S&P 500, Nasdaq fall as Fed minutes bolster chances of multiple 2027 rate hikes - Yahoo Finance', 'Stock market today: Dow, S&P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump - Yahoo Finance', 'Stocks Fall as Oil, Treasury Yields Jump on Prospect of Attack on Iran - WSJ', 'Stock Market on Dec. 31, 2026: Dow, S&P 500 and Nasdaq end lower in the final session of 2026 as investors fret over jumps in oil prices and bond yields \u2014 live updates - MarketWatch', \"Donald Trump Is About to Enter the Third Year of His Second Term. Here's What 76 Years of Stock Market History Suggests Will Happen Next. - The Motley Fool\", \"Is the stock market open on New Year's Eve and New Year's Day? (VOO) - Seeking Alpha\", \"Is the Stock Market Open Today? Here Are the Trading Hours for New Year\u2019s Eve and New Year\u2019s Day. - Barron's\", \"Wall Street sees S&P 500 rising in 2027 \u2014 but it's split on how high it can go - Yahoo Finance\", \"2027 Stock Market Outlook: It Rests Largely On AI, Earnings, Inflation \u2014 And Of Course, The Fed - Investor's Business Daily\"]",
       "provider": "none",
       "status": "heuristic_default"
     },
     "article_count": 36,
-    "confidence": 0.8045,
+    "confidence": 0.8035,
     "forecast_bias": "neutral",
     "information_signs": {
       "commentary_signs": [
@@ -576,7 +585,7 @@
         "portfolio_weight": 0.0,
         "rule": "Information signs may explain conditions and create review questions, but they do not change target weights, trade instructions, or risk limits. Any future influence must be explicit, bounded, and recorded with a reason."
       },
-      "generated_at": "2026-12-31T13:37:44.688303+00:00",
+      "generated_at": "2026-12-31T22:33:25.355578+00:00",
       "market": "us",
       "primary_signs": [
         {
@@ -670,15 +679,15 @@
     },
     "investment_posture": "balanced",
     "label": "neutral",
-    "negative_count": 0,
-    "neutral_count": 31,
-    "overall_score": 0.030000000000000002,
-    "positive_count": 5,
+    "negative_count": 2,
+    "neutral_count": 28,
+    "overall_score": 0.023333333333333334,
+    "positive_count": 6,
     "rationale": "News and price evidence are mixed or not strong enough for a directional overlay.",
     "recommended_action": "follow target weights and rule-based trims/adds; do not override price evidence with headlines alone",
     "research_overlay": {
       "decision_use": "No private research overlay was applied.",
-      "generated_at": "2026-12-31T13:36:43.846115+00:00",
+      "generated_at": "2026-12-31T22:32:24.626087+00:00",
       "note": "Set RESEARCH_DIGEST_DIR to a private folder of normalized Gmail/Substack exports.",
       "note_count": 0,
       "notes": [],
@@ -691,57 +700,44 @@
     "source_mode": "rss",
     "top_themes": [
       {
-        "count": 23,
+        "count": 25,
         "theme": "general market"
       },
       {
-        "count": 6,
+        "count": 7,
         "theme": "rates / inflation"
       },
       {
-        "count": 5,
-        "theme": "AI / semiconductors"
-      },
-      {
-        "count": 3,
+        "count": 4,
         "theme": "earnings"
       },
       {
-        "count": 1,
-        "theme": "macro risk"
+        "count": 2,
+        "theme": "AI / semiconductors"
       }
     ]
   },
   "ticker_sentiment": [
     {
-      "article_count": 1,
-      "label": "positive",
-      "score": 0.32,
-      "ticker": "NVDA",
-      "top_headlines": [
-        "Evercore Sees S&P 500 Surging 18% to 8,800 in 2027 -- Nvidia Could Lead the Rally - TradingView"
-      ]
-    },
-    {
       "article_count": 8,
-      "label": "neutral",
-      "score": 0.025,
+      "label": "positive",
+      "score": 0.15000000000000002,
       "ticker": "SPY",
       "top_headlines": [
         "Schwab's Dividend ETF Is Beating the S&P 500 by Its Widest Annual Margin Ever. Here's Which One I Expect to Win in 2027. - Nasdaq",
-        "S&P 500 has fallen on every year-end trading day since 2021: Can 2026 break the trend? (SPY) - Seeking Alpha",
-        "These 2 S&P 500 ETFs Could Be Better Buys Than VOO Heading Into 2027 - 24/7 Wall St."
+        "The S&P 500 Isn't as Passive as Most Investors Think. Here's What Happens Behind the Scenes. - Yahoo Finance",
+        "Schwab's Dividend ETF Is Beating the S&P 500 by Its Widest Annual Margin Ever. Here's Which One I Expect to Win in 2027. - The Motley Fool"
       ]
     },
     {
-      "article_count": 4,
+      "article_count": 5,
       "label": "neutral",
-      "score": 0.0,
+      "score": -0.072,
       "ticker": "AAPL",
       "top_headlines": [
         "What's Going On With Apple Stock? - Benzinga",
-        "Apple Handed Shareholders $102.1 Billion in Fiscal 2026 - Yahoo Finance",
-        "Apple stock leads Mag 7 this year, but $345 level stands in the way (AAPL) - Seeking Alpha"
+        "Apple stock leads Mag 7 this year, but $345 level stands in the way (AAPL) - Seeking Alpha",
+        "Jim Cramer Says Apple's 2016 Selloff Shows the Danger of Confusing a Falling Stock With a Failing Business - 24/7 Wall St."
       ]
     }
   ]
