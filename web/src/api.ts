@@ -542,6 +542,43 @@ export type SignalScoresPayload = {
   }>;
 };
 
+type Bilingual = { en: string; zh: string };
+
+type SecFiling = { form: string; accession: string; filed: string; period_end: string; url: string };
+
+export type EarningsReview = {
+  ticker: string;
+  name: string;
+  report: SecFiling;
+  annual_report: SecFiling | null;
+  release: SecFiling | null;
+  release_is_newer: boolean;
+  takeaway: Bilingual;
+  risk: Bilingual;
+  warnings: Array<{ id: string; text: Bilingual }>;
+  checks_run: number;
+  figures: Array<{
+    id: string;
+    value: number;
+    before: number | null;
+    change: number | null;
+    unit: "usd" | "usd_per_share" | "percent" | "shares";
+    weeks: number;
+    before_end: string | null;
+    kind: "reported" | "calculated";
+  }>;
+  statements: Array<{ topic: "guidance" | "capital"; text: string; context: string | null }>;
+  specialist_checks: Array<{ id: string; text: string | null }>;
+  risk_factors: { status: string; new: string[] };
+  reading: {
+    model: string;
+    written_at: string;
+    sentences: Array<Bilingual & { topic: string; based_on: string[] }>;
+  } | null;
+};
+
+export type EarningsReviewsPayload = { updated_at: string; companies: EarningsReview[] };
+
 export type HistoricalTrack = {
   id: string;
   name_en: string;
@@ -895,6 +932,11 @@ export async function fetchMarketOpportunities(market: MarketProfile): Promise<M
 /** The broad market screen, and so its record, covers US stocks only. */
 export async function fetchSignalScores(market: MarketProfile): Promise<SignalScoresPayload | null> {
   return market === "us" ? fetchSnapshot<SignalScoresPayload>("/data/us/signal_scores.json") : null;
+}
+
+/** The reviews read filings of the SEC, which only US companies have. */
+export async function fetchEarningsReviews(market: MarketProfile): Promise<EarningsReviewsPayload | null> {
+  return market === "us" ? fetchSnapshot<EarningsReviewsPayload>("/data/us/earnings_reviews.json") : null;
 }
 
 export async function fetchHistoricalValidation(market: MarketProfile): Promise<HistoricalValidationPayload> {
