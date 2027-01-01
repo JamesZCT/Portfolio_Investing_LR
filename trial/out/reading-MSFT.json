@@ -1,0 +1,306 @@
+{
+ "version": 1,
+ "updated_at": "2027-01-01T01:58:05.649617+00:00",
+ "companies": [
+  {
+   "ticker": "MSFT",
+   "name": "MICROSOFT CORP",
+   "business_model": "software",
+   "report": {
+    "form": "10-Q",
+    "accession": "0001193125-26-436133",
+    "filed": "2026-10-28",
+    "period_end": "2026-09-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+   },
+   "annual_report": {
+    "form": "10-K",
+    "accession": "0001193125-26-323660",
+    "filed": "2026-07-29",
+    "period_end": "2026-06-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+   },
+   "release": {
+    "form": "8-K",
+    "accession": "0001193125-26-436122",
+    "filed": "2026-10-28",
+    "period_end": "2026-10-28",
+    "folder": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +19%, net income +32% against the same quarter a year before. Operating margin 49.8% (+0.9 points). Revenue growth in the fiscal year before: +18%.",
+    "zh": "与去年同一季度相比：营收 +19%，净利润 +32%。营业利润率 49.8%（+0.9 个百分点）。上一财年营收增速：+18%。"
+   },
+   "risk": {
+    "en": "Capital spending rose 103%, to $39.4B.",
+    "zh": "资本开支同比增加 103%，达到 $39.4B。"
+   },
+   "warnings": [
+    {
+     "id": "capital_spending_up",
+     "text": {
+      "en": "Capital spending rose 103%, to $39.4B.",
+      "zh": "资本开支同比增加 103%，达到 $39.4B。"
+     }
+    }
+   ],
+   "checks_run": 15,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 92279000000.0,
+     "before": 77673000000.0,
+     "change": 18.8045,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 49.7567,
+     "before": 48.8728,
+     "change": 0.8839,
+     "unit": "percent",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 36629000000.0,
+     "before": 27747000000.0,
+     "change": 32.0107,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 4.92,
+     "before": 3.72,
+     "change": 32.2581,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 58000000000.0,
+     "before": 45057000000.0,
+     "change": 28.7258,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 39367000000.0,
+     "before": 19394000000.0,
+     "change": 102.9855,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 18633000000.0,
+     "before": 25663000000.0,
+     "change": -27.3935,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 4379000000.0,
+     "before": 5650000000.0,
+     "change": -22.4956,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 6757000000.0,
+     "before": 6169000000.0,
+     "change": 9.5315,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividendsCommonStock"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 3134000000.0,
+     "before": 2983000000.0,
+     "change": 5.062,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 7446000000.0,
+     "before": 7466000000.0,
+     "change": -0.2679,
+     "unit": "shares",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 41269000000.0,
+     "before": 46136000000.0,
+     "change": -10.5492,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-06-30",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 20281000000.0,
+     "before": 20935000000.0,
+     "change": -3.124,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-06-30",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "receivables",
+     "value": 62084000000.0,
+     "before": 80876000000.0,
+     "change": -23.2356,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-06-30",
+     "kind": "reported",
+     "tags": [
+      "AccountsReceivableNetCurrent"
+     ]
+    },
+    {
+     "id": "inventory",
+     "value": 1835000000.0,
+     "before": 1397000000.0,
+     "change": 31.3529,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-06-30",
+     "kind": "reported",
+     "tags": [
+      "InventoryNet"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "capital",
+     "text": "Microsoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the first quarter of fiscal year 2027.",
+     "context": null
+    }
+   ],
+   "specialist_checks": [
+    {
+     "id": "recurring_revenue",
+     "text": "Commercial remaining performance obligation increased 73% to $677 billion"
+    }
+   ],
+   "risk_factors": {
+    "status": "no_new_risks",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T01:58:05.649601+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "Microsoft returned $10.2 billion to shareholders, spent $39.4B on capital, and generated $18.6B in free cash flow in the first quarter of fiscal year 2027.",
+      "zh": "微软向股东返还了 102 亿美元，资本支出为 394 亿美元，自由现金流为 186 亿美元，均为 2027 财年第一财季的数据。",
+      "based_on": [
+       "Microsoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the first quarter of fiscal year 2027.",
+       "Capital spending: $39.4B in the quarter, up 103% from $19.4B a year before",
+       "Free cash flow: $18.6B in the quarter, down 27% from $25.7B a year before"
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "Capital spending rose 103%, to $39.4B.",
+      "zh": "资本支出增长 103%，达到 394 亿美元。",
+      "based_on": [
+       "Capital spending rose 103%, to $39.4B."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 19% to $92.3B, net income rose 32% to $36.6B, and Commercial remaining performance obligation increased 73% to $677 billion.",
+      "zh": "营收增长 19%，达到 923 亿美元；净利润增长 32%，达到 366 亿美元；商业剩余履约义务增长 73%，达到 6770 亿美元。",
+      "based_on": [
+       "Revenue: $92.3B in the quarter, up 19% from $77.7B a year before",
+       "Net income: $36.6B in the quarter, up 32% from $27.7B a year before",
+       "Commercial remaining performance obligation increased 73% to $677 billion"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  }
+ ],
+ "problems": []
+}

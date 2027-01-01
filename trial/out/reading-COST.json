@@ -1,0 +1,259 @@
+{
+ "version": 1,
+ "updated_at": "2027-01-01T01:57:58.378583+00:00",
+ "companies": [
+  {
+   "ticker": "COST",
+   "name": "COSTCO WHOLESALE CORP /NEW",
+   "business_model": "operating_company",
+   "report": {
+    "form": "10-Q",
+    "accession": "0000909832-26-000185",
+    "filed": "2026-12-16",
+    "period_end": "2026-11-22",
+    "folder": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm"
+   },
+   "annual_report": null,
+   "release": {
+    "form": "8-K",
+    "accession": "0000909832-26-000181",
+    "filed": "2026-12-10",
+    "period_end": "2026-12-10",
+    "folder": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +13%, net income +26% against the same quarter a year before. Operating margin 3.9% (+0.2 points). Revenue growth in the fiscal year before: +10%.",
+    "zh": "与去年同一季度相比：营收 +13%，净利润 +26%。营业利润率 3.9%（+0.2 个百分点）。上一财年营收增速：+10%。"
+   },
+   "risk": {
+    "en": "None of the 14 checks raised a warning.",
+    "zh": "14 项检查都没有发现异常。"
+   },
+   "warnings": [],
+   "checks_run": 14,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 75767000000.0,
+     "before": 67307000000.0,
+     "change": 12.5693,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 3.8539,
+     "before": 3.6594,
+     "change": 0.1946,
+     "unit": "percent",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 2514000000.0,
+     "before": 2001000000.0,
+     "change": 25.6372,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 5.66,
+     "before": 4.5,
+     "change": 25.7778,
+     "unit": "usd_per_share",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 5426000000.0,
+     "before": 4688000000.0,
+     "change": 15.7423,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 2180000000.0,
+     "before": 1526000000.0,
+     "change": 42.8571,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 3246000000.0,
+     "before": 3162000000.0,
+     "change": 2.6565,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 274000000.0,
+     "before": 210000000.0,
+     "change": 30.4762,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 653000000.0,
+     "before": 577000000.0,
+     "change": 13.1716,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 490000000.0,
+     "before": 486000000.0,
+     "change": 0.823,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 444176000.0,
+     "before": 444515000.0,
+     "change": -0.0763,
+     "unit": "shares",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 6173000000.0,
+     "before": 6175000000.0,
+     "change": -0.0324,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-08-30",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 22333000000.0,
+     "before": 20207000000.0,
+     "change": 10.5211,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-08-30",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "inventory",
+     "value": 22735000000.0,
+     "before": 19324000000.0,
+     "change": 17.6516,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-08-30",
+     "kind": "reported",
+     "tags": [
+      "InventoryNet"
+     ]
+    }
+   ],
+   "statements": [],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "unchanged",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T01:57:58.378567+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "The company spent $274.0M on share buybacks, $653.0M on dividends, and $2.2B on capital spending in the 12 weeks.",
+      "zh": "公司在12周内花费2.74 亿美元用于股票回购，6.53 亿美元用于股息支付，22 亿美元用于资本支出。",
+      "based_on": [
+       "Share buybacks: $274.0M in 12 weeks, up 30% from $210.0M a year before",
+       "Dividends paid: $653.0M in 12 weeks, up 13% from $577.0M a year before",
+       "Capital spending: $2.2B in 12 weeks, up 43% from $1.5B a year before"
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 13% to $75.8B, net income rose 26% to $2.5B, and earnings per share rose 26% to $5.66.",
+      "zh": "营收增长 13%，达到 758 亿美元；净利润增长 26%，达到 25 亿美元；每股收益增长 26%，达到 5.66 美元。",
+      "based_on": [
+       "Revenue: $75.8B in 12 weeks, up 13% from $67.3B a year before",
+       "Net income: $2.5B in 12 weeks, up 26% from $2.0B a year before",
+       "Earnings per share: $5.66 in 12 weeks, up 26% from $4.50 a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  }
+ ],
+ "problems": []
+}

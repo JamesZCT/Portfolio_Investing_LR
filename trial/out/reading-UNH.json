@@ -1,0 +1,222 @@
+{
+ "version": 1,
+ "updated_at": "2027-01-01T01:59:05.662965+00:00",
+ "companies": [
+  {
+   "ticker": "UNH",
+   "name": "UNITEDHEALTH GROUP INC",
+   "business_model": "insurance",
+   "report": {
+    "form": "10-Q",
+    "accession": "0000731766-26-000266",
+    "filed": "2026-11-03",
+    "period_end": "2026-09-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm"
+   },
+   "annual_report": null,
+   "release": {
+    "form": "8-K",
+    "accession": "0000731766-26-000255",
+    "filed": "2026-10-13",
+    "period_end": "2026-10-13",
+    "folder": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255/earningsrelease3q26unh.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue -0.4%, net income +75% against the same quarter a year before. Operating margin 5.8% (+2.0 points). Revenue growth in the fiscal year before: +12%.",
+    "zh": "与去年同一季度相比：营收 -0.4%，净利润 +75%。营业利润率 5.8%（+2.0 个百分点）。上一财年营收增速：+12%。"
+   },
+   "risk": {
+    "en": "Revenue growth slowed to -0.4%, from +12% in the fiscal year before.",
+    "zh": "营收增速放缓至 -0.4%，上一财年为 +12%。"
+   },
+   "warnings": [
+    {
+     "id": "slower_growth",
+     "text": {
+      "en": "Revenue growth slowed to -0.4%, from +12% in the fiscal year before.",
+      "zh": "营收增速放缓至 -0.4%，上一财年为 +12%。"
+     }
+    }
+   ],
+   "checks_run": 9,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 112694000000.0,
+     "before": 113161000000.0,
+     "change": -0.4127,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "Revenues"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 5.8237,
+     "before": 3.8132,
+     "change": 2.0106,
+     "unit": "percent",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "Revenues"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 4110000000.0,
+     "before": 2348000000.0,
+     "change": 75.0426,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 4.56,
+     "before": 2.59,
+     "change": 76.0618,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 5031000000.0,
+     "before": 5545000000.0,
+     "change": -9.2696,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 6170000000.0,
+     "before": 5914000000.0,
+     "change": 4.3287,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividendsCommonStock"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 843000000.0,
+     "before": 795000000.0,
+     "change": 6.0377,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 902000000.0,
+     "before": 908000000.0,
+     "change": -0.6608,
+     "unit": "shares",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "guidance",
+     "text": "The company now expects full year 2026 adjusted net earnings of at least $20.50 per share, incorporating experience through the third quarter 2026.",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "The company repurchased $5.0 billion of its common stock and paid $6.2 billion in dividends year-to-date.",
+     "context": null
+    }
+   ],
+   "specialist_checks": [
+    {
+     "id": "claims_ratio",
+     "text": "The medical care ratio was 88.4%, reflecting improved medical cost management, benefit and pricing alignment and care delivery enhancements."
+    },
+    {
+     "id": "reserves",
+     "text": "Net medical reserve development was $610 million in the quarter related to 2026 dates of service."
+    }
+   ],
+   "risk_factors": {
+    "status": "unchanged",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T01:59:05.662946+00:00",
+    "sentences": [
+     {
+      "topic": "guidance",
+      "en": "The company now expects full year 2026 adjusted net earnings of at least $20.50 per share.",
+      "zh": "公司现在预计2026财年调整后的每股净收益至少为20.50美元。",
+      "based_on": [
+       "The company now expects full year 2026 adjusted net earnings of at least $20.50 per share, incorporating experience through the third quarter 2026."
+      ]
+     },
+     {
+      "topic": "capital",
+      "en": "The company repurchased $5.0 billion of its common stock and paid $6.2 billion in dividends year-to-date.",
+      "zh": "公司已回购50亿美元的普通股，并支付了62亿美元的股息。",
+      "based_on": [
+       "The company repurchased $5.0 billion of its common stock and paid $6.2 billion in dividends year-to-date."
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "Revenue growth slowed to -0.4%, from +12% in the fiscal year before.",
+      "zh": "营收增长放缓至-0.4%，而前一财年为+12%。",
+      "based_on": [
+       "Revenue growth slowed to -0.4%, from +12% in the fiscal year before."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue was $112.7B in the quarter, down 0.4% from $113.2B a year before; operating margin was 5.8%, up 2.0 points from 3.8% a year before; net income was $4.1B in the quarter, up 75% from $2.3B a year before.",
+      "zh": "当季营收为1127亿美元，较上年同期的1132亿美元下降0.4%；运营利润率为5.8%，较上年同期的3.8%提高2.0个百分点；当季净利润为41亿美元，较上年同期的23亿美元增长75%。",
+      "based_on": [
+       "Revenue: $112.7B in the quarter, down 0.4% from $113.2B a year before",
+       "Operating margin: 5.8% in the quarter, up 2.0 points from 3.8% a year before",
+       "Net income: $4.1B in the quarter, up 75% from $2.3B a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  }
+ ],
+ "problems": []
+}

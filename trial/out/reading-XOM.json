@@ -1,0 +1,217 @@
+{
+ "version": 1,
+ "updated_at": "2027-01-01T01:58:30.080707+00:00",
+ "companies": [
+  {
+   "ticker": "XOM",
+   "name": "ExxonMobil Holdings Corp",
+   "business_model": "energy",
+   "report": {
+    "form": "10-Q",
+    "accession": "0002115436-26-000020",
+    "filed": "2026-11-02",
+    "period_end": "2026-09-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm"
+   },
+   "annual_report": null,
+   "release": {
+    "form": "8-K",
+    "accession": "0002115436-26-000018",
+    "filed": "2026-10-30",
+    "period_end": "2026-10-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +33%, net income +104% against the same quarter a year before.",
+    "zh": "与去年同一季度相比：营收 +33%，净利润 +104%。"
+   },
+   "risk": {
+    "en": "None of the 7 checks raised a warning.",
+    "zh": "7 项检查都没有发现异常。"
+   },
+   "warnings": [],
+   "checks_run": 7,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 113164000000.0,
+     "before": 85294000000.0,
+     "change": 32.6752,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "Revenues"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 15413000000.0,
+     "before": 7548000000.0,
+     "change": 104.1998,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 3.72,
+     "before": 1.76,
+     "change": 111.3636,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 57910000000.0,
+     "before": 39291000000.0,
+     "change": 47.3874,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 20175000000.0,
+     "before": 20908000000.0,
+     "change": -3.5058,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 37735000000.0,
+     "before": 18383000000.0,
+     "change": 105.2712,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 15110000000.0,
+     "before": 14894000000.0,
+     "change": 1.4502,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 12897000000.0,
+     "before": 12865000000.0,
+     "change": 0.2487,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividendsCommonStock"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 34250000000.0,
+     "before": 43537000000.0,
+     "change": -21.3313,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-31",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 12153000000.0,
+     "before": 10681000000.0,
+     "change": 13.7815,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-31",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "capital",
+     "text": "Reached 44 consecutive years of increases in annual dividends per share, longer streak than 95% of S&P 500 companies, and announced 2027 share repurchases of $20 billion",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "Declared a fourth-quarter dividend of $1.07 per share, payable on December 10, 2026, to shareholders of record of common stock at the close of business on November 16, 2026",
+     "context": null
+    }
+   ],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "no_section",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T01:58:30.080687+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "ExxonMobil increased dividends for 44 consecutive years, declared a fourth-quarter dividend of $1.07 per share, and spent $20.2B on capital in 9 months, down 3.5% from $20.9B a year before.",
+      "zh": "埃克森美孚连续44年提高股息，宣布第四季度每股派发1.07美元股息，并在9个月内资本支出202亿美元，较去年同期209亿美元下降3.5%。",
+      "based_on": [
+       "Reached 44 consecutive years of increases in annual dividends per share, longer streak than 95% of S&P 500 companies, and announced 2027 share repurchases of $20 billion",
+       "Declared a fourth-quarter dividend of $1.07 per share, payable on December 10, 2026, to shareholders of record of common stock at the close of business on November 16, 2026",
+       "Capital spending: $20.2B in 9 months, down 3.5% from $20.9B a year before"
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 33% to $113.2B, net income rose 104% to $15.4B, and earnings per share rose 111% to $3.72.",
+      "zh": "营收增长33%，达到1132亿美元；净利润增长104%，达到154亿美元；每股收益增长111%，达到3.72美元。",
+      "based_on": [
+       "Revenue: $113.2B in the quarter, up 33% from $85.3B a year before",
+       "Net income: $15.4B in the quarter, up 104% from $7.5B a year before",
+       "Earnings per share: $3.72 in the quarter, up 111% from $1.76 a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  }
+ ],
+ "problems": []
+}
