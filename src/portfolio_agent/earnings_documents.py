@@ -36,8 +36,8 @@ NOT_A_STATEMENT = (
 BULLET = re.compile(r"^(?:[•▪■●◦]\s*|(?:n|o|–|—|-|\*|·)\s+)")
 END_OF_RELEASE = r"^(?:cautionary|forward[- ]looking|safe harbor|notice to investors|use of non-GAAP|non-GAAP (?:financial )?measures)"
 CAPITAL_ACTION = (
-    r"\b(?:repurchased|bought back|returned|declared|authori[sz]ed|approved|paid|will pay|increased|raised|returning|announced|signed|completed"
-    r"|agree(?:d|ment) to acquire|definitive agreement)\b|\bdividends? of \$|\breturn \$|\brepurchases? (?:of|and) |\bnet repurchases"
+    r"\b(?:repurchased|bought back|returned|declared|authori[sz]ed|approved|paid|will pay|increased|raised|returning"
+    r"|announced|signed|completed|agree(?:d|ment) to acquire|definitive agreement)\b|\bdividends? of \$|\breturn \$|\brepurchases? (?:of|and) |\bnet repurchases"
 )
 CAPITAL_SUBJECT = r"\b(?:dividends?|repurchase[sd]?|buybacks?|shareholders|stockholders|to acquire|acquisition of|divestiture of)\b"
 # What a general figure cannot show for these businesses, so a person must see it before trusting the rest.
@@ -212,7 +212,7 @@ def _announced(release: list[Paragraph]) -> Iterator[tuple[str, str]]:
 
 
 def _best(found: list[tuple[int, str]], limit: int) -> list[str]:
-    """The highest scores, without repeats of the same amounts, in the order of the document."""
+    """The highest scores, without repeats of the same amounts, in the order in which they were found."""
     chosen: list[tuple[int, str]] = []
     for position, (_, text) in sorted(enumerate(found), key=lambda item: (-item[1][0], item[0])):
         amounts = set(re.findall(r"\d[\d,.]*\d|\d", text))
