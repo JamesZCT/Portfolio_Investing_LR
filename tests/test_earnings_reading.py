@@ -115,6 +115,16 @@ class EvidenceTests(unittest.TestCase):
             },
         )
 
+    def test_payouts_come_from_the_company_or_from_the_figures_and_never_from_both(self) -> None:
+        buybacks = {"id": "buybacks", "value": 3e9, "before": None, "change": None, "unit": "usd", "weeks": 39, "before_end": None}
+        said = {"topic": "capital", "text": "We returned $1.2 billion to shareholders in the quarter.", "context": None}
+
+        figures_only = evidence(_review(figures=[buybacks], statements=[]))
+        both = evidence(_review(figures=[buybacks], statements=[said]))
+
+        self.assertEqual(figures_only["capital"], {"C1": "Share buybacks: $3.0B in 9 months"})
+        self.assertEqual(both["capital"], {"C1": said["text"]})
+
     def test_the_model_is_not_asked_about_a_topic_without_evidence(self) -> None:
         review = _review(statements=[], warnings=[], risk_factors={"status": "unchanged", "new": []})
         facts = evidence(review)
@@ -143,6 +153,14 @@ class ReadReviewsTests(unittest.TestCase):
         for lines in evidence(before).values():
             for name, line in lines.items():
                 self.assertIn(f"{name} {line}", seen[0])
+
+    def test_the_prompt_gives_each_amount_in_chinese(self) -> None:
+        review = _review()
+
+        self.assertIn(
+            "$1.3 billion = 13 亿美元, $1.4 billion = 14 亿美元, $400.0M = 4 亿美元, $500.0M = 5 亿美元, $1.1B = 11 亿美元, $1.0B = 10 亿美元\n",
+            prompt(review, evidence(review)),
+        )
 
     def test_a_review_is_read_once_unless_it_is_asked_for_again(self) -> None:
         payload = {"updated_at": "before", "companies": [_review()]}

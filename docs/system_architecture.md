@@ -69,7 +69,7 @@ This is a public-rule research proxy. It is not RIA's proprietary Money Flow Buy
 | News sentiment | `src/portfolio_agent/sentiment.py` | Applies a transparent headline lexicon and produces an information posture. News does not change target weights. |
 | Research digest | `src/portfolio_agent/research_digest.py` | Bounds private notes and sourced public information before LLM analysis. |
 | Local LLM | Ollama, normally `qwen3:14b` | Produces plain-language commentary and research questions. It has zero target-weight authority. |
-| Earnings reading | `src/portfolio_agent/earnings_reading.py` | Lets the local model add up to four sentences to an earnings review. Drops a sentence whose numbers are not in the evidence that it names. No authority over scores or weights. |
+| Earnings reading | `src/portfolio_agent/earnings_reading.py` | Lets the local model add up to four sentences to an earnings review. Rules choose the evidence for each, and a sentence with a number that is not in it is dropped. No authority over scores or weights. |
 | Execution boundary | `src/portfolio_agent/execution.py` | Converts suggestions only into sandbox records. Live brokerage is disabled. |
 
 ## Frontend and delivery

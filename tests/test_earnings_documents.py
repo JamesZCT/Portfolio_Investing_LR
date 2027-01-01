@@ -40,6 +40,7 @@ class FilingTextTests(unittest.TestCase):
         found = paragraphs('<p>A ratio<sup>3</sup> of 13.9%<span style="vertical-align:super">(a)</span> was reported.</p>')
 
         self.assertEqual(found[0].text, "A ratio of 13.9% was reported.")
+        self.assertEqual(paragraphs("<p>Capital<sup>3 </sup>of $304 billion</p>")[0].text, "Capital of $304 billion")
 
     def test_a_row_of_data_differs_from_a_sentence_in_a_layout_table(self) -> None:
         found = paragraphs(
@@ -75,13 +76,27 @@ class CompanyWordsTests(unittest.TestCase):
     def test_a_row_of_a_target_table_comes_with_the_sentence_that_announces_it(self) -> None:
         release = paragraphs(
             "<p>These are our targets for fiscal 2027:</p><table>"
-            "<tr><td>Total revenue</td><td>$7.30 billion to $7.35 billion</td></tr>"
+            "<tr><td>Revenue</td><td>$7.30 billion to $7.35 billion</td></tr>"
             "<tr><td>Tax rate</td><td>18% to 19%</td></tr></table>"
         )
 
         self.assertEqual(
             guidance(release),
-            [{"text": "Total revenue | $7.30 billion to $7.35 billion", "context": "These are our targets for fiscal 2027:"}],
+            [{"text": "Revenue | $7.30 billion to $7.35 billion", "context": "These are our targets for fiscal 2027:"}],
+        )
+
+    def test_a_list_of_targets_is_read_and_a_list_of_results_is_not(self) -> None:
+        release = paragraphs(
+            "<p>Example Corp reports third quarter results and raises its guidance</p>"
+            "<p>• Revenue of $10.0 billion, up 9%</p>"
+            "<p>For the fourth quarter, we anticipate:</p>"
+            "<p>• Bookings of $63.25 billion to $65.25 billion;</p><p>• Opening 15 new stores</p>"
+            "<p>About Example Corp</p><p>• Sales offices in 30% of all countries</p>"
+        )
+
+        self.assertEqual(
+            guidance(release),
+            [{"text": "Bookings of $63.25 billion to $65.25 billion", "context": "For the fourth quarter, we anticipate:"}],
         )
 
     def test_the_use_of_money_is_quoted(self) -> None:
@@ -99,6 +114,7 @@ class CompanyWordsTests(unittest.TestCase):
             "<p>Our CET1 capital ratio was 13.9% at the end of the quarter.</p>"
             "<p>Net interest income rose 8% to $16.1 billion in the quarter.</p>"
         )
+        table = paragraphs("<table><tr><td>Common Equity Tier 1 (CET1) ratio</td><td>10.3</td><td>11.0</td></tr></table>")
 
         self.assertEqual(
             {check["id"]: check["text"] for check in specialist_checks(release, "bank")},
@@ -108,6 +124,7 @@ class CompanyWordsTests(unittest.TestCase):
                 "credit_quality": None,
             },
         )
+        self.assertEqual(specialist_checks(table, "bank")[0]["text"], "Common Equity Tier 1 (CET1) ratio | 10.3 | 11.0")
         self.assertEqual(specialist_checks(release, "general"), [])
 
     def test_the_release_is_found_among_the_documents_of_a_filing(self) -> None:
@@ -132,15 +149,35 @@ class RiskSectionTests(unittest.TestCase):
         self.assertEqual(found, {"status": "new_risks", "new": [CONTROL]})
 
     def test_a_reworded_risk_is_not_new(self) -> None:
-        found = risk_changes(paragraphs(_risks(SUPPLY_REWORDED)), paragraphs(_risks(SUPPLY)))
+        for reworded, before in (
+            (SUPPLY_REWORDED, SUPPLY),
+            (
+                "The company is subject to the risks of adverse impacts from legal proceedings and investigations.",
+                "Our financial condition could be adversely impacted by unfavorable results of a legal proceeding or investigation.",
+            ),
+        ):
+            with self.subTest(reworded):
+                found = risk_changes(paragraphs(_risks(reworded)), paragraphs(_risks(before)))
+                self.assertEqual(found, {"status": "no_new_risks", "new": []})
 
-        self.assertEqual(found, {"status": "no_new_risks", "new": []})
+    def test_risks_that_share_only_the_usual_words_are_different(self) -> None:
+        new = "New tariffs could materially and adversely affect our business, financial condition and results of operations."
+        known = "A data breach could materially and adversely affect our business, financial condition and results of operations."
+
+        self.assertEqual(risk_changes(paragraphs(_risks(new)), paragraphs(_risks(known)))["new"], [new])
+
+    def test_the_heading_of_the_next_item_is_not_a_risk(self) -> None:
+        # The number has a cell of its own here, as in the reports of Amazon and AMD.
+        next_item = "Unregistered Sales of Equity Securities, Use of Proceeds and Purchases"
+        report = f"<p>Item 1A. Risk Factors</p><p><b>{SUPPLY}</b></p><table><tr><td>Item 2.</td><td><b>{next_item}</b></td></tr></table>"
+
+        self.assertEqual(risk_changes(paragraphs(report), paragraphs(_risks(SUPPLY))), {"status": "no_new_risks", "new": []})
 
     def test_a_short_section_is_read_for_what_it_says(self) -> None:
         for text, status in (
             ("There have been no material changes to the risk factors in our annual report.", "unchanged"),
-            ("Except for the risk below, there were no material changes to our risk factors.", "points_to_annual_report"),
-            ("See the risk factors in our annual report.", "points_to_annual_report"),
+            ("Except for the risk below, there were no material changes to our risk factors.", "names_none"),
+            ("See the risk factors in our annual report.", "names_none"),
         ):
             with self.subTest(text):
                 report = paragraphs(f"<p>Item 1A. Risk Factors</p><p>{text}</p><p>Item 2. Properties</p>")

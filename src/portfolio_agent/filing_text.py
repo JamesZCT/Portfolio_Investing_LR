@@ -96,8 +96,9 @@ class _Paragraphs(HTMLParser):
 
     def handle_data(self, data: str) -> None:
         # A raised number is the mark of a footnote. Kept, it would turn "a ratio of 13.9%" into "a ratio3 of 13.9%".
-        footnote = bool(self._open) and self._open[-1][2] and re.fullmatch(r"[\s\d,()*a-zA-Z†‡]{0,6}", data)
-        if not self._hidden and not footnote:
+        if bool(self._open) and self._open[-1][2] and re.fullmatch(r"[\s\d,()*a-zA-Z†‡]{0,6}", data):
+            data = " " if re.search(r"\s", data) else ""
+        if not self._hidden:
             self._text.append((data, bool(self._open) and self._open[-1][1]))
 
     def end_block(self) -> None:
@@ -132,7 +133,8 @@ class _Paragraphs(HTMLParser):
         cells, self._cells = self._cells or [], None
         written = [cell for cell in cells if len(cell.text.split()) >= WORDS_IN_A_SENTENCE]
         if written and len(cells) <= 2:
-            self.found.extend(written)
+            # A bullet beside the sentence says nothing. Words do, such as "Item 2." beside a long heading.
+            self.found.extend(cell for cell in cells if re.search(r"[A-Za-z]{2}", cell.text))
         elif cells:
             self.found.append(Paragraph(" | ".join(cell.text for cell in cells), is_table_row=True))
 

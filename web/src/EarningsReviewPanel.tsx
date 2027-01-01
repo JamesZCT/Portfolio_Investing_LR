@@ -42,8 +42,8 @@ const STATEMENTS: Record<string, [string, string]> = {
 };
 
 const NOT_SAID: Record<string, [string, string]> = {
-  guidance: ["None in the release. Some companies give it only on the call.", "新闻稿里没有。有些公司只在电话会议上给出。"],
-  capital: ["Nothing about dividends, buybacks or deals in the release.", "新闻稿里没有提到分红、回购或收购。"]
+  guidance: ["None found in the release. Some companies give it only on the call.", "新闻稿里没有找到。有些公司只在电话会议上给出。"],
+  capital: ["Nothing found in the release about dividends, buybacks or deals.", "新闻稿里没有找到分红、回购或收购的内容。"]
 };
 
 const READING: Record<string, [string, string]> = {
@@ -53,11 +53,11 @@ const READING: Record<string, [string, string]> = {
 };
 
 const RISK_SECTION: Record<string, [string, string]> = {
-  new_risks: ["Named in this report, and not in the annual report before it:", "这份报告提到、而之前的年报没有的风险："],
+  new_risks: ["Headings that the annual report before it did not have. An old risk in new words can be among them.", "之前的年报没有的标题，其中可能有换了说法的旧风险。"],
   no_new_risks: ["The report repeats the risks of the last annual report. No new one was found.", "报告重复了上一份年报的风险，没有发现新的。"],
   unchanged: ["The company says that its risks have not changed since the last annual report.", "公司称，自上一份年报以来风险没有变化。"],
-  points_to_annual_report: ["The report only points to the risks in the last annual report.", "报告只是指向上一份年报里的风险。"],
-  no_section: ["The report has no risk section.", "报告没有风险部分。"],
+  names_none: ["The section names no risk itself. It points to another place, usually the last annual report.", "这一部分没有列出风险，只是指向别处，通常是上一份年报。"],
+  no_section: ["The report has no section “Item 1A. Risk Factors”.", "报告没有“Item 1A. Risk Factors”这一部分。"],
   not_compared: ["The risks could not be compared with the last annual report.", "无法与上一份年报的风险对比。"]
 };
 
@@ -214,7 +214,7 @@ function Quotes({ review, tr }: { review: EarningsReview; tr: Translate }) {
         {checks.map(({ id, text }) => (
           <div key={id}>
             <dt>{named(SPECIALIST_CHECKS, id, tr)}</dt>
-            <dd>{text ? `“${text}”` : tr("Not in the release. Look it up in the report before you rely on this review.", "新闻稿里没有。依赖这份解读之前，请先到报告里查。")}</dd>
+            <dd>{text ? `“${text}”` : tr("Not found in the release. Look it up in the report before you rely on this review.", "新闻稿里没有找到。依赖这份解读之前，请先到报告里查。")}</dd>
           </div>
         ))}
       </dl>
@@ -281,7 +281,8 @@ function amount(value: number, unit: Figure["unit"]) {
 
 function changeText({ change, unit }: Figure, tr: Translate) {
   if (change === null) return "–";
-  const signed = `${change > 0 ? "+" : ""}${change.toFixed(1)}`;
+  const tenths = Math.round(change * 10) / 10 || 0;
+  const signed = `${tenths > 0 ? "+" : ""}${tenths.toFixed(1)}`;
   return unit === "percent" ? `${signed} ${tr("points", "个百分点")}` : `${signed}%`;
 }
 

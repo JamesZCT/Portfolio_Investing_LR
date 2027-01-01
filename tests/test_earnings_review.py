@@ -140,6 +140,11 @@ class FiguresTests(unittest.TestCase):
 
         self.assertIn("Operating margin 22.8%", review["takeaway"]["en"])
 
+    def test_a_tiny_fall_is_not_shown_as_minus_zero(self) -> None:
+        review = _review(_Sec({(OPERATING_INCOME, QUARTER): (329.9, 300)}))
+
+        self.assertIn("Operating margin 30.0% (+0.0 points)", review["takeaway"]["en"])
+
     def test_the_takeaway_says_what_it_compares(self) -> None:
         self.assertEqual(
             _review(_Sec())["takeaway"]["en"],
@@ -167,7 +172,7 @@ class WarningTests(unittest.TestCase):
         for figures, expected in (
             ({(NET_INCOME, QUARTER): (-50, 200)}, ["loss"]),
             ({(NET_INCOME, QUARTER): (150, 200)}, ["profit_down"]),
-            ({(REVENUE, QUARTER): (950, 1000)}, ["revenue_down", "slower_growth"]),
+            ({(REVENUE, QUARTER): (950, 1000)}, ["revenue_down"]),
             ({(OPERATING_INCOME, QUARTER): (300, 300)}, ["margin_down"]),
             ({(CASH_FLOW, SO_FAR): (450, 700)}, ["cash_below_profit"]),
             ({("LongTermDebtNoncurrent", LAST_DAY): (800, 500)}, ["debt_up"]),
@@ -184,6 +189,18 @@ class WarningTests(unittest.TestCase):
 
     def test_a_large_rise_of_a_small_amount_is_no_warning(self) -> None:
         self.assertEqual(_warnings(_Sec({("LongTermDebtNoncurrent", LAST_DAY): (20, 10), (CAPEX, SO_FAR): (30, 10)})), [])
+
+    def test_payouts_that_are_hardly_above_the_free_cash_flow_are_no_warning(self) -> None:
+        # Together with dividends of 100, this is 720 paid out of 700.
+        self.assertEqual(_warnings(_Sec({("PaymentsForRepurchaseOfCommonStock", SO_FAR): (620, 150)})), [])
+
+    def test_payouts_without_any_free_cash_flow_are_described_as_such(self) -> None:
+        review = _review(_Sec({(NET_INCOME, SO_FAR): (90, 580), (CASH_FLOW, SO_FAR): (80, 700)}))
+
+        self.assertEqual(
+            review["risk"]["en"],
+            "Buybacks and dividends of $300.0M were paid although the free cash flow was negative (-$20.0M).",
+        )
 
     def test_bills_and_stock_that_grow_with_sales_are_no_warning(self) -> None:
         figures = {

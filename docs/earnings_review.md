@@ -10,7 +10,7 @@ The review describes. It changes no score, signal, target weight or position siz
 | --- | --- | --- |
 | Figures | The SEC's data set of tagged values (`companyfacts`). Only values that the reviewed report itself filed are used, so both sides of a comparison come from the same document. | Reported |
 | Operating margin, free cash flow, debt | Worked out from those figures. Companies tag different parts of their debt, so the largest reading counts. | Calculated |
-| Guidance, use of capital, checks for a kind of business | Whole sentences and table rows from the newest earnings release (the exhibit of the 8-K with item 2.02). Rules choose them and never rewrite one. | In quotation marks |
+| Guidance, use of capital, checks for a kind of business | Whole sentences, list items and table rows from the newest earnings release (the exhibit of the 8-K with item 2.02). Rules choose them and never rewrite one. | In quotation marks |
 | New risks | Headings in the report's risk section that the annual report before it did not have. | In quotation marks |
 | AI reading (optional) | A local model that sees only the parts above. | Inference, with the evidence below each sentence |
 
@@ -30,15 +30,15 @@ A rule runs only when the report has the figures that it needs. The page says ho
 | More debt | Debt rose by 25% or more since the last fiscal year, and by 5% of a year's sales |
 | Unpaid bills, inventory | Each rose by 25% or more, faster than sales, and by 1% of a year's sales |
 | More capital spending | It rose by 50% or more, and by 2% of a year's sales |
-| Payouts above cash | Buybacks and dividends are higher than the free cash flow |
-| Slower growth | Revenue grows 5 points slower than in the last fiscal year |
+| Payouts above cash | Buybacks and dividends are more than 5% above the free cash flow |
+| Slower growth | Revenue grows 5 points slower than in the last fiscal year. A fall of 2% or more has its own warning |
 | Dilution | The share count rose by 2% or more |
 | Pay in shares | It is 10% of revenue or more |
 | Other new risks | The risk section has other new headings |
 
 Cash flow and debt are not judged for banks, insurers, other financial companies and REITs, because money or property is what they trade in. The thresholds are this project's own judgment. They have not been tested against later returns.
 
-For some kinds of business the general figures are not enough. The page then asks for these points, and says "Not in the release" when the company did not mention one:
+For some kinds of business the general figures are not enough. The page then asks for these points, and says so when it did not find one in the release:
 
 - Banks: CET1 capital ratio, net interest income or margin, credit quality
 - Insurers: claims ratio, reserves
@@ -47,16 +47,21 @@ For some kinds of business the general figures are not enough. The page then ask
 
 ## The AI reading
 
-The model writes at most one sentence each on guidance, use of capital, the main risk and what changed, in English and Chinese. Each sentence has to name the evidence that it rests on. A sentence is dropped when its evidence does not exist, when one of its numbers is not in that evidence, or when it gives advice. This catches wrong numbers. It cannot catch a wrong emphasis, so the page shows the evidence under each sentence and calls the reading an inference.
+The model writes one sentence each on guidance, use of capital, the main risk and what changed, in English and Chinese.
+
+- Rules choose the evidence for each topic. A topic without evidence is not asked for. In a trial, `qwen3:14b` filled such a gap with what it remembered, such as an oil-price risk that the review did not contain.
+- A sentence is dropped when one of its numbers is not in the evidence of its topic, or when it gives advice. Numbers are compared with their units, also in Chinese: $130.0 billion and 1300 亿美元 are the same, 13% and 13 weeks are not.
+- The page shows the evidence under each sentence. The check catches a wrong number, not a wrong word or emphasis, so the reading is called an inference.
 
 Without a local model the page works the same, only without these sentences.
 
 ## What it cannot do
 
-- It has no call transcripts. Most companies do not file them with the SEC, and this project copies none from other services. Guidance that was only given on the call is missing, and the page says that the release has none.
+- It has no call transcripts. Most companies do not file them with the SEC, and this project copies none from other services. Guidance that was only given on the call is missing.
 - An earnings release comes out before the report. Until the report is filed, the quotes are from the newer results and the figures from the report before. The page says so.
 - Some figures reach the SEC's data set late, and a company can use a tag of its own. The figure is then missing and fewer rules run. A review without any figures is tried again on every run.
-- New risks are found by comparing words. A new risk in old words can be missed, and an old risk in new words can be called new.
+- Rules can miss guidance that stands in an unusual layout. The page therefore says "None found".
+- New risks are found by comparing headings. A new risk under an old heading is missed, and an old risk in new words can be called new.
 - Companies that file no 10-Q or 10-K, such as foreign ones that file a 20-F, have no review.
 
 ## Running it
