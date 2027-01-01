@@ -52,6 +52,8 @@ PROVISION_TAGS = (
 )
 RECEIVABLES_TAGS = ("AccountsReceivableNetCurrent",)
 INVENTORY_TAGS = ("InventoryNet",)
+# A day-old list would bring back the report before the newest one, and replace the review that another machine made.
+MAX_AGE_HOURS = 1
 # Cash flow and debt mean something else for a business whose goods are money or property.
 WITHOUT_CASH_CHECKS = {"bank", "insurance", "financial", "reit"}
 
@@ -108,7 +110,7 @@ def update_reviews(
 
 
 def review_company(ticker: str, client: SecFundamentalsClient, known: dict[str, Any] | None = None) -> dict[str, Any]:
-    submissions = client.submissions(ticker)
+    submissions = client.submissions(ticker, max_age_hours=MAX_AGE_HOURS)
     report, annual_report, release = find_filings(submissions)
     if report is None:
         raise LookupError(f"{ticker} has filed no 10-Q or 10-K.")
@@ -125,7 +127,7 @@ def review_company(ticker: str, client: SecFundamentalsClient, known: dict[str, 
     return build_review(
         ticker,
         submissions,
-        client.company_facts(ticker).get("facts", {}).get("us-gaap", {}),
+        client.company_facts(ticker, max_age_hours=MAX_AGE_HOURS).get("facts", {}).get("us-gaap", {}),
         report_text,
         read(annual_report.url) if annual_report and needs_annual_report else None,
         release_url,
@@ -175,7 +177,7 @@ def build_review(
         "business_model": model,
         "report": asdict(report),
         "annual_report": asdict(annual_report) if annual_report and annual_report_text else None,
-        "release": {**asdict(release), "url": release_url} if release and release_url else None,
+        "release": {**asdict(release), "url": release_url} if release else None,
         "release_is_newer": bool(release and release.filed > report.filed),
         "takeaway": _takeaway(figures, report.form, growth_before),
         "risk": checks.warnings[0]["text"] if checks.warnings else _no_warning(checks.run if figures else 0),
@@ -268,9 +270,10 @@ def _figures(filed: FiledFigures, model: str) -> list[dict[str, Any]]:
         rows.append(
             {
                 "id": name,
-                "value": round(figure.value, 2),
-                "before": round(before, 2) if before is not None else None,
-                "change": round(change, 1) if change is not None else None,
+                # More digits than anyone shows, because rounding twice can turn 22.846% into 22.9%.
+                "value": round(figure.value, 4),
+                "before": round(before, 4) if before is not None else None,
+                "change": round(change, 4) if change is not None else None,
                 "unit": unit,
                 "weeks": round((figure.days + 1) / 7) if figure.days else 0,
                 "before_end": figure.before_end,
@@ -322,7 +325,7 @@ def _run_checks(filed: FiledFigures, model: str, growth_before: float | None, ri
     compared = risks["status"] in {"new_risks", "no_new_risks", "unchanged"}
     severe = [risk for risk in risks["new"] if re.search(SEVERE_RISK, risk, re.IGNORECASE)]
     if compared:
-        heading = severe[0] if severe else ""
+        heading = _shortened(severe[0]) if severe else ""
         checks.add("severe_risk", bool(severe), f"New in the risk section: “{heading}”", f"风险部分新增：“{heading}”")
     revenue = _revenue(filed, model)
     _check_income(checks, filed, model, revenue)
@@ -354,7 +357,7 @@ def _run_checks(filed: FiledFigures, model: str, growth_before: float | None, ri
         )
     if compared:
         others = [risk for risk in risks["new"] if risk not in severe]
-        first = others[0] if others else ""
+        first = _shortened(others[0]) if others else ""
         checks.add(
             "new_risks",
             bool(others),
@@ -500,19 +503,23 @@ def _share(part: Figure | None, whole: Figure | None) -> Figure | None:
 
 def _release(
     release: Filing, client: SecFundamentalsClient, read: Callable[[str], list[Paragraph]]
-) -> tuple[str | None, list[Paragraph]]:
+) -> tuple[str, list[Paragraph]]:
+    """The exhibit with the earnings release. Without one the results stand in the filing itself."""
     index_page = client.download(f"{release.folder}/{release.accession}-index.htm").decode("utf-8", errors="replace")
-    first: tuple[str | None, list[Paragraph]] = (None, [])
-    for url in exhibits(index_page)[:3]:
-        text = read(url)
-        if is_earnings_release(text):
-            return url, text
-        first = first if first[0] else (url, text)
-    return first
+    documents = []
+    for url in exhibits(index_page)[:3] or [release.url]:
+        documents.append((url, read(url)))
+        if is_earnings_release(documents[-1][1]):
+            return documents[-1]
+    return documents[0]
 
 
 def _accessions(review: dict[str, Any]) -> tuple[str, str | None]:
     return review["report"]["accession"], review["release"] and review["release"]["accession"]
+
+
+def _shortened(heading: str, longest: int = 150) -> str:
+    return heading if len(heading) <= longest else f"{heading[:longest].rsplit(' ', 1)[0].rstrip(',;')} …"
 
 
 def _days(row: dict[str, Any]) -> int:

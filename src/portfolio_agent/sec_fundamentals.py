@@ -134,15 +134,17 @@ class SecFundamentalsClient:
     def research_ticker(self, ticker: str, quote: dict[str, Any]) -> dict[str, Any]:
         return assess_company_facts(ticker, quote, self.submissions(ticker), self.company_facts(ticker))
 
-    def submissions(self, ticker: str) -> dict[str, Any]:
+    def submissions(self, ticker: str, *, max_age_hours: int = 12) -> dict[str, Any]:
         """The company's list of filings, newest first."""
         cik = self._cik(ticker)
-        return self._cached_json(SEC_SUBMISSIONS_URL.format(cik=cik), f"submissions-{cik:010d}.json", ttl_hours=12)
+        url, name = SEC_SUBMISSIONS_URL.format(cik=cik), f"submissions-{cik:010d}.json"
+        return self._cached_json(url, name, ttl_hours=max_age_hours)
 
-    def company_facts(self, ticker: str) -> dict[str, Any]:
+    def company_facts(self, ticker: str, *, max_age_hours: int = 22) -> dict[str, Any]:
         """Every figure that the company tagged in its filings."""
         cik = self._cik(ticker)
-        return self._cached_json(SEC_COMPANY_FACTS_URL.format(cik=cik), f"companyfacts-{cik:010d}.json", ttl_hours=22)
+        url, name = SEC_COMPANY_FACTS_URL.format(cik=cik), f"companyfacts-{cik:010d}.json"
+        return self._cached_json(url, name, ttl_hours=max_age_hours)
 
     def filing_history(self, ticker: str) -> dict[str, Any]:
         """Every value this app uses from a company's filings, each with the day it was filed.

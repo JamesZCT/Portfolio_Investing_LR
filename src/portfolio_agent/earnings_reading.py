@@ -68,9 +68,17 @@ LONGEST_SENTENCE = 400
 
 
 def read_reviews(
-    payload: dict[str, Any], ask: Callable[[str], str | None], model: str, *, reread: bool = False
+    payload: dict[str, Any],
+    ask: Callable[[str], str | None],
+    model: str,
+    *,
+    reread: bool = False,
+    save: Callable[[], None] = lambda: None,
 ) -> dict[str, int]:
-    """Add a reading to the reviews that have none, or to all with `reread`. Returns what happened."""
+    """Add a reading to the reviews that have none, or to all with `reread`. Returns what happened.
+
+    `save` is called after each company, so that a run that is stopped keeps what it has.
+    """
     counts = {"read": 0, "sentences": 0, "dropped": 0, "without_answer": 0}
     unanswered = 0
     for review in payload["companies"]:
@@ -94,8 +102,8 @@ def read_reviews(
             "sentences": sentences,
             "dropped": dropped,
         }
-    if counts["read"]:
         payload["updated_at"] = datetime.now(timezone.utc).isoformat()
+        save()
     return counts
 
 
