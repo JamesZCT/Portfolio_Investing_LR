@@ -6,19 +6,25 @@ on:
       publish: {default: false, required: true, type: boolean}
       deploy_to_netlify: {default: false, required: true, type: boolean}
 permissions:
-  contents: read
+  contents: write
 concurrency:
-  group: claude-trial-missing
+  group: claude-trial-fetch
 jobs:
-  look:
+  trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     env:
       SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-      PYTHONPATH: src
     steps:
       - uses: actions/checkout@v6
+        with: {fetch-depth: 1}
       - uses: actions/setup-python@v6
-        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt}
-      - run: pip install -q -r requirements.txt
-      - run: python trial/missing.py
+        with: {python-version: "3.12"}
+      - run: pip install -q "httpx>=0.28.0"
+      - name: Fetch the documents
+        run: PYTHONPATH=src python trial/fetch.py AMD AMZN AMT PG MS C MRK ABBV GS F INTC UBER TSLA HD BLK BRK-B NKE ORCL WMT DIS CMCSA T PFE BA GOOGL META GE GM SBUX MCD CVX COP DUK CAT LLY VZ KO WFC EQIX NEE NFLX SPG
+      - name: Keep the result on this throwaway branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trial/data && git commit -qm "Trial: SEC documents (throwaway branch)" && git push origin "HEAD:refs/heads/claude/trial-refresh"
