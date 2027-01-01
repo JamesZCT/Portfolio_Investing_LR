@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
     env:
       PYTHONPATH: src
     steps:
@@ -32,7 +32,7 @@ jobs:
           OLLAMA_MODELS=/mnt/models nohup ollama serve > /tmp/ollama.log 2>&1 &
           sleep 5
           time ollama pull qwen3:14b > /dev/null 2>&1
-      - run: python trial/ask.py ${{ matrix.part }} 10
+      - run: python trial/ask.py ${{ matrix.part }} 14
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "answers-${{ matrix.part }}", path: trial/out, retention-days: 3}
