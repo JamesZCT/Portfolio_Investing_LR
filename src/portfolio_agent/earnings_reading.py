@@ -24,13 +24,8 @@ TOPICS = {
     "main_risk": "the warning that matters most, usually the first one",
     "what_changed": "how the business did against the year before",
 }
-MONEY_FIGURES = {
-    "capital_spending": "Capital spending",
-    "free_cash_flow": "Free cash flow",
-    "buybacks": "Share buybacks",
-    "dividends": "Dividends paid",
-    "debt": "Debt",
-}
+MONEY_FIGURES = {"capital_spending": "Capital spending", "free_cash_flow": "Free cash flow", "debt": "Debt"}
+PAYOUT_FIGURES = {"buybacks": "Share buybacks", "dividends": "Dividends paid"}
 BUSINESS_FIGURES = {
     "revenue": "Revenue",
     "operating_margin": "Operating margin",
@@ -108,11 +103,14 @@ def evidence(review: dict[str, Any]) -> dict[str, dict[str, str]]:
     for statement in review["statements"]:
         said[statement["topic"]].append(" ".join(filter(None, (statement["context"], statement["text"]))))
     figures = {figure["id"]: figure for figure in review["figures"]}
+    # The company's words about payouts are often for the quarter, and the figures for the year so far. Given both, the
+    # model adds them up.
+    payouts = said["capital"] or _figure_lines(figures, PAYOUT_FIGURES)
     risks = review["risk_factors"]["new"]
     severe = [risk for risk in risks if re.search(SEVERE_RISK, risk, re.IGNORECASE)]
     found = {
         "guidance": said["guidance"],
-        "capital": said["capital"] + _figure_lines(figures, MONEY_FIGURES),
+        "capital": payouts + _figure_lines(figures, MONEY_FIGURES),
         # The warnings about new risks are left out, because the risks stand here in full.
         "main_risk": [f"New in the risk section: {risk}" for risk in severe]
         + [warning["text"]["en"] for warning in review["warnings"] if not warning["id"].endswith(("_risk", "_risks"))]
@@ -143,11 +141,12 @@ Topics, each with its evidence:
 Rules:
 - Use only the evidence of the topic. Choose the one to three lines that matter most, put their ids in "sources", and write the sentence from these lines.
 - Say only what the lines say. Add no cause, consequence or opinion, and give no advice.
-- Copy numbers as they are. Do not work out new ones.
+- Copy numbers as they are. Do not work out new ones. Lines can cover different periods: name the period of an amount that is not for the quarter.
 - "en" has at most 30 words. "zh" says the same in natural Simplified Chinese.
+- Amounts in Chinese: {_amounts_in_chinese(topics)}
 
 Example for another company:
-"what_changed": {{"sources": ["W1", "W3"], "en": "Revenue rose 12% to $4.1B, while net income fell 5% to $0.6B.", "zh": "营收增长 12%，达到 $4.1B；净利润下降 5%，降至 $0.6B。"}}
+"what_changed": {{"sources": ["W1", "W3"], "en": "Revenue rose 12% to $4.1B, while net income fell 5% to $610.0M.", "zh": "营收增长 12%，达到 41 亿美元；净利润下降 5%，降至 6.1 亿美元。"}}
 
 Answer with JSON that has these keys: {", ".join(facts)}."""
 
@@ -218,17 +217,29 @@ def _holds(text: str, number: tuple[float, float, str]) -> bool:
 
 
 def _numbers(text: str) -> list[tuple[float, float, str]]:
-    """Each number as its digits, its value and its kind, so that $130.0 billion, $130B and 1300 亿 are the same."""
-    found = []
+    return [_number(match) for match in NUMBER.finditer(text)]
+
+
+def _number(match: re.Match[str]) -> tuple[float, float, str]:
+    """A number as its digits, its value and its kind, so that $130.0 billion, $130B and 1300 亿 are the same."""
+    digits = float(match["digits"].replace(",", ""))
+    unit, size = (match["unit"] or "").lower(), (match["size"] or "").lower()
+    if size:
+        return digits, digits * (SIZES.get(size) or SIZES[size[0]]), "amount"
+    if unit in {"%", "percent"}:
+        return digits, digits, "percent"
+    return digits, digits, "points" if unit.endswith(("point", "points", "百分点")) else unit and "time"
+
+
+def _amounts_in_chinese(text: str) -> str:
+    """"$4.1B = 41 亿美元" for each dollar amount. Without it, a small model is often wrong by a factor of ten."""
+    found = {}
     for match in NUMBER.finditer(text):
-        digits = float(match["digits"].replace(",", ""))
-        unit, size = (match["unit"] or "").lower(), (match["size"] or "").lower()
-        if size:
-            found.append((digits, digits * (SIZES.get(size) or SIZES[size[0]]), "amount"))
-        else:
-            points = unit.endswith(("point", "points", "百分点"))
-            found.append((digits, digits, "points" if points else "percent" if unit in {"%", "percent"} else unit and "time"))
-    return found
+        _, value, kind = _number(match)
+        if kind == "amount" and text[match.start() - 1] == "$":
+            in_chinese = f"{value / 1e8:g} 亿美元" if value >= 1e8 else f"{value / 1e4:g} 万美元"
+            found[text[match.start() - 1 : match.end()]] = in_chinese
+    return ", ".join(f"{amount} = {in_chinese}" for amount, in_chinese in found.items())
 
 
 def _subject(review: dict[str, Any]) -> str:
