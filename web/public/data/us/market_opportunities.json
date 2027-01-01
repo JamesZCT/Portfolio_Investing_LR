@@ -1,7 +1,7 @@
 {
   "action_counts": {
     "buy_candidate": 167,
-    "hold_watch": 780,
+    "hold_watch": 779,
     "sell_avoid": 280
   },
   "buy_candidates": [
@@ -96,11 +96,11 @@
       "earnings_date_is_estimate": true,
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
-      "eps_forward": 8.65,
-      "eps_forward_growth_pct": 23.4,
+      "eps_forward": 6.7,
+      "eps_forward_growth_pct": -4.42,
       "eps_ttm": 7.01,
       "exchange": "NYSE",
-      "forward_pe": 3.96,
+      "forward_pe": 5.11,
       "market_cap": 4129817600.0,
       "name": "ZIM Integrated Shipping Service",
       "next_earnings_date": "2026-11-18",
@@ -115,7 +115,7 @@
         "confidence": "low",
         "decision": "wait_for_earnings",
         "decision_label": "Wait for earnings",
-        "decision_score": 86.8,
+        "decision_score": 74.1,
         "earnings": {
           "assessment": "Insufficient comparable filing history",
           "filed_at": "2026-03-09",
@@ -147,7 +147,7 @@
           "Debt could not be read from the filing data. Check the balance sheet before acting."
         ],
         "scorecard": {
-          "earnings": 67.7,
+          "earnings": 28.0,
           "financial_strength": null,
           "quality": null,
           "trend": 89.6,
@@ -423,8 +423,8 @@
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
       "eps_forward": 6.07,
-      "eps_forward_growth_pct": 57.96,
-      "eps_ttm": 3.84,
+      "eps_forward_growth_pct": 62.62,
+      "eps_ttm": 3.73,
       "exchange": "NYSE",
       "forward_pe": 37.59,
       "market_cap": 288081018880.0,
@@ -476,7 +476,7 @@
       "return_1y_pct": 70.67,
       "score": 88.0,
       "ticker": "ANET",
-      "trailing_pe": 59.38
+      "trailing_pe": 61.13
     },
     {
       "action": "buy_candidate",
@@ -553,10 +553,10 @@
       "entry_label": "Trend candidate",
       "entry_posture": "trend_candidate",
       "eps_forward": 1.91,
-      "eps_forward_growth_pct": 12.91,
+      "eps_forward_growth_pct": 12.89,
       "eps_ttm": 1.69,
       "exchange": "NYSE",
-      "forward_pe": 23.79,
+      "forward_pe": 23.8,
       "market_cap": 5707585536.0,
       "name": "Concentra Group Holdings Parent",
       "next_earnings_date": "2026-11-05",
@@ -617,16 +617,16 @@
       "earnings_date_is_estimate": true,
       "entry_label": "Trend candidate",
       "entry_posture": "trend_candidate",
-      "eps_forward": 12.43,
-      "eps_forward_growth_pct": 20.72,
-      "eps_ttm": 10.3,
+      "eps_forward": 12.51,
+      "eps_forward_growth_pct": 18.55,
+      "eps_ttm": 10.55,
       "exchange": "NYSE",
-      "forward_pe": 19.69,
+      "forward_pe": 19.57,
       "market_cap": 27696328704.0,
       "name": "Darden Restaurants, Inc.",
       "next_earnings_date": "2026-12-18",
       "price": 244.79,
-      "price_to_book": 13.41,
+      "price_to_book": 13.84,
       "profitable": true,
       "range_position": 0.91,
       "range_width_pct": 27.45,
@@ -636,7 +636,7 @@
         "confidence": "low",
         "decision": "research_buy",
         "decision_label": "Research-qualified",
-        "decision_score": 78.9,
+        "decision_score": 78.2,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -654,11 +654,11 @@
           "Low-confidence decision until SEC filing facts are available."
         ],
         "scorecard": {
-          "earnings": 78.9,
+          "earnings": 75.8,
           "financial_strength": null,
           "quality": null,
           "trend": 87.0,
-          "value": 64.2
+          "value": 65.2
         },
         "sector": "Unclassified",
         "source": {
@@ -671,7 +671,7 @@
       "return_1y_pct": 30.76,
       "score": 87.0,
       "ticker": "DRI",
-      "trailing_pe": 23.77
+      "trailing_pe": 23.2
     },
     {
       "action": "buy_candidate",
@@ -748,8 +748,8 @@
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
       "eps_forward": 3.27,
-      "eps_forward_growth_pct": -11.34,
-      "eps_ttm": 3.69,
+      "eps_forward_growth_pct": -18.62,
+      "eps_ttm": 4.02,
       "exchange": "NYSE",
       "forward_pe": 40.01,
       "market_cap": 10637600768.0,
@@ -766,7 +766,7 @@
         "confidence": "low",
         "decision": "wait_watch",
         "decision_label": "Wait / watch",
-        "decision_score": 53.0,
+        "decision_score": 54.0,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -788,7 +788,7 @@
           "financial_strength": null,
           "quality": null,
           "trend": 86.8,
-          "value": 13.6
+          "value": 17.8
         },
         "sector": "Unclassified",
         "source": {
@@ -801,7 +801,7 @@
       "return_1y_pct": 187.29,
       "score": 86.8,
       "ticker": "HNGE",
-      "trailing_pe": 35.47
+      "trailing_pe": 32.56
     },
     {
       "action": "buy_candidate",
@@ -813,8 +813,8 @@
       "entry_label": "Wait for pullback",
       "entry_posture": "wait_for_pullback",
       "eps_forward": 1.37,
-      "eps_forward_growth_pct": 11.01,
-      "eps_ttm": 1.23,
+      "eps_forward_growth_pct": 13.79,
+      "eps_ttm": 1.2,
       "exchange": "NasdaqGS",
       "forward_pe": 23.66,
       "market_cap": 4638406656.0,
@@ -831,7 +831,7 @@
         "confidence": "low",
         "decision": "research_buy",
         "decision_label": "Research-qualified",
-        "decision_score": 72.0,
+        "decision_score": 73.0,
         "earnings": {
           "assessment": "Filing review pending",
           "filed_at": null,
@@ -849,11 +849,11 @@
           "Low-confidence decision until SEC filing facts are available."
         ],
         "scorecard": {
-          "earnings": 65.0,
+          "earnings": 69.0,
           "financial_strength": null,
           "quality": null,
           "trend": 86.7,
-          "value": 54.0
+          "value": 53.1
         },
         "sector": "Unclassified",
         "source": {
@@ -866,7 +866,7 @@
       "return_1y_pct": 101.18,
       "score": 86.7,
       "ticker": "MGNI",
-      "trailing_pe": 26.27
+      "trailing_pe": 26.92
     }
   ],
   "deep_research": {
@@ -876,7 +876,7 @@
     "researched_count": 15,
     "status": "available"
   },
-  "generated_at": "2027-01-01T13:37:54.241855+00:00",
+  "generated_at": "2027-01-01T22:33:44.899276+00:00",
   "hold_watch": [
     {
       "action": "hold_watch",
@@ -1217,11 +1217,11 @@
       "earnings_date_is_estimate": true,
       "entry_label": "No entry signal",
       "entry_posture": "not_applicable",
-      "eps_forward": 1.33,
+      "eps_forward": 1.35,
       "eps_forward_growth_pct": null,
       "eps_ttm": -0.18,
       "exchange": "NasdaqGS",
-      "forward_pe": 93.47,
+      "forward_pe": 92.69,
       "market_cap": 15541672960.0,
       "name": "JFrog Ltd.",
       "next_earnings_date": "2026-11-05",
@@ -1267,7 +1267,7 @@
         },
         "risks": [
           "Confirm stock-based compensation, dilution and recurring-revenue durability.",
-          "Valuation is demanding at approximately 93.5x earnings."
+          "Valuation is demanding at approximately 92.7x earnings."
         ],
         "scorecard": {
           "earnings": 92.5,
@@ -1495,11 +1495,11 @@
       "earnings_date_is_estimate": true,
       "entry_label": "No entry signal",
       "entry_posture": "not_applicable",
-      "eps_forward": -4.07,
+      "eps_forward": -4.19,
       "eps_forward_growth_pct": null,
-      "eps_ttm": -7.52,
+      "eps_ttm": -7.04,
       "exchange": "NasdaqGS",
-      "forward_pe": -62.71,
+      "forward_pe": -60.88,
       "market_cap": 103182385152.0,
       "name": "Moderna, Inc.",
       "next_earnings_date": "2026-11-06",
@@ -1627,7 +1627,7 @@
       "entry_posture": "not_applicable",
       "eps_forward": 0.5,
       "eps_forward_growth_pct": null,
-      "eps_ttm": -1.78,
+      "eps_ttm": -1.85,
       "exchange": "NasdaqGS",
       "forward_pe": 64.57,
       "market_cap": 8514305536.0,
@@ -1772,7 +1772,7 @@
       "entry_posture": "avoid_entry",
       "eps_forward": -0.65,
       "eps_forward_growth_pct": null,
-      "eps_ttm": -0.66,
+      "eps_ttm": -0.8,
       "exchange": "NYSE",
       "forward_pe": -5.17,
       "market_cap": 3415917824.0,
@@ -1852,11 +1852,11 @@
       "earnings_date_is_estimate": false,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
-      "eps_forward": -0.79,
+      "eps_forward": -0.91,
       "eps_forward_growth_pct": null,
-      "eps_ttm": -1.72,
+      "eps_ttm": -1.62,
       "exchange": "NasdaqGS",
-      "forward_pe": -13.5,
+      "forward_pe": -11.83,
       "market_cap": 3238566144.0,
       "name": "Applied Digital Corporation",
       "next_earnings_date": "2027-01-07",
@@ -1935,11 +1935,11 @@
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
-      "eps_forward": 0.27,
+      "eps_forward": 0.45,
       "eps_forward_growth_pct": null,
-      "eps_ttm": -4.1,
+      "eps_ttm": -4.08,
       "exchange": "NasdaqGS",
-      "forward_pe": 46.78,
+      "forward_pe": 28.07,
       "market_cap": 5359633920.0,
       "name": "IREN LIMITED",
       "next_earnings_date": "2026-11-05",
@@ -1984,7 +1984,7 @@
           "roic_proxy_pct": -17.3
         },
         "risks": [
-          "Valuation is demanding at approximately 46.8x earnings."
+          "Review company-specific competition, management and concentration before sizing a position."
         ],
         "scorecard": {
           "earnings": 61.7,
@@ -2099,11 +2099,11 @@
       "earnings_date_is_estimate": true,
       "entry_label": "Avoid new entry",
       "entry_posture": "avoid_entry",
-      "eps_forward": 0.04,
+      "eps_forward": 0.05,
       "eps_forward_growth_pct": null,
-      "eps_ttm": -1.1,
+      "eps_ttm": -1.06,
       "exchange": "NasdaqGS",
-      "forward_pe": 222.76,
+      "forward_pe": 195.66,
       "market_cap": 3548780032.0,
       "name": "Galaxy Digital Inc.",
       "next_earnings_date": "2026-10-27",
@@ -2148,7 +2148,7 @@
           "roic_proxy_pct": null
         },
         "risks": [
-          "Valuation is demanding at approximately 222.8x earnings."
+          "Valuation is demanding at approximately 195.7x earnings."
         ],
         "scorecard": {
           "earnings": 28.3,
@@ -2183,7 +2183,7 @@
       "entry_posture": "avoid_entry",
       "eps_forward": -1.51,
       "eps_forward_growth_pct": null,
-      "eps_ttm": -2.12,
+      "eps_ttm": -2.15,
       "exchange": "NasdaqGS",
       "forward_pe": -16.49,
       "market_cap": 9950075904.0,
@@ -2304,71 +2304,6 @@
     },
     {
       "action": "sell_avoid",
-      "analyst_rating": null,
-      "average_volume_3m": 9610312.0,
-      "distance_ma200_pct": -55.58,
-      "distance_ma50_pct": -12.83,
-      "earnings_date_is_estimate": true,
-      "entry_label": "Avoid new entry",
-      "entry_posture": "avoid_entry",
-      "eps_forward": -1.18,
-      "eps_forward_growth_pct": null,
-      "eps_ttm": -0.96,
-      "exchange": "NYSE",
-      "forward_pe": -16.29,
-      "market_cap": 3757371904.0,
-      "name": "Oklo Inc.",
-      "next_earnings_date": "2026-11-06",
-      "price": 19.24,
-      "price_to_book": 1.03,
-      "profitable": false,
-      "range_position": 0.02,
-      "range_width_pct": 511.64,
-      "reason": "Below both trend averages; 1Y return -75.3% and price -55.6% vs 200-day average.",
-      "research": {
-        "business_model": "quote_only",
-        "confidence": "low",
-        "decision": "avoid_review",
-        "decision_label": "Avoid / sell review",
-        "decision_score": 11.3,
-        "earnings": {
-          "assessment": "Filing review pending",
-          "filed_at": null,
-          "latest_report_form": null,
-          "net_income_growth_yoy_pct": null,
-          "next_earnings_date": "2026-11-06",
-          "period_end": null,
-          "revenue_growth_yoy_pct": null
-        },
-        "industry": "SEC classification pending",
-        "key_takeaways": [
-          "Below both trend averages; 1Y return -75.3% and price -55.6% vs 200-day average."
-        ],
-        "risks": [
-          "Low-confidence decision until SEC filing facts are available."
-        ],
-        "scorecard": {
-          "earnings": 25.0,
-          "financial_strength": null,
-          "quality": null,
-          "trend": 2.2,
-          "value": null
-        },
-        "sector": "Unclassified",
-        "source": {
-          "name": "Market quote snapshot",
-          "url": "https://finance.yahoo.com/"
-        },
-        "status": "quote_only",
-        "valuation_model": "P/E and forward earnings; filing evidence pending"
-      },
-      "return_1y_pct": -75.27,
-      "score": 2.2,
-      "ticker": "OKLO",
-      "trailing_pe": null
-    },
-    {
-      "action": "sell_avoid",
       "analyst_rating": "2.9 - Hold",
       "average_volume_3m": 44390819.0,
       "distance_ma200_pct": -46.24,
@@ -2430,6 +2365,71 @@
       "return_1y_pct": -73.73,
       "score": 2.2,
       "ticker": "STLA",
+      "trailing_pe": null
+    },
+    {
+      "action": "sell_avoid",
+      "analyst_rating": null,
+      "average_volume_3m": 9610312.0,
+      "distance_ma200_pct": -55.58,
+      "distance_ma50_pct": -12.83,
+      "earnings_date_is_estimate": true,
+      "entry_label": "Avoid new entry",
+      "entry_posture": "avoid_entry",
+      "eps_forward": -1.16,
+      "eps_forward_growth_pct": null,
+      "eps_ttm": -0.96,
+      "exchange": "NYSE",
+      "forward_pe": -16.54,
+      "market_cap": 3757371904.0,
+      "name": "Oklo Inc.",
+      "next_earnings_date": "2026-11-06",
+      "price": 19.24,
+      "price_to_book": 1.03,
+      "profitable": false,
+      "range_position": 0.02,
+      "range_width_pct": 511.64,
+      "reason": "Below both trend averages; 1Y return -75.3% and price -55.6% vs 200-day average.",
+      "research": {
+        "business_model": "quote_only",
+        "confidence": "low",
+        "decision": "avoid_review",
+        "decision_label": "Avoid / sell review",
+        "decision_score": 11.3,
+        "earnings": {
+          "assessment": "Filing review pending",
+          "filed_at": null,
+          "latest_report_form": null,
+          "net_income_growth_yoy_pct": null,
+          "next_earnings_date": "2026-11-06",
+          "period_end": null,
+          "revenue_growth_yoy_pct": null
+        },
+        "industry": "SEC classification pending",
+        "key_takeaways": [
+          "Below both trend averages; 1Y return -75.3% and price -55.6% vs 200-day average."
+        ],
+        "risks": [
+          "Low-confidence decision until SEC filing facts are available."
+        ],
+        "scorecard": {
+          "earnings": 25.0,
+          "financial_strength": null,
+          "quality": null,
+          "trend": 2.2,
+          "value": null
+        },
+        "sector": "Unclassified",
+        "source": {
+          "name": "Market quote snapshot",
+          "url": "https://finance.yahoo.com/"
+        },
+        "status": "quote_only",
+        "valuation_model": "P/E and forward earnings; filing evidence pending"
+      },
+      "return_1y_pct": -75.27,
+      "score": 2.2,
+      "ticker": "OKLO",
       "trailing_pe": null
     },
     {
@@ -2508,7 +2508,7 @@
       "entry_posture": "avoid_entry",
       "eps_forward": 0.4,
       "eps_forward_growth_pct": null,
-      "eps_ttm": -0.66,
+      "eps_ttm": -0.67,
       "exchange": "NYSE",
       "forward_pe": 34.19,
       "market_cap": 7332833792.0,
@@ -2635,11 +2635,11 @@
   },
   "status": "available",
   "universe": {
-    "analyzed_count": 1227,
+    "analyzed_count": 1226,
     "coverage_ratio": 1.0,
     "definition": "US-listed common equities on Nasdaq, NYSE, or NYSE American with market capitalization above $2B and average three-month daily volume above 1M shares.",
-    "eligible_total": 1227,
-    "fetched_count": 1227,
+    "eligible_total": 1226,
+    "fetched_count": 1226,
     "latest_price_date": "2026-12-31"
   }
 }
