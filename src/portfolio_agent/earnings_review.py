@@ -54,6 +54,10 @@ RECEIVABLES_TAGS = ("AccountsReceivableNetCurrent",)
 INVENTORY_TAGS = ("InventoryNet",)
 # A day-old list would bring back the report before the newest one, and replace the review that another machine made.
 MAX_AGE_HOURS = 1
+# In percent. A smaller change says little.
+REVENUE_FALL = -2
+# Payouts that are only a little above the cash of the same months are no news.
+PAYOUTS_ABOVE_CASH = 1.05
 # Cash flow and debt mean something else for a business whose goods are money or property.
 WITHOUT_CASH_CHECKS = {"bank", "insurance", "financial", "reit"}
 
@@ -335,7 +339,8 @@ def _run_checks(filed: FiledFigures, model: str, growth_before: float | None, ri
     if sales is not None and growth_before is not None:
         checks.add(
             "slower_growth",
-            growth_before - sales >= 5,
+            # A fall has its own warning.
+            growth_before - sales >= 5 and sales > REVENUE_FALL,
             f"Revenue growth slowed to {_signed(sales)}%, from {_signed(growth_before)}% in the fiscal year before.",
             f"营收增速放缓至 {_signed(sales)}%，上一财年为 {_signed(growth_before)}%。",
         )
@@ -379,7 +384,7 @@ def _check_income(checks: Checks, filed: FiledFigures, model: str, revenue: Figu
         fell = income.value >= 0 and profit <= -10
         checks.add("profit_down", fell, f"Net income fell {-profit:.0f}%{although}.", f"净利润下降 {-profit:.0f}%{although_zh}。")
     if sales is not None:
-        checks.add("revenue_down", sales <= -2, f"Revenue fell {-sales:.0f}%.", f"营收下降 {-sales:.0f}%。")
+        checks.add("revenue_down", sales <= REVENUE_FALL, f"Revenue fell {-sales:.0f}%.", f"营收下降 {-sales:.0f}%。")
     provision = filed.over(PROVISION_TAGS) if model == "bank" else None
     if provision and provision.change is not None:
         rise = provision.change
@@ -428,12 +433,15 @@ def _check_cash(checks: Checks, filed: FiledFigures, revenue: Figure | None) -> 
     free_cash = _free_cash_flow(filed)
     if free_cash:
         paid = [filed.over(tags, days=so_far) for tags in (BUYBACK_TAGS, DIVIDEND_TAGS)]
-        payouts = sum(figure.value for figure in paid if figure)
+        payouts, left = sum(figure.value for figure in paid if figure), _money(free_cash.value)
+        above, above_zh = f"were above the free cash flow of {left}", f"高于自由现金流 {left}"
+        if free_cash.value < 0:
+            above, above_zh = f"were paid although the free cash flow was negative ({left})", f"而自由现金流为负（{left}）"
         checks.add(
             "payouts_above_cash",
-            payouts > max(free_cash.value, 0),
-            f"Buybacks and dividends of {_money(payouts)} were above the free cash flow of {_money(free_cash.value)}.",
-            f"回购和分红共 {_money(payouts)}，高于自由现金流 {_money(free_cash.value)}。",
+            payouts > PAYOUTS_ABOVE_CASH * max(free_cash.value, 0),
+            f"Buybacks and dividends of {_money(payouts)} {above}.",
+            f"回购和分红共 {_money(payouts)}，{above_zh}。",
         )
 
 
@@ -441,8 +449,8 @@ def _takeaway(figures: list[dict[str, Any]], form: str, growth_before: float | N
     by_id = {figure["id"]: figure for figure in figures}
     if "net_income" not in by_id:
         return {
-            "en": "The SEC's data set does not hold the figures of this report yet.",
-            "zh": "SEC 的数据集里还没有这份报告的数字。",
+            "en": "The SEC's data set does not hold the figures of this report.",
+            "zh": "SEC 的数据集里没有这份报告的数字。",
         }
     en, zh = [], []
     for name, label, label_zh in (("revenue", "Revenue", "营收"), ("net_income", "net income", "净利润"), ("net_interest_income", "net interest income", "净利息收入")):
@@ -531,7 +539,8 @@ def _days_between(start: str, end: str) -> int:
 
 
 def _signed(value: float) -> str:
-    return f"{value:+.0f}" if abs(value) >= 10 else f"{value:+.1f}"
+    # Adding zero turns "-0.0" into "+0.0".
+    return f"{value:+.0f}" if abs(value) >= 10 else f"{round(value, 1) + 0.0:+.1f}"
 
 
 def _money(value: float) -> str:

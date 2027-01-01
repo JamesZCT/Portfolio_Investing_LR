@@ -8,23 +8,71 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: claude-trial-fetch
+  group: claude-trial-final
 jobs:
-  trial:
+  rules:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      PYTHONPATH: src
     steps:
       - uses: actions/checkout@v6
-        with: {fetch-depth: 1}
       - uses: actions/setup-python@v6
-        with: {python-version: "3.12"}
-      - run: pip install -q "httpx>=0.28.0"
-      - name: Fetch the documents
-        run: PYTHONPATH=src python trial/fetch.py AMD AMZN AMT PG MS C MRK ABBV GS F INTC UBER TSLA HD BLK BRK-B NKE ORCL WMT DIS CMCSA T PFE BA GOOGL META GE GM SBUX MCD CVX COP DUK CAT LLY VZ KO WFC EQIX NEE NFLX SPG
-      - name: Keep the result on this throwaway branch
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt}
+      - run: pip install -q -r requirements.txt
+      - name: The portfolio, twice
         run: |
+          mkdir -p trial/out
+          time python scripts/review_earnings.py | tee trial/out/portfolio.log
+          cp web/public/data/us/earnings_reviews.json trial/out/portfolio.json
+          time python scripts/review_earnings.py > /dev/null
+          cmp web/public/data/us/earnings_reviews.json trial/out/portfolio.json && echo "The second run changed nothing." | tee -a trial/out/portfolio.log
+      - name: Many other companies
+        run: |
+          python scripts/review_earnings.py --tickers WMT,PG,KO,HD,LLY,ABBV,MRK,PFE,CVX,COP,GE,CAT,BA,T,VZ,CMCSA,DIS,NKE,MCD,SBUX,GS,MS,WFC,C,BLK,SPG,AMT,EQIX,NEE,DUK,BAC,O,PLD,CRM,PGR,ADBE,SPY,BRK-B,TSM,NFLX,TSLA,AMD,GOOGL,META,AMZN,ORCL,INTC,F,GM,UBER --out trial/out/others.json > trial/out/others.log 2>&1 || true
+          tail -60 trial/out/others.log
+      - uses: actions/upload-artifact@v4
+        with: {name: rules, path: trial/out, retention-days: 3}
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        ticker: [JPM, JNJ, AAPL]
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt}
+      - run: pip install -q -r requirements.txt
+      - name: Start the local model
+        run: |
+          sudo mkdir -p /mnt/models && sudo chmod 777 /mnt/models
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1
+          sudo systemctl stop ollama || true
+          OLLAMA_MODELS=/mnt/models nohup ollama serve > /tmp/ollama.log 2>&1 &
+          sleep 5
+          ollama pull qwen3:14b > /dev/null 2>&1
+      - name: Read the review
+        run: |
+          mkdir -p trial/out
+          python scripts/review_earnings.py --tickers ${{ matrix.ticker }} --out trial/out/reading-${{ matrix.ticker }}.json --model qwen3:14b --timeout 900 | tee trial/out/reading-${{ matrix.ticker }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "reading-${{ matrix.ticker }}", path: trial/out, retention-days: 3}
+  collect:
+    needs: [rules, read]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v5
+        with: {path: trial/out, merge-multiple: true}
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add trial/data && git commit -qm "Trial: SEC documents (throwaway branch)" && git push origin "HEAD:refs/heads/claude/trial-refresh"
+          git add trial && git commit -qm "Trial: the final code on real filings (throwaway branch)" && git push origin "HEAD:refs/heads/claude/trial-refresh"

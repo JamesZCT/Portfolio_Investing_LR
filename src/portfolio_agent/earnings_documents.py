@@ -14,24 +14,36 @@ from .filing_text import Paragraph, sentences
 
 AMOUNT = r"(?:\$\s?\d|\d\s?%|\b\d[\d,.]*\s(?:percent|billion|million|basis points)\b)"
 AHEAD = r"\b(?:expects?|expected to|expecting|outlook|guidance|anticipates?|forecasts?|targets?|estimated)\b"
-RESULTS = r"\b(?:revenues?|sales|earnings|EPS|income|margins?|expenses?|expenditures|cash flow|per share|ARR)\b"
+RESULTS = (
+    r"\b(?:revenues?|sales|bookings|earnings|EPS|FFO|income|margins?|expenses?|expenditures|cash flow|per (?:diluted )?share|ARR"
+    r"|production)\b"
+)
+# What comes before a list or a table of targets: "Outlook", or "For the fourth quarter, we anticipate:"
+ANNOUNCEMENT = r"\b(?:guidance|targets|outlook)\b|\b(?:anticipates?|expects?)\b[^.]*:$"
+# A headline such as "Example Corp reports results and raises guidance" stands above what has already happened.
+HEADLINE = r"\b(?:reports?|announces?|results)\b"
+TARGET = rf"{AMOUNT}|\bdigits?\b|\bflat\b"
+TARGET_ROW = (
+    r"^[^|%]{0,40}\b(?:revenues?|sales|bookings|earnings per share|EPS|FFO per share)\b[^|%]{0,20}"
+    r"\|.*\d[\d.,]*\s*(?:billion|%)?\s*(?:to|–|-)\s*~?\$?\d"
+)
 # Definitions, notes and legal text that use the same words without saying anything about this quarter.
 NOT_A_STATEMENT = (
     r"forward[- ]looking|differ materially|risks and uncertainties|no obligation|undertakes? no|reconcil|conference call"
     r"|webcast|non-GAAP (?:financial )?measures?\b|\bsee (?:page|note)|refer to|securities act|exchange act|www\.|https?:"
     r"|trademark|is defined as|is equal to|has the same economic effect|amounts? include|excludes? the impact"
 )
-BULLET = re.compile(r"^(?:n|o|–|—|-|\*|·)\s+")
+BULLET = re.compile(r"^(?:[•▪■●◦]\s*|(?:n|o|–|—|-|\*|·)\s+)")
 END_OF_RELEASE = r"^(?:cautionary|forward[- ]looking|safe harbor|notice to investors|use of non-GAAP|non-GAAP (?:financial )?measures)"
 CAPITAL_ACTION = (
-    r"\b(?:repurchased|returned|declared|authori[sz]ed|approved|paid|will pay|increased|raised|returning|announced|signed|completed"
+    r"\b(?:repurchased|bought back|returned|declared|authori[sz]ed|approved|paid|will pay|increased|raised|returning|announced|signed|completed"
     r"|agree(?:d|ment) to acquire|definitive agreement)\b|\bdividends? of \$|\breturn \$|\brepurchases? (?:of|and) |\bnet repurchases"
 )
 CAPITAL_SUBJECT = r"\b(?:dividends?|repurchase[sd]?|buybacks?|shareholders|stockholders|to acquire|acquisition of|divestiture of)\b"
 # What a general figure cannot show for these businesses, so a person must see it before trusting the rest.
 SPECIALIST_CHECKS: dict[str, tuple[tuple[str, str], ...]] = {
     "bank": (
-        ("capital_ratio", r"(?:\bCET1\b|common equity tier 1).*\bratio.*%"),
+        ("capital_ratio", r"(?:\bCET1\b|common equity tier 1).*\bratio"),
         ("interest_margin", r"\bnet interest (?:income|margin|yield)\b|\bNII\b"),
         ("credit_quality", r"\bnet charge-offs?\b|\bprovision for credit losses\b|\bnonperforming\b"),
     ),
@@ -47,6 +59,14 @@ SPECIALIST_CHECKS: dict[str, tuple[tuple[str, str], ...]] = {
     "software": (("recurring_revenue", r"\bARR\b|\brecurring revenue\b|\bremaining performance obligations?\b|\bc?RPO\b"),),
 }
 SEVERE_RISK = r"material weakness|going concern|restate(?:ment|d)?\b"
+# The first six letters of words that nearly every risk heading has. They do not tell one risk from another.
+IN_EVERY_RISK = frozenset(
+    "advers affect busine compan condit could financ from harm harmed have impact materi negati operat other perfor relate"
+    " relati result risk risks signif subjec such that their these this those which will with would".split()
+)
+# In the reports of 58 companies of January 2027, a reworded heading shared 0.58 or more of its words with the old one,
+# and a new heading 0.50 or less with any.
+SAME_RISK = 0.55
 
 ITEM_HEADING = re.compile(r"^(?:part\s+i+\W*)?item\s*(\d+[a-c]?)\b", re.IGNORECASE)
 NO_CHANGE = re.compile(r"\bno(?:t been any)? material(?:ly)? (?:different|changes?)", re.IGNORECASE)
@@ -60,19 +80,17 @@ def is_earnings_release(document: list[Paragraph]) -> bool:
 
 
 def guidance(release: list[Paragraph], limit: int = 4) -> list[dict[str, str | None]]:
-    """What the company expects. `context` is the sentence that announces a table, for a row taken from it."""
-    found: list[tuple[int, str]] = []
-    contexts = {}
-    for text in _statements(release):
-        if re.search(AHEAD, text, re.IGNORECASE) and re.search(RESULTS, text, re.IGNORECASE):
-            score = 2 * bool(re.search(r"\b(?:revenues?|sales)\b", text, re.IGNORECASE))
-            score += bool(re.search(r"\b(?:EPS|per share|margins?)\b", text, re.IGNORECASE))
-            score += bool(re.search(r"\b(?:quarter|year|fiscal|FY\d\d|20\d\d)\b", text, re.IGNORECASE))
+    """What the company expects. `context` is the sentence that announces a list or a table, for a line taken from it."""
+    contexts: dict[str, str | None] = {text: None for text in _statements(release) if re.search(AHEAD, text, re.IGNORECASE)}
+    contexts.update(_announced(release))
+    found = []
+    for text, context in contexts.items():
+        if re.search(RESULTS, text, re.IGNORECASE):
+            score = 2 * bool(re.search(r"\b(?:revenues?|sales|bookings)\b", text, re.IGNORECASE))
+            score += bool(re.search(r"\b(?:EPS|per[- ]share|margins?)\b", text, re.IGNORECASE))
+            score += bool(context or re.search(r"\b(?:quarter|year|fiscal|FY\d\d|20\d\d)\b", text, re.IGNORECASE))
             found.append((score, text))
-    for context, row in _guidance_rows(release):
-        contexts[row] = context
-        found.append((3, row))
-    return [{"text": text, "context": contexts.get(text)} for text in _best(found, limit)]
+    return [{"text": text, "context": contexts[text]} for text in _best(found, limit)]
 
 
 def capital_allocation(release: list[Paragraph], limit: int = 2) -> list[dict[str, str | None]]:
@@ -135,7 +153,7 @@ def risk_changes(report: list[Paragraph], annual_report: list[Paragraph] | None)
         return {"status": "no_section", "new": []}
     if not headings:
         unchanged = NO_CHANGE.search(text) and not EXCEPT_BELOW.search(text)
-        return {"status": "unchanged" if unchanged else "points_to_annual_report", "new": []}
+        return {"status": "unchanged" if unchanged else "names_none", "new": []}
     before = risk_section(annual_report or [])
     if not before:
         return {"status": "not_compared", "new": []}
@@ -170,16 +188,27 @@ def _whole_lines(release: list[Paragraph]) -> list[str]:
     return lines
 
 
-def _guidance_rows(release: list[Paragraph]) -> Iterator[tuple[str, str]]:
-    """Rows such as "Total revenue | $7.30 billion to $7.35 billion", each with the sentence that announces the table."""
+def _announced(release: list[Paragraph]) -> Iterator[tuple[str, str]]:
+    """The lines of a list or a table of targets, each with the sentence that announces them.
+
+    A line that says "expected" itself needs no announcement, and is a statement already.
+    """
     announcement = ""
     for paragraph in release:
-        if not paragraph.is_table_row:
-            announcement = paragraph.text
-        elif re.search(r"\b(?:guidance|targets|outlook)\b", announcement, re.IGNORECASE):
-            subject = re.match(r"[^|%]{0,40}\b(?:revenues?|sales|earnings per share|EPS|FFO per share)\b[^|%]{0,20}\|", paragraph.text)
-            if subject and re.search(r"\d[\d.,]*\s*(?:billion|%)?\s*(?:to|–|-)\s*~?\$?\d", paragraph.text):
-                yield announcement, paragraph.text
+        text = BULLET.sub("", paragraph.text)
+        if paragraph.is_table_row:
+            if announcement and text.count(" | ") <= 3 and re.match(TARGET_ROW, text, re.IGNORECASE):
+                yield text, announcement
+        elif text != paragraph.text:
+            if announcement and re.search(TARGET, text) and not re.search(AHEAD, text, re.IGNORECASE):
+                yield re.sub(r";(?: and)?$", "", text), announcement
+        elif re.match(END_OF_RELEASE, text, re.IGNORECASE):
+            return
+        else:
+            said = (sentence for sentence in sentences(text) if re.search(ANNOUNCEMENT, sentence, re.IGNORECASE))
+            announcement = next(said, "")
+            if re.search(rf"{HEADLINE}|{NOT_A_STATEMENT}", announcement, re.IGNORECASE):
+                announcement = ""
 
 
 def _best(found: list[tuple[int, str]], limit: int) -> list[str]:
@@ -187,7 +216,7 @@ def _best(found: list[tuple[int, str]], limit: int) -> list[str]:
     chosen: list[tuple[int, str]] = []
     for position, (_, text) in sorted(enumerate(found), key=lambda item: (-item[1][0], item[0])):
         amounts = set(re.findall(r"\d[\d,.]*\d|\d", text))
-        if all(len(amounts - set(re.findall(r"\d[\d,.]*\d|\d", other))) > len(amounts) / 2 for _, other in chosen):
+        if not amounts or all(len(amounts - set(re.findall(r"\d[\d,.]*\d|\d", other))) > len(amounts) / 2 for _, other in chosen):
             chosen.append((position, text))
         if len(chosen) == limit:
             break
@@ -211,14 +240,16 @@ def _headings(section: list[Paragraph]) -> list[str]:
 
 
 def _is_known(heading: str, known_headings: list[set[str]], known_phrases: set[tuple[str, ...]]) -> bool:
-    words, phrases = _words(heading), _phrases(heading)
-    if any(len(words & known) >= 0.6 * min(len(words), len(known)) for known in known_headings if known and words):
-        return True
-    return len(phrases & known_phrases) >= 0.5 * len(phrases)
+    words = _words(heading)
+    # "could materially and adversely affect our business" stands in every report.
+    phrases = {phrase for phrase in _phrases(heading) if _words(" ".join(phrase))}
+    alike = (len(words & known) / min(len(words), len(known)) for known in known_headings if min(len(words), len(known)) > 2)
+    return max(alike, default=0) >= SAME_RISK or len(phrases & known_phrases) >= 0.5 * len(phrases)
 
 
-def _words(text: str) -> set[str]:
-    return set(re.findall(r"[a-z]{4,}", text.lower()))
+def _words(heading: str) -> set[str]:
+    """The words that tell one risk from another, cut short so that "impacts" and "impacted" are the same."""
+    return {word[:6] for word in re.findall(r"[a-z]{4,}", heading.lower())} - IN_EVERY_RISK
 
 
 def _phrases(text: str, length: int = 4) -> set[tuple[str, ...]]:
