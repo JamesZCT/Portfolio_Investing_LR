@@ -132,31 +132,24 @@ class SecFundamentalsClient:
         self._lookup: dict[str, dict[str, Any]] | None = None
 
     def research_ticker(self, ticker: str, quote: dict[str, Any]) -> dict[str, Any]:
-        company = self._company_lookup().get(_normalized_ticker(ticker))
-        if not company:
-            raise LookupError(f"No SEC CIK mapping found for {ticker}.")
-        cik = int(company["cik"])
-        submissions = self._cached_json(
-            SEC_SUBMISSIONS_URL.format(cik=cik),
-            f"submissions-{cik:010d}.json",
-            ttl_hours=12,
-        )
-        company_facts = self._cached_json(
-            SEC_COMPANY_FACTS_URL.format(cik=cik),
-            f"companyfacts-{cik:010d}.json",
-            ttl_hours=22,
-        )
-        return assess_company_facts(ticker, quote, submissions, company_facts)
+        return assess_company_facts(ticker, quote, self.submissions(ticker), self.company_facts(ticker))
+
+    def submissions(self, ticker: str) -> dict[str, Any]:
+        """The company's list of filings, newest first."""
+        cik = self._cik(ticker)
+        return self._cached_json(SEC_SUBMISSIONS_URL.format(cik=cik), f"submissions-{cik:010d}.json", ttl_hours=12)
+
+    def company_facts(self, ticker: str) -> dict[str, Any]:
+        """Every figure that the company tagged in its filings."""
+        cik = self._cik(ticker)
+        return self._cached_json(SEC_COMPANY_FACTS_URL.format(cik=cik), f"companyfacts-{cik:010d}.json", ttl_hours=22)
 
     def filing_history(self, ticker: str) -> dict[str, Any]:
         """Every value this app uses from a company's filings, each with the day it was filed.
 
         The full SEC file has several megabytes per company, so only the used part is stored.
         """
-        company = self._company_lookup().get(_normalized_ticker(ticker))
-        if not company:
-            raise LookupError(f"No SEC CIK mapping found for {ticker}.")
-        cik = int(company["cik"])
+        cik = self._cik(ticker)
         path = self.cache_dir / f"filing-history-{cik:010d}.json"
         stored = _read_fresh_json(path, ttl_hours=144)
         if stored is not None:
@@ -182,6 +175,12 @@ class SecFundamentalsClient:
         }
         _write_json(path, history)
         return history
+
+    def _cik(self, ticker: str) -> int:
+        company = self._company_lookup().get(_normalized_ticker(ticker))
+        if not company:
+            raise LookupError(f"No SEC CIK mapping found for {ticker}.")
+        return int(company["cik"])
 
     def _company_lookup(self) -> dict[str, dict[str, Any]]:
         if self._lookup is not None:

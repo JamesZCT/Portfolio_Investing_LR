@@ -14,6 +14,8 @@ VOID_TAGS = {"br", "hr", "img", "input", "link", "meta", "col", "wbr"}
 # A cell with this many words is a sentence in a layout table, such as a bullet point. Shorter ones are data.
 WORDS_IN_A_SENTENCE = 8
 ABBREVIATION = re.compile(r"(?:\b[A-Z]|\b(?:Inc|Corp|Co|Ltd|No|vs|Mr|Ms|Dr|St|approx))\.$")
+# Some releases are slides with the text of a whole page in one piece, where only dashes part one point from the next.
+LONGEST_PARAGRAPH = 1500
 
 
 @dataclass(frozen=True)
@@ -38,14 +40,15 @@ def sentences(text: str) -> list[str]:
     "U.S. sales", "Broadcom Inc. reported" and "$4.5 billion" stay whole.
     """
     found: list[str] = []
-    for item in re.split(r"\s*[•▪■●◦]\s*", text):
-        begins = True
-        for part in re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"”’)]))\s+(?=[\"“(]?[A-Z0-9])", item):
-            if not begins and ABBREVIATION.search(found[-1]):
+    points = r"\s*[•▪■●◦]\s*|\s–\s(?=[A-Z$])" if len(text) > LONGEST_PARAGRAPH else r"\s*[•▪■●◦]\s*"
+    for point in re.split(points, text):
+        open_sentence = False
+        for part in re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"”’)]))\s+(?=[\"“(]?[A-Z0-9])", point.strip()):
+            if open_sentence and part[0] not in "\"“":
                 found[-1] = f"{found[-1]} {part}"
-            elif part.strip():
-                found.append(part.strip())
-            begins = not part.strip() and begins
+            elif part:
+                found.append(part)
+            open_sentence = bool(ABBREVIATION.search(part))
     return found
 
 
@@ -56,7 +59,7 @@ class _Paragraphs(HTMLParser):
         self._text: list[tuple[str, bool]] = []
         self._cells: list[Paragraph] | None = None
         self._hidden = 0
-        self._open: list[tuple[str, bool]] = []
+        self._open: list[tuple[str, bool, bool]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in HIDDEN_TAGS:
@@ -73,7 +76,9 @@ class _Paragraphs(HTMLParser):
         elif tag in BLOCK_TAGS:
             self._break()
         if tag not in VOID_TAGS:
-            self._open.append((tag, self._emphasis(tag, dict(attrs).get("style") or "")))
+            style = dict(attrs).get("style") or ""
+            raised = tag == "sup" or bool(re.search(r"vertical-align:\s*super|(?<![\w-])top:\s*-\d", style))
+            self._open.append((tag, self._emphasis(tag, style), raised or bool(self._open and self._open[-1][2])))
 
     def handle_endtag(self, tag: str) -> None:
         if tag in HIDDEN_TAGS:
@@ -90,7 +95,9 @@ class _Paragraphs(HTMLParser):
                 break
 
     def handle_data(self, data: str) -> None:
-        if not self._hidden:
+        # A raised number is the mark of a footnote. Kept, it would turn "a ratio of 13.9%" into "a ratio3 of 13.9%".
+        footnote = bool(self._open) and self._open[-1][2] and re.fullmatch(r"[\s\d,()*a-zA-Z†‡]{0,6}", data)
+        if not self._hidden and not footnote:
             self._text.append((data, bool(self._open) and self._open[-1][1]))
 
     def end_block(self) -> None:
