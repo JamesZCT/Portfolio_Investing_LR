@@ -10,14 +10,18 @@ from html.parser import HTMLParser
 BLOCK_TAGS = {"p", "div", "li", "br", "hr", "ul", "ol", "table", "h1", "h2", "h3", "h4", "h5", "h6", "section", "article"}
 # Inline XBRL reports carry a hidden block with every tagged value. It is not part of what a person reads.
 HIDDEN_TAGS = {"script", "style", "title", "ix:header"}
-# A cell with this many words is a sentence that sits in a layout table, such as a bullet point. Shorter ones are data.
+VOID_TAGS = {"br", "hr", "img", "input", "link", "meta", "col", "wbr"}
+# A cell with this many words is a sentence in a layout table, such as a bullet point. Shorter ones are data.
 WORDS_IN_A_SENTENCE = 8
+ABBREVIATION = re.compile(r"(?:\b[A-Z]|\b(?:Inc|Corp|Co|Ltd|No|vs|Mr|Ms|Dr|St|approx))\.$")
 
 
 @dataclass(frozen=True)
 class Paragraph:
     text: str
     is_table_row: bool = False
+    # The bold or italic words that open the paragraph. Reports set their headings like this.
+    lead: str = ""
 
 
 def paragraphs(html: str) -> list[Paragraph]:
@@ -29,18 +33,30 @@ def paragraphs(html: str) -> list[Paragraph]:
 
 
 def sentences(text: str) -> list[str]:
-    """Split after a full stop that a new sentence follows, so that "U.S. sales" and "$4.5 billion" stay whole."""
-    parts = re.split(r"(?<=[.!?])(?<!\b[A-Z]\.)(?<!\bInc\.)(?<!\bCorp\.)(?<!\bNo\.)(?<!\bvs\.)[\"”’)]?\s+(?=[\"“(]?[A-Z0-9•])", text)
-    return [part.strip() for part in parts if part.strip()]
+    """Split at bullets, and after a full stop that a new sentence follows.
+
+    "U.S. sales", "Broadcom Inc. reported" and "$4.5 billion" stay whole.
+    """
+    found: list[str] = []
+    for item in re.split(r"\s*[•▪■●◦]\s*", text):
+        begins = True
+        for part in re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"”’)]))\s+(?=[\"“(]?[A-Z0-9])", item):
+            if not begins and ABBREVIATION.search(found[-1]):
+                found[-1] = f"{found[-1]} {part}"
+            elif part.strip():
+                found.append(part.strip())
+            begins = not part.strip() and begins
+    return found
 
 
 class _Paragraphs(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.found: list[Paragraph] = []
-        self._text: list[str] = []
-        self._cells: list[str] | None = None
+        self._text: list[tuple[str, bool]] = []
+        self._cells: list[Paragraph] | None = None
         self._hidden = 0
+        self._open: list[tuple[str, bool]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in HIDDEN_TAGS:
@@ -56,6 +72,8 @@ class _Paragraphs(HTMLParser):
             self._end_cell()
         elif tag in BLOCK_TAGS:
             self._break()
+        if tag not in VOID_TAGS:
+            self._open.append((tag, self._emphasis(tag, dict(attrs).get("style") or "")))
 
     def handle_endtag(self, tag: str) -> None:
         if tag in HIDDEN_TAGS:
@@ -66,41 +84,61 @@ class _Paragraphs(HTMLParser):
             self._end_cell()
         elif tag in BLOCK_TAGS:
             self._break()
+        for position in range(len(self._open) - 1, -1, -1):
+            if self._open[position][0] == tag:
+                del self._open[position:]
+                break
 
     def handle_data(self, data: str) -> None:
         if not self._hidden:
-            self._text.append(data)
+            self._text.append((data, bool(self._open) and self._open[-1][1]))
 
     def end_block(self) -> None:
-        text = self._take()
-        if text:
-            self.found.append(Paragraph(text))
+        paragraph = self._take()
+        if paragraph.text:
+            self.found.append(paragraph)
+
+    def _emphasis(self, tag: str, style: str) -> bool:
+        if tag in {"b", "strong", "i", "em"} or re.search(r"font-style:\s*italic|font-weight:\s*(?:bold|[6-9]00)", style):
+            return True
+        if re.search(r"font-weight:\s*(?:normal|[1-5]00)", style):
+            return False
+        return bool(self._open) and self._open[-1][1]
 
     def _break(self) -> None:
         # Inside a table a line break does not end the cell.
         if self._cells is None:
             self.end_block()
         else:
-            self._text.append(" ")
+            self._text.append((" ", False))
 
     def _end_cell(self) -> None:
-        text = self._take()
         if self._cells is None:
-            if text:
-                self.found.append(Paragraph(text))
-        elif text:
-            self._cells.append(text)
+            self.end_block()
+            return
+        cell = self._take()
+        if cell.text:
+            self._cells.append(cell)
 
     def _end_row(self) -> None:
         self._end_cell()
         cells, self._cells = self._cells or [], None
-        long_cells = [cell for cell in cells if len(cell.split()) >= WORDS_IN_A_SENTENCE]
-        if long_cells and len(cells) <= 2:
-            self.found.extend(Paragraph(cell) for cell in long_cells)
+        written = [cell for cell in cells if len(cell.text.split()) >= WORDS_IN_A_SENTENCE]
+        if written and len(cells) <= 2:
+            self.found.extend(written)
         elif cells:
-            self.found.append(Paragraph(" | ".join(cells), is_table_row=True))
+            self.found.append(Paragraph(" | ".join(cell.text for cell in cells), is_table_row=True))
 
-    def _take(self) -> str:
-        text = re.sub(r"\s+", " ", "".join(self._text)).strip()
+    def _take(self) -> Paragraph:
+        text = "".join(chunk for chunk, _ in self._text)
+        lead = ""
+        for chunk, emphasised in self._text:
+            if chunk.strip() and not emphasised:
+                break
+            lead += chunk
         self._text = []
-        return text
+        return Paragraph(_one_line(text), lead=_one_line(lead))
+
+
+def _one_line(text: str) -> str:
+    return re.sub(r"\s+", " ", text.replace("\u200b", "")).strip()

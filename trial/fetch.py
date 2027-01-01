@@ -15,7 +15,7 @@ def fetch(ticker):
     facts = client._cached_json(SEC_COMPANY_FACTS_URL.format(cik=cik), f"companyfacts-{cik:010d}.json", ttl_hours=22)
     recent = subs["filings"]["recent"]
     rows = [dict(zip(FIELDS, values)) for values in zip(*(recent[f] for f in FIELDS))]
-    wanted = [r for r in rows if r["form"] in {"10-K", "10-Q", "10-K/A", "10-Q/A", "8-K", "8-K/A"}][:60]
+    wanted = [r for r in rows if r["form"] in {"10-K", "10-Q", "10-K/A", "10-Q/A", "8-K", "8-K/A"}][:80]
     reports = [r for r in wanted if r["form"] in {"10-K", "10-Q"}][:7]
     releases = [r for r in wanted if r["form"] == "8-K" and "2.02" in r["items"]][:2]
     keep = {r["accessionNumber"] for r in reports}
@@ -38,7 +38,7 @@ def fetch(ticker):
                 url = "https://www.sec.gov" + href.group(1)
                 html = client.download(url).decode("utf-8", "replace")
                 out["documents"][url] = {"type": kind.group(1).strip(), "filed": r["filingDate"], "html_bytes": len(html), "paragraphs": [asdict(p) for p in paragraphs(html)]}
-    for r in reports[:1] + [x for x in reports if x["form"] == "10-K"][:1]:
+    for r in reports[:1] + [x for x in reports[1:] + [y for y in wanted if y["form"] == "10-K"] if x["form"] == "10-K"][:1]:
         url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{r['accessionNumber'].replace('-', '')}/{r['primaryDocument']}"
         if url in out["documents"]:
             continue
