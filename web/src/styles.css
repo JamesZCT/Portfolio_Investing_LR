@@ -1910,6 +1910,137 @@ p.filing-dates,
   color: #6c7b82;
 }
 
+.earnings-reviews,
+.earnings-review > div,
+.earnings-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.earnings-detail {
+  margin: 8px 0;
+}
+
+.earnings-reviews p,
+.earnings-reviews li,
+.earnings-reviews dd,
+.earnings-reviews summary {
+  margin: 0;
+  color: #4e5c63;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.earnings-review {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 4px 16px;
+  border-top: 1px solid #e4e9eb;
+  padding: 12px 0 4px;
+}
+
+.earnings-review > header strong {
+  display: block;
+  color: #182529;
+  font-size: 1rem;
+}
+
+.earnings-review small {
+  color: #6c7b82;
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.earnings-review p.earnings-takeaway {
+  color: #182529;
+  font-size: 0.9rem;
+}
+
+.earnings-review p.earnings-risk.raised {
+  border-left: 3px solid #b75a45;
+  padding-left: 9px;
+  color: #7e3425;
+}
+
+.earnings-review summary {
+  color: #376272;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.earnings-review h4 {
+  margin: 10px 0 0;
+  color: #182529;
+  font-size: 0.86rem;
+}
+
+.earnings-review h4 a {
+  margin-left: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.earnings-review ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.earnings-review table {
+  min-width: 640px;
+}
+
+.earnings-review td small,
+.earnings-review dd small {
+  display: block;
+}
+
+.earnings-review dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.earnings-review dl > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 4px 12px;
+}
+
+.earnings-review dd {
+  grid-column: 2;
+}
+
+.earnings-review dt {
+  color: #182529;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.earnings-reading {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: #f3f6f7;
+  padding: 2px 12px 12px;
+}
+
+@media (max-width: 720px) {
+  .earnings-review,
+  .earnings-review dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .earnings-review dd {
+    grid-column: 1;
+  }
+}
+
 .validation-limitations {
   border-left: 4px solid #b75a45;
   background: #fff4f0;

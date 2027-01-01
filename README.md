@@ -105,6 +105,13 @@ It combines:
 - opens the relevant GitHub source files from each selected module
 - see `docs/system_architecture.md` for the durable code-level reference
 
+14. Earnings review
+- shows what changed in each company's newest 10-Q or 10-K and the most serious of 16 kinds of warning, in two lines
+- quotes guidance, use of capital and new risks word for word, with a link to each SEC document
+- marks every part as reported, calculated, quoted or inferred by the local model
+- changes no score, signal or position size, and works without the local model
+- see `docs/earnings_review.md` for the sources, the rules and the limits
+
 ## Installation
 
 ```bash
@@ -233,6 +240,7 @@ CSV format requirements:
 - 17:30 America/New_York on weekdays: post-close prices, rules, opportunities, and portfolio analysis
 - new data is checked before it replaces the old data, then GitHub Pages is deployed
 - each evening adds the day's market-screen lists to the signal record and scores the older ones
+- reviews the newest earnings report of each company that has filed one since the last run
 - run it by hand with `publish=false` for a trial that changes nothing and keeps the files as an artifact
 
 4. Data freshness check
@@ -242,7 +250,7 @@ CSV format requirements:
 - the rule is in `src/portfolio_agent/freshness.py`
 
 5. Windows 3090 Ti extras, when the PC is on
-- `.github/workflows/refresh-web-snapshot-local-llm.yml` runs half an hour after each cloud refresh and publishes the same data with local LLM interpretation
+- `.github/workflows/refresh-web-snapshot-local-llm.yml` runs half an hour after each cloud refresh and publishes the same data with local LLM interpretation, including a reading of each new earnings review
 - `.github/workflows/weekly-historical-validation.yml` runs after the Friday trading week to refresh the ten-year walk-forward study
 - nothing else waits for the PC, so the daily data stays current while it is off
 

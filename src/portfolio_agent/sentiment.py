@@ -440,7 +440,7 @@ def _ai_layer_status(articles: list[NewsArticle], summary: dict[str, Any], confi
         }
 
     if provider == "ollama":
-        analysis = _call_ollama_model(prompt, model=model)
+        analysis = call_ollama_model(prompt, model=model)
     else:
         api_key = os.getenv("OPENAI_API_KEY")
         if not api_key:
@@ -473,9 +473,18 @@ def _ai_layer_status(articles: list[NewsArticle], summary: dict[str, Any], confi
     }
 
 
-def _call_ollama_model(prompt: str, model: str) -> str | None:
+def call_ollama_model(
+    prompt: str,
+    model: str,
+    *,
+    answer_format: dict[str, Any] | None = None,
+    context_tokens: int | None = None,
+    max_tokens: int | None = None,
+    timeout: float | None = None,
+) -> str | None:
+    """Ask the local model. `answer_format` is a JSON schema that the answer has to follow."""
     base_url = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
-    timeout = float(os.getenv("LLM_SENTIMENT_TIMEOUT_SECONDS", "45"))
+    timeout = timeout or float(os.getenv("LLM_SENTIMENT_TIMEOUT_SECONDS", "45"))
     payload = {
         "model": model,
         "stream": False,
@@ -489,10 +498,12 @@ def _call_ollama_model(prompt: str, model: str) -> str | None:
         ],
         "options": {
             "temperature": 0.2,
-            "num_ctx": int(os.getenv("LLM_SENTIMENT_CONTEXT_TOKENS", "4096")),
-            "num_predict": int(os.getenv("LLM_SENTIMENT_MAX_TOKENS", "700")),
+            "num_ctx": context_tokens or int(os.getenv("LLM_SENTIMENT_CONTEXT_TOKENS", "4096")),
+            "num_predict": max_tokens or int(os.getenv("LLM_SENTIMENT_MAX_TOKENS", "700")),
         },
     }
+    if answer_format:
+        payload["format"] = answer_format
     request = Request(
         f"{base_url}/api/chat",
         data=json.dumps(payload).encode("utf-8"),

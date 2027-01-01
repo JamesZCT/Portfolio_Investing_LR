@@ -45,6 +45,7 @@ import {
   SectorSignal,
   SentimentPayload,
   SignalScoresPayload,
+  EarningsReviewsPayload,
   StrategyComparisonPayload,
   StrategyRule,
   fetchBacktest,
@@ -59,11 +60,13 @@ import {
   fetchRules,
   fetchSentiment,
   fetchSignalScores,
+  fetchEarningsReviews,
   fetchStrategyComparison,
   IS_STATIC_DATA_MODE
 } from "./api";
 import { ArchitectureExplorer } from "./ArchitectureExplorer";
 import { DataCheckPanel } from "./DataCheckPanel";
+import { EarningsReviewPanel } from "./EarningsReviewPanel";
 import { FilingDatePanel } from "./FilingDatePanel";
 import { MarketTimingPanel } from "./MarketTimingPanel";
 import { SignalRecordPanel } from "./SignalRecordPanel";
@@ -604,6 +607,7 @@ function App() {
   const [history, setHistory] = useState<HistoryPayload | null>(null);
   const [marketOpportunities, setMarketOpportunities] = useState<MarketOpportunitiesPayload | null>(null);
   const [signalScores, setSignalScores] = useState<SignalScoresPayload | null>(null);
+  const [earningsReviews, setEarningsReviews] = useState<EarningsReviewsPayload | null>(null);
   const [researchPositions, setResearchPositions] = useState<Record<string, number>>({});
   const [hoverCandle, setHoverCandle] = useState<OhlcPoint | null>(null);
   const [loading, setLoading] = useState(false);
@@ -626,12 +630,14 @@ function App() {
         setOhlc(bootstrap.ohlc);
         setQuotes(bootstrap.quotes);
         setSentiment(bootstrap.sentiment);
-        const [healthPayload, historyPayload, opportunitiesPayload, validationPayload, signalScoresPayload] = await fetchOptionalRunStatus(market);
+        const [healthPayload, historyPayload, opportunitiesPayload, validationPayload, signalScoresPayload, reviewsPayload] =
+          await fetchOptionalRunStatus(market);
         setHealth(healthPayload);
         setHistory(historyPayload);
         setMarketOpportunities(opportunitiesPayload);
         setHistoricalValidation(validationPayload);
         setSignalScores(signalScoresPayload);
+        setEarningsReviews(reviewsPayload);
         applyResearchPositions(bootstrap.dashboard.positions);
         setHoverCandle(null);
         return;
@@ -649,7 +655,8 @@ function App() {
         fetchLatestQuotes(quoteTickers, market)
       ]);
       const sentimentPayload = await fetchSentiment(market);
-      const [healthPayload, historyPayload, opportunitiesPayload, validationPayload, signalScoresPayload] = await fetchOptionalRunStatus(market);
+      const [healthPayload, historyPayload, opportunitiesPayload, validationPayload, signalScoresPayload, reviewsPayload] =
+          await fetchOptionalRunStatus(market);
       setDashboard(dash);
       setBacktest(bt);
       setStrategyComparison(comparison);
@@ -662,6 +669,7 @@ function App() {
       setMarketOpportunities(opportunitiesPayload);
       setHistoricalValidation(validationPayload);
       setSignalScores(signalScoresPayload);
+      setEarningsReviews(reviewsPayload);
       applyResearchPositions(dash.positions);
       setHoverCandle(null);
     } catch (err) {
@@ -815,6 +823,14 @@ function App() {
               <DistributionTable rows={dashboard.recommended_distribution} market={market} />
             </Panel>
           </section>
+
+          {earningsReviews?.companies.length ? (
+            <section className="portfolio-comparison-row">
+              <Panel title={tr("Earnings Review", "财报解读")} icon={<Newspaper size={18} />} className="wide-panel">
+                <EarningsReviewPanel payload={earningsReviews} language={language} />
+              </Panel>
+            </section>
+          ) : null}
 
           <section className="conclusion-grid">
             <Panel title={tr("My Research Portfolio", "我的研究组合")} icon={<Save size={18} />} className="portfolio-panel">
@@ -976,21 +992,30 @@ function MarketTruthBanner({
 async function fetchOptionalRunStatus(
   market: MarketProfile
 ): Promise<
-  [HealthPayload | null, HistoryPayload | null, MarketOpportunitiesPayload | null, HistoricalValidationPayload | null, SignalScoresPayload | null]
+  [
+    HealthPayload | null,
+    HistoryPayload | null,
+    MarketOpportunitiesPayload | null,
+    HistoricalValidationPayload | null,
+    SignalScoresPayload | null,
+    EarningsReviewsPayload | null
+  ]
 > {
-  const [healthResult, historyResult, opportunitiesResult, validationResult, signalScoresResult] = await Promise.allSettled([
+  const [healthResult, historyResult, opportunitiesResult, validationResult, signalScoresResult, reviewsResult] = await Promise.allSettled([
     fetchHealth(market),
     fetchHistory(market),
     fetchMarketOpportunities(market),
     fetchHistoricalValidation(market),
-    fetchSignalScores(market)
+    fetchSignalScores(market),
+    fetchEarningsReviews(market)
   ]);
   return [
     healthResult.status === "fulfilled" ? healthResult.value : null,
     historyResult.status === "fulfilled" ? historyResult.value : null,
     opportunitiesResult.status === "fulfilled" ? opportunitiesResult.value : null,
     validationResult.status === "fulfilled" ? validationResult.value : null,
-    signalScoresResult.status === "fulfilled" ? signalScoresResult.value : null
+    signalScoresResult.status === "fulfilled" ? signalScoresResult.value : null,
+    reviewsResult.status === "fulfilled" ? reviewsResult.value : null
   ];
 }
 

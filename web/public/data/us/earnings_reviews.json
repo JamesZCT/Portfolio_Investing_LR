@@ -1,0 +1,2730 @@
+{
+ "version": 1,
+ "updated_at": "2027-01-01T02:24:14.838547+00:00",
+ "companies": [
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc.",
+   "business_model": "technology",
+   "report": {
+    "form": "10-K",
+    "accession": "0001730168-26-000094",
+    "filed": "2026-12-16",
+    "period_end": "2026-11-01",
+    "folder": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094",
+    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
+   },
+   "annual_report": {
+    "form": "10-K",
+    "accession": "0001730168-25-000121",
+    "filed": "2025-12-18",
+    "period_end": "2025-11-02",
+    "folder": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121",
+    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm"
+   },
+   "release": {
+    "form": "8-K",
+    "accession": "0001730168-26-000089",
+    "filed": "2026-12-09",
+    "period_end": "2026-12-09",
+    "folder": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089",
+    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +67%, net income +97% against the year before. Operating margin 51.4% (+11 points). Revenue growth in the fiscal year before: +24%.",
+    "zh": "与上一年相比：营收 +67%，净利润 +97%。营业利润率 51.4%（+11 个百分点）。上一财年营收增速：+24%。"
+   },
+   "risk": {
+    "en": "Money owed by customers rose 179% since 2025-11-02, to $19.9B.",
+    "zh": "客户欠款（应收账款）自 2025-11-02 起增加 179%，达到 $19.9B。"
+   },
+   "warnings": [
+    {
+     "id": "receivables_up",
+     "text": {
+      "en": "Money owed by customers rose 179% since 2025-11-02, to $19.9B.",
+      "zh": "客户欠款（应收账款）自 2025-11-02 起增加 179%，达到 $19.9B。"
+     }
+    },
+    {
+     "id": "inventory_up",
+     "text": {
+      "en": "Inventory rose 153% since 2025-11-02, to $5.7B.",
+      "zh": "库存自 2025-11-02 起增加 153%，达到 $5.7B。"
+     }
+    },
+    {
+     "id": "new_risks",
+     "text": {
+      "en": "New in the risk section (1 of 2): “The semiconductor design win process is lengthy, costly and may require alternative financing arrangements which could increase our counterparty …”",
+      "zh": "风险部分新增 2 项，第一项：“The semiconductor design win process is lengthy, costly and may require alternative financing arrangements which could increase our counterparty …”"
+     }
+    }
+   ],
+   "checks_run": 15,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 106531000000.0,
+     "before": 63887000000.0,
+     "change": 66.7491,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 51.386,
+     "before": 39.8892,
+     "change": 11.4968,
+     "unit": "percent",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 45466000000.0,
+     "before": 23126000000.0,
+     "change": 96.6012,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "ProfitLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 9.31,
+     "before": 4.77,
+     "change": 95.1782,
+     "unit": "usd_per_share",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 47239000000.0,
+     "before": 27537000000.0,
+     "change": 71.5474,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 1958000000.0,
+     "before": 623000000.0,
+     "change": 214.2857,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 45281000000.0,
+     "before": 26914000000.0,
+     "change": 68.2433,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 8450000000.0,
+     "before": 2450000000.0,
+     "change": 244.898,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 12390000000.0,
+     "before": 11142000000.0,
+     "change": 11.2009,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 8328000000.0,
+     "before": 7568000000.0,
+     "change": 10.0423,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 4883000000.0,
+     "before": 4853000000.0,
+     "change": 0.6182,
+     "unit": "shares",
+     "weeks": 52,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 58827000000.0,
+     "before": 67120000000.0,
+     "change": -12.3555,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-11-02",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 28624000000.0,
+     "before": 16178000000.0,
+     "change": 76.9316,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "receivables",
+     "value": 19910000000.0,
+     "before": 7145000000.0,
+     "change": 178.6564,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "AccountsReceivableNetCurrent"
+     ]
+    },
+    {
+     "id": "inventory",
+     "value": 5733000000.0,
+     "before": 2270000000.0,
+     "change": 152.5551,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-11-02",
+     "kind": "reported",
+     "tags": [
+      "InventoryNet"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "guidance",
+     "text": "We expect Q1 2027 consolidated revenue of $38.7 billion, an increase of 100% year-over-year, and we expect to maintain our non-GAAP operating margin at 66%.",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "Quarterly common stock dividend increased by 11 percent from the prior quarter to $0.72 per share",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "The Board of Directors of Broadcom has authorized aggregate share repurchases of up to $20 billion of its common stock through December 31, 2027.",
+     "context": null
+    }
+   ],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "new_risks",
+    "new": [
+     "The semiconductor design win process is lengthy, costly and may require alternative financing arrangements which could increase our counterparty credit risk and adversely affect our business, financial condition or results of operations.",
+     "A significant decrease in demand for our integrated private cloud platform or customer acceptance of our software business strategy could materially adversely affect our business."
+    ]
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T02:01:56.369705+00:00",
+    "sentences": [
+     {
+      "topic": "guidance",
+      "en": "The company expects Q1 2027 consolidated revenue of $38.7 billion, an increase of 100% year-over-year, and expects to maintain non-GAAP operating margin at 66%.",
+      "zh": "公司预计2027年第一季度合并收入为387亿美元，同比增长100%，并预计保持非GAAP运营利润率为66%。",
+      "based_on": [
+       "We expect Q1 2027 consolidated revenue of $38.7 billion, an increase of 100% year-over-year, and we expect to maintain our non-GAAP operating margin at 66%."
+      ]
+     },
+     {
+      "topic": "capital",
+      "en": "The quarterly common stock dividend increased to $0.72 per share, the Board authorized $20 billion in share repurchases through 2027, and free cash flow reached $45.3 billion, up 68% from $26.9 billion a year before.",
+      "zh": "季度普通股股息增加至每股0.72美元，董事会授权至2027年回购价值200亿美元的股票，自由现金流达到453亿美元，较一年前的269亿美元增长68%。",
+      "based_on": [
+       "Quarterly common stock dividend increased by 11 percent from the prior quarter to $0.72 per share",
+       "The Board of Directors of Broadcom has authorized aggregate share repurchases of up to $20 billion of its common stock through December 31, 2027.",
+       "Free cash flow: $45.3B in the year, up 68% from $26.9B a year before"
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "Money owed by customers rose 179% to $19.9 billion, and the semiconductor design win process is lengthy, costly, and may require alternative financing arrangements.",
+      "zh": "客户欠款增加179%至199亿美元，半导体设计赢取过程漫长、昂贵，可能需要替代融资安排。",
+      "based_on": [
+       "Money owed by customers rose 179% since 2025-11-02, to $19.9B.",
+       "New in the risk section: The semiconductor design win process is lengthy, costly and may require alternative financing arrangements which could increase our counterparty credit risk and adversely affect our business, financial condition or results of operations."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 67% to $106.5 billion, operating margin increased 11 points to 51.4%, and net income rose 97% to $45.5 billion.",
+      "zh": "营收增长67%至1065亿美元，运营利润率提高11个百分点至51.4%，净利润增长97%至455亿美元。",
+      "based_on": [
+       "Revenue: $106.5B in the year, up 67% from $63.9B a year before",
+       "Operating margin: 51.4% in the year, up 11 points from 39.9% a year before",
+       "Net income: $45.5B in the year, up 97% from $23.1B a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  },
+  {
+   "ticker": "COST",
+   "name": "COSTCO WHOLESALE CORP /NEW",
+   "business_model": "operating_company",
+   "report": {
+    "form": "10-Q",
+    "accession": "0000909832-26-000185",
+    "filed": "2026-12-16",
+    "period_end": "2026-11-22",
+    "folder": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm"
+   },
+   "annual_report": null,
+   "release": {
+    "form": "8-K",
+    "accession": "0000909832-26-000181",
+    "filed": "2026-12-10",
+    "period_end": "2026-12-10",
+    "folder": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +13%, net income +26% against the same quarter a year before. Operating margin 3.9% (+0.2 points). Revenue growth in the fiscal year before: +10%.",
+    "zh": "与去年同一季度相比：营收 +13%，净利润 +26%。营业利润率 3.9%（+0.2 个百分点）。上一财年营收增速：+10%。"
+   },
+   "risk": {
+    "en": "None of the 14 checks raised a warning.",
+    "zh": "14 项检查都没有发现异常。"
+   },
+   "warnings": [],
+   "checks_run": 14,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 75767000000.0,
+     "before": 67307000000.0,
+     "change": 12.5693,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 3.8539,
+     "before": 3.6594,
+     "change": 0.1946,
+     "unit": "percent",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 2514000000.0,
+     "before": 2001000000.0,
+     "change": 25.6372,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 5.66,
+     "before": 4.5,
+     "change": 25.7778,
+     "unit": "usd_per_share",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 5426000000.0,
+     "before": 4688000000.0,
+     "change": 15.7423,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 2180000000.0,
+     "before": 1526000000.0,
+     "change": 42.8571,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 3246000000.0,
+     "before": 3162000000.0,
+     "change": 2.6565,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 274000000.0,
+     "before": 210000000.0,
+     "change": 30.4762,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 653000000.0,
+     "before": 577000000.0,
+     "change": 13.1716,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 490000000.0,
+     "before": 486000000.0,
+     "change": 0.823,
+     "unit": "usd",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 444176000.0,
+     "before": 444515000.0,
+     "change": -0.0763,
+     "unit": "shares",
+     "weeks": 12,
+     "before_end": "2025-11-23",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 6173000000.0,
+     "before": 6175000000.0,
+     "change": -0.0324,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-08-30",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 22333000000.0,
+     "before": 20207000000.0,
+     "change": 10.5211,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-08-30",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "inventory",
+     "value": 22735000000.0,
+     "before": 19324000000.0,
+     "change": 17.6516,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-08-30",
+     "kind": "reported",
+     "tags": [
+      "InventoryNet"
+     ]
+    }
+   ],
+   "statements": [],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "unchanged",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T01:57:58.378567+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "The company spent $274.0M on share buybacks, $653.0M on dividends, and $2.2B on capital spending in the 12 weeks.",
+      "zh": "公司在12周内花费2.74 亿美元用于股票回购，6.53 亿美元用于股息支付，22 亿美元用于资本支出。",
+      "based_on": [
+       "Share buybacks: $274.0M in 12 weeks, up 30% from $210.0M a year before",
+       "Dividends paid: $653.0M in 12 weeks, up 13% from $577.0M a year before",
+       "Capital spending: $2.2B in 12 weeks, up 43% from $1.5B a year before"
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 13% to $75.8B, net income rose 26% to $2.5B, and earnings per share rose 26% to $5.66.",
+      "zh": "营收增长 13%，达到 758 亿美元；净利润增长 26%，达到 25 亿美元；每股收益增长 26%，达到 5.66 美元。",
+      "based_on": [
+       "Revenue: $75.8B in 12 weeks, up 13% from $67.3B a year before",
+       "Net income: $2.5B in 12 weeks, up 26% from $2.0B a year before",
+       "Earnings per share: $5.66 in 12 weeks, up 26% from $4.50 a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  },
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA CORP",
+   "business_model": "technology",
+   "report": {
+    "form": "10-Q",
+    "accession": "0001045810-26-000101",
+    "filed": "2026-12-09",
+    "period_end": "2026-10-25",
+    "folder": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+   },
+   "annual_report": {
+    "form": "10-K",
+    "accession": "0001045810-26-000021",
+    "filed": "2026-02-25",
+    "period_end": "2026-01-25",
+    "folder": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+   },
+   "release": {
+    "form": "8-K",
+    "accession": "0001045810-26-000088",
+    "filed": "2026-11-17",
+    "period_end": "2026-11-17",
+    "folder": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +103%, net income +105% against the same quarter a year before. Operating margin 66.9% (+3.7 points). Revenue growth in the fiscal year before: +65%.",
+    "zh": "与去年同一季度相比：营收 +103%，净利润 +105%。营业利润率 66.9%（+3.7 个百分点）。上一财年营收增速：+65%。"
+   },
+   "risk": {
+    "en": "New in the risk section: “We have identified material weaknesses in our internal control over financial reporting, and if we fail to remediate the material weaknesses or …”",
+    "zh": "风险部分新增：“We have identified material weaknesses in our internal control over financial reporting, and if we fail to remediate the material weaknesses or …”"
+   },
+   "warnings": [
+    {
+     "id": "severe_risk",
+     "text": {
+      "en": "New in the risk section: “We have identified material weaknesses in our internal control over financial reporting, and if we fail to remediate the material weaknesses or …”",
+      "zh": "风险部分新增：“We have identified material weaknesses in our internal control over financial reporting, and if we fail to remediate the material weaknesses or …”"
+     }
+    },
+    {
+     "id": "cash_below_profit",
+     "text": {
+      "en": "Operating cash flow was only 67% of net income.",
+      "zh": "经营现金流只有净利润的 67%。"
+     }
+    },
+    {
+     "id": "debt_up",
+     "text": {
+      "en": "Debt rose 282% since 2026-01-25, to $32.4B.",
+      "zh": "债务自 2026-01-25 起增加 282%，达到 $32.4B。"
+     }
+    },
+    {
+     "id": "receivables_up",
+     "text": {
+      "en": "Money owed by customers rose 111% since 2026-01-25, to $81.0B.",
+      "zh": "客户欠款（应收账款）自 2026-01-25 起增加 111%，达到 $81.0B。"
+     }
+    },
+    {
+     "id": "new_risks",
+     "text": {
+      "en": "New in the risk section (1 of 3): “Our stock price has been volatile and may experience further declines and substantial volatility.”",
+      "zh": "风险部分新增 3 项，第一项：“Our stock price has been volatile and may experience further declines and substantial volatility.”"
+     }
+    }
+   ],
+   "checks_run": 15,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 115844000000.0,
+     "before": 57006000000.0,
+     "change": 103.2137,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-10-26",
+     "kind": "reported",
+     "tags": [
+      "Revenues"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 66.9176,
+     "before": 63.1688,
+     "change": 3.7488,
+     "unit": "percent",
+     "weeks": 13,
+     "before_end": "2025-10-26",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "Revenues"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 65287000000.0,
+     "before": 31910000000.0,
+     "change": 104.5973,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-10-26",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 2.7,
+     "before": 1.3,
+     "change": 107.6923,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-10-26",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 122675000000.0,
+     "before": 66530000000.0,
+     "change": 84.3905,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-10-26",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 8856000000.0,
+     "before": 4758000000.0,
+     "change": 86.1286,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-10-26",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquireProductiveAssets"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 113819000000.0,
+     "before": 61772000000.0,
+     "change": 84.2566,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-10-26",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquireProductiveAssets"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 61166000000.0,
+     "before": 36271000000.0,
+     "change": 68.6361,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-10-26",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 12316000000.0,
+     "before": 732000000.0,
+     "change": 1582.5137,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-10-26",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 6042000000.0,
+     "before": 4753000000.0,
+     "change": 27.1197,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-10-26",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 24186000000.0,
+     "before": 24483000000.0,
+     "change": -1.2131,
+     "unit": "shares",
+     "weeks": 13,
+     "before_end": "2025-10-26",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 32371000000.0,
+     "before": 8468000000.0,
+     "change": 282.2744,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-01-25",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 29089000000.0,
+     "before": 10605000000.0,
+     "change": 174.2951,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-01-25",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "receivables",
+     "value": 81033000000.0,
+     "before": 38466000000.0,
+     "change": 110.6614,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-01-25",
+     "kind": "reported",
+     "tags": [
+      "AccountsReceivableNetCurrent"
+     ]
+    },
+    {
+     "id": "inventory",
+     "value": 39724000000.0,
+     "before": 21403000000.0,
+     "change": 85.6001,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-01-25",
+     "kind": "reported",
+     "tags": [
+      "InventoryNet"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "guidance",
+     "text": "Revenue is expected to be $130.0 billion, plus or minus 3%.",
+     "context": null
+    },
+    {
+     "topic": "guidance",
+     "text": "GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%.",
+     "context": null
+    },
+    {
+     "topic": "guidance",
+     "text": "GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively.",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "In September 2026, NVIDIA’s Board of Directors approved an increase of $150 billion to the company’s share repurchase authorization, without expiration.",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "During the third quarter of fiscal 2027, NVIDIA returned $28.1 billion to shareholders in the form of shares repurchased and cash dividends.",
+     "context": null
+    }
+   ],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "new_risks",
+    "new": [
+     "Our stock price has been volatile and may experience further declines and substantial volatility.",
+     "We have identified material weaknesses in our internal control over financial reporting, and if we fail to remediate the material weaknesses or otherwise maintain proper and effective internal controls, our ability to accurately and timely report our financial results could be adversely affected.",
+     "Commitments, guarantees, and other commercial arrangements expose us to financial, counterparty and execution risks and may not provide anticipated benefits.",
+     "Government restrictions may negatively impact our business and the Hugging Face platform."
+    ]
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T01:58:35.901242+00:00",
+    "sentences": [
+     {
+      "topic": "guidance",
+      "en": "Revenue is expected to be $130.0 billion, plus or minus 3%, with GAAP and non-GAAP gross margins between 71.0% and 72.0%, and GAAP and non-GAAP operating expenses approximately $11.0 billion and $10.7 billion, respectively.",
+      "zh": "预计营收为 1300 亿美元，误差范围为 3%，GAAP 和非 GAAP 毛利率在 71.0% 至 72.0% 之间，GAAP 和非 GAAP 运营支出分别约为 110 亿美元和 107 亿美元。",
+      "based_on": [
+       "Revenue is expected to be $130.0 billion, plus or minus 3%.",
+       "GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%.",
+       "GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively."
+      ]
+     },
+     {
+      "topic": "capital",
+      "en": "The company increased its share repurchase authorization by $150 billion, returned $28.1 billion to shareholders in the third quarter of fiscal 2027, and spent $8.9B in 9 months, up 86% from $4.8B a year before.",
+      "zh": "公司增加了 1500 亿美元的股票回购授权，2027 财年第三季度向股东返还了 281 亿美元，9 个月内资本支出为 89 亿美元，较上年同期的 48 亿美元增长 86%。",
+      "based_on": [
+       "In September 2026, NVIDIA’s Board of Directors approved an increase of $150 billion to the company’s share repurchase authorization, without expiration.",
+       "During the third quarter of fiscal 2027, NVIDIA returned $28.1 billion to shareholders in the form of shares repurchased and cash dividends.",
+       "Capital spending: $8.9B in 9 months, up 86% from $4.8B a year before"
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "The company identified material weaknesses in internal control over financial reporting, its stock price has been volatile, and commitments, guarantees, and other commercial arrangements expose it to financial, counterparty, and execution risks.",
+      "zh": "公司发现财务报告内部控制存在重大缺陷，其股价波动较大，承诺、担保及其他商业安排使其面临财务、交易对手和执行风险。",
+      "based_on": [
+       "New in the risk section: We have identified material weaknesses in our internal control over financial reporting, and if we fail to remediate the material weaknesses or otherwise maintain proper and effective internal controls, our ability to accurately and timely report our financial results could be adversely affected.",
+       "New in the risk section: Our stock price has been volatile and may experience further declines and substantial volatility.",
+       "New in the risk section: Commitments, guarantees, and other commercial arrangements expose us to financial, counterparty and execution risks and may not provide anticipated benefits."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 103% to $115.8B, net income rose 105% to $65.3B, and earnings per share rose 108% to $2.70.",
+      "zh": "营收增长 103%，达到 1158 亿美元；净利润增长 105%，达到 653 亿美元；每股收益增长 108%，达到 2.70 美元。",
+      "based_on": [
+       "Revenue: $115.8B in the quarter, up 103% from $57.0B a year before",
+       "Net income: $65.3B in the quarter, up 105% from $31.9B a year before",
+       "Earnings per share: $2.70 in the quarter, up 108% from $1.30 a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  },
+  {
+   "ticker": "V",
+   "name": "VISA INC.",
+   "business_model": "operating_company",
+   "report": {
+    "form": "10-K",
+    "accession": "0001403161-26-000134",
+    "filed": "2026-11-05",
+    "period_end": "2026-09-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+   },
+   "annual_report": {
+    "form": "10-K",
+    "accession": "0001403161-25-000089",
+    "filed": "2025-11-06",
+    "period_end": "2025-09-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm"
+   },
+   "release": {
+    "form": "8-K",
+    "accession": "0001403161-26-000126",
+    "filed": "2026-10-27",
+    "period_end": "2026-10-27",
+    "folder": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126/q42026earningsrelease.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +15%, net income +17% against the year before. Operating margin 61.2% (+1.3 points). Revenue growth in the fiscal year before: +11%.",
+    "zh": "与上一年相比：营收 +15%，净利润 +17%。营业利润率 61.2%（+1.3 个百分点）。上一财年营收增速：+11%。"
+   },
+   "risk": {
+    "en": "Buybacks and dividends of $25.6B were above the free cash flow of $22.1B.",
+    "zh": "回购和分红共 $25.6B，高于自由现金流 $22.1B。"
+   },
+   "warnings": [
+    {
+     "id": "payouts_above_cash",
+     "text": {
+      "en": "Buybacks and dividends of $25.6B were above the free cash flow of $22.1B.",
+      "zh": "回购和分红共 $25.6B，高于自由现金流 $22.1B。"
+     }
+    }
+   ],
+   "checks_run": 13,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 45903000000.0,
+     "before": 40000000000.0,
+     "change": 14.7575,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 61.2378,
+     "before": 59.985,
+     "change": 1.2528,
+     "unit": "percent",
+     "weeks": 52,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 23504000000.0,
+     "before": 20058000000.0,
+     "change": 17.1802,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 23728000000.0,
+     "before": 23059000000.0,
+     "change": 2.9013,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 1671000000.0,
+     "before": 1482000000.0,
+     "change": 12.753,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquireProductiveAssets"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 22057000000.0,
+     "before": 21577000000.0,
+     "change": 2.2246,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquireProductiveAssets"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 20451000000.0,
+     "before": 18316000000.0,
+     "change": 11.6565,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 5112000000.0,
+     "before": 4634000000.0,
+     "change": 10.3151,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 928000000.0,
+     "before": 897000000.0,
+     "change": 3.456,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 22586000000.0,
+     "before": 25171000000.0,
+     "change": -10.2698,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 12938000000.0,
+     "before": 17164000000.0,
+     "change": -24.6213,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "receivables",
+     "value": 3749000000.0,
+     "before": 3126000000.0,
+     "change": 19.9296,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "AccountsReceivableNetCurrent"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "capital",
+     "text": "The board of directors increased Visa's quarterly cash dividend 16% to $0.780 per share",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "On August 3, 2026, Visa announced it signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, for $2.4 billion in cash.",
+     "context": null
+    }
+   ],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "no_new_risks",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T02:01:13.410634+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "Visa increased its quarterly cash dividend by 16% to $0.780 per share, announced the acquisition of BioCatch for $2.4 billion in cash, and spent $1.7B on capital, up 13% from $1.5B a year before.",
+      "zh": "Visa 将季度现金股息提高了 16%，达到每股 0.78 美元，宣布以 24 亿美元现金收购 BioCatch，并将资本支出增加至 17 亿美元，较一年前的 15 亿美元增长 13%。",
+      "based_on": [
+       "The board of directors increased Visa's quarterly cash dividend 16% to $0.780 per share",
+       "On August 3, 2026, Visa announced it signed a definitive agreement to acquire BioCatch, a leading provider of behavioral-first, multi-signal fraud intelligence, for $2.4 billion in cash.",
+       "Capital spending: $1.7B in the year, up 13% from $1.5B a year before"
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "Buybacks and dividends of $25.6B were above the free cash flow of $22.1B.",
+      "zh": "回购和股息支出为 256 亿美元，高于自由现金流的 221 亿美元。",
+      "based_on": [
+       "Buybacks and dividends of $25.6B were above the free cash flow of $22.1B."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 15% to $45.9B, operating margin increased by 1.3 points to 61.2%, and net income rose 17% to $23.5B.",
+      "zh": "营收增长 15%，达到 459 亿美元；营业利润率提高 1.3 个百分点至 61.2%；净利润增长 17%，达到 235 亿美元。",
+      "based_on": [
+       "Revenue: $45.9B in the year, up 15% from $40.0B a year before",
+       "Operating margin: 61.2% in the year, up 1.3 points from 60.0% a year before",
+       "Net income: $23.5B in the year, up 17% from $20.1B a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "business_model": "technology",
+   "report": {
+    "form": "10-K",
+    "accession": "0000320193-26-000026",
+    "filed": "2026-11-03",
+    "period_end": "2026-09-26",
+    "folder": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "annual_report": {
+    "form": "10-K",
+    "accession": "0000320193-25-000079",
+    "filed": "2025-10-31",
+    "period_end": "2025-09-27",
+    "folder": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+   },
+   "release": {
+    "form": "8-K",
+    "accession": "0000320193-26-000024",
+    "filed": "2026-11-02",
+    "period_end": "2026-11-02",
+    "folder": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +15%, net income +18% against the year before. Operating margin 33.0% (+1.0 points). Revenue growth in the fiscal year before: +6.4%.",
+    "zh": "与上一年相比：营收 +15%，净利润 +18%。营业利润率 33.0%（+1.0 个百分点）。上一财年营收增速：+6.4%。"
+   },
+   "risk": {
+    "en": "Inventory rose 154% since 2025-09-27, to $14.5B.",
+    "zh": "库存自 2025-09-27 起增加 154%，达到 $14.5B。"
+   },
+   "warnings": [
+    {
+     "id": "inventory_up",
+     "text": {
+      "en": "Inventory rose 154% since 2025-09-27, to $14.5B.",
+      "zh": "库存自 2025-09-27 起增加 154%，达到 $14.5B。"
+     }
+    },
+    {
+     "id": "new_risks",
+     "text": {
+      "en": "New in the risk section (1 of 1): “Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal …”",
+      "zh": "风险部分新增 1 项，第一项：“Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal …”"
+     }
+    }
+   ],
+   "checks_run": 15,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 478834000000.0,
+     "before": 416161000000.0,
+     "change": 15.0598,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 33.01,
+     "before": 31.9708,
+     "change": 1.0392,
+     "unit": "percent",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 132175000000.0,
+     "before": 112010000000.0,
+     "change": 18.0029,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 8.98,
+     "before": 7.46,
+     "change": 20.3753,
+     "unit": "usd_per_share",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 145097000000.0,
+     "before": 111482000000.0,
+     "change": 30.1528,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 9041000000.0,
+     "before": 12715000000.0,
+     "change": -28.895,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 136056000000.0,
+     "before": 98767000000.0,
+     "change": 37.7545,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 86390000000.0,
+     "before": 90711000000.0,
+     "change": -4.7635,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 15721000000.0,
+     "before": 15421000000.0,
+     "change": 1.9454,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 13789000000.0,
+     "before": 12863000000.0,
+     "change": 7.1989,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 14720306000.0,
+     "before": 15004697000.0,
+     "change": -1.8953,
+     "unit": "shares",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 78678000000.0,
+     "before": 91281000000.0,
+     "change": -13.8068,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-27",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 36305000000.0,
+     "before": 35934000000.0,
+     "change": 1.0324,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "receivables",
+     "value": 43817000000.0,
+     "before": 39777000000.0,
+     "change": 10.1566,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "AccountsReceivableNetCurrent"
+     ]
+    },
+    {
+     "id": "inventory",
+     "value": 14541000000.0,
+     "before": 5718000000.0,
+     "change": 154.3022,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "InventoryNet"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "capital",
+     "text": "We generated $28 billion in operating cash flow during the quarter, allowing us to return $28 billion to shareholders.",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "Apple’s board of directors has declared a cash dividend of $0.27 per share of the Company’s common stock.",
+     "context": null
+    }
+   ],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "new_risks",
+    "new": [
+     "Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal liability, and other adverse effects to the Company’s business."
+    ]
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T02:23:35.180542+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "Apple generated $28 billion in operating cash flow during the quarter, returned $28 billion to shareholders, had $136.1B free cash flow for the year, and held $78.7B in debt on the last day.",
+      "zh": "苹果在季度内产生了 280 亿美元的运营现金流，向股东返还了 280 亿美元，年度自由现金流为 1361 亿美元，最后一天的债务为 787 亿美元。",
+      "based_on": [
+       "We generated $28 billion in operating cash flow during the quarter, allowing us to return $28 billion to shareholders.",
+       "Free cash flow: $136.1B in the year, up 38% from $98.8B a year before",
+       "Debt: $78.7B on the last day, down 14% from $91.3B on 2025-09-27"
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "Inventory rose 154% since 2025-09-27, to $14.5B. Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company.",
+      "zh": "自 2025-09-27 以来，库存增长 154%，达到 145 亿美元。与人工智能相关的问题可能导致公司声誉、竞争和财务方面的损害。",
+      "based_on": [
+       "Inventory rose 154% since 2025-09-27, to $14.5B.",
+       "New in the risk section: Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal liability, and other adverse effects to the Company’s business."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 15% to $478.8B, operating margin increased to 33.0%, and net income rose 18% to $132.2B.",
+      "zh": "营收增长 15%，达到 4788 亿美元；运营利润率升至 33.0%；净利润增长 18%，达到 1322 亿美元。",
+      "based_on": [
+       "Revenue: $478.8B in the year, up 15% from $416.2B a year before",
+       "Operating margin: 33.0% in the year, up 1.0 points from 32.0% a year before",
+       "Net income: $132.2B in the year, up 18% from $112.0B a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  },
+  {
+   "ticker": "JPM",
+   "name": "JPMORGAN CHASE & CO",
+   "business_model": "bank",
+   "report": {
+    "form": "10-Q",
+    "accession": "0001628280-26-069523",
+    "filed": "2026-11-03",
+    "period_end": "2026-09-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm"
+   },
+   "annual_report": null,
+   "release": {
+    "form": "8-K",
+    "accession": "0001628280-26-065582",
+    "filed": "2026-10-13",
+    "period_end": "2026-10-13",
+    "folder": "https://www.sec.gov/Archives/edgar/data/19617/000162828026065582",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfexhibit991narrative.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +8.1%, net income +6.3%, net interest income +13% against the same quarter a year before. Revenue growth in the fiscal year before: +2.8%.",
+    "zh": "与去年同一季度相比：营收 +8.1%，净利润 +6.3%，净利息收入 +13%。上一财年营收增速：+2.8%。"
+   },
+   "risk": {
+    "en": "None of the 7 checks raised a warning.",
+    "zh": "7 项检查都没有发现异常。"
+   },
+   "warnings": [],
+   "checks_run": 7,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 50172000000.0,
+     "before": 46427000000.0,
+     "change": 8.0664,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "RevenuesNetOfInterestExpense"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 15305000000.0,
+     "before": 14393000000.0,
+     "change": 6.3364,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 5.57,
+     "before": 5.07,
+     "change": 9.8619,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "net_interest_income",
+     "value": 27036000000.0,
+     "before": 23966000000.0,
+     "change": 12.8098,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "InterestIncomeExpenseNet"
+     ]
+    },
+    {
+     "id": "credit_provision",
+     "value": 2743000000.0,
+     "before": 3403000000.0,
+     "change": -19.3947,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "ProvisionForLoanLeaseAndOtherLosses"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 16222000000.0,
+     "before": 23327000000.0,
+     "change": -30.4583,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 13038000000.0,
+     "before": 12208000000.0,
+     "change": 6.7988,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 3446000000.0,
+     "before": 2922000000.0,
+     "change": 17.9329,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 2683000000.0,
+     "before": 2767600000.0,
+     "change": -3.0568,
+     "unit": "shares",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "capital",
+     "text": "Common dividend of $4.4 billion or $1.65 per share",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "$664 million of common stock net repurchases",
+     "context": null
+    }
+   ],
+   "specialist_checks": [
+    {
+     "id": "capital_ratio",
+     "text": "Basel III common equity Tier 1 capital of $304 billion, Standardized ratio of 13.9% and Advanced ratio of 14.1%"
+    },
+    {
+     "id": "interest_margin",
+     "text": "Net interest income was $27.1 billion, up 13%."
+    },
+    {
+     "id": "credit_quality",
+     "text": "Net charge-offs were $2.2 billion, down $389 million, driven by Wholesale."
+    }
+   ],
+   "risk_factors": {
+    "status": "names_none",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T02:22:33.427719+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "The company paid a common dividend of $4.4 billion or $1.65 per share and repurchased $664 million of common stock.",
+      "zh": "公司支付了 44 亿美元的普通股股息，每股 1.65 美元，并回购了 6.64 亿美元的普通股。",
+      "based_on": [
+       "Common dividend of $4.4 billion or $1.65 per share",
+       "$664 million of common stock net repurchases"
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 8.1% to $50.2B, earnings per share rose 9.9% to $5.57, and money set aside for bad loans fell 19% to $2.7B.",
+      "zh": "营收增长 8.1%，达到 502 亿美元；每股收益增长 9.9%，达到 5.57 美元；拨备坏账资金下降 19%，降至 27 亿美元。",
+      "based_on": [
+       "Revenue: $50.2B in the quarter, up 8.1% from $46.4B a year before",
+       "Earnings per share: $5.57 in the quarter, up 9.9% from $5.07 a year before",
+       "Money set aside for bad loans: $2.7B in the quarter, down 19% from $3.4B a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  },
+  {
+   "ticker": "UNH",
+   "name": "UNITEDHEALTH GROUP INC",
+   "business_model": "insurance",
+   "report": {
+    "form": "10-Q",
+    "accession": "0000731766-26-000266",
+    "filed": "2026-11-03",
+    "period_end": "2026-09-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm"
+   },
+   "annual_report": null,
+   "release": {
+    "form": "8-K",
+    "accession": "0000731766-26-000255",
+    "filed": "2026-10-13",
+    "period_end": "2026-10-13",
+    "folder": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255",
+    "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000255/earningsrelease3q26unh.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue -0.4%, net income +75% against the same quarter a year before. Operating margin 5.8% (+2.0 points). Revenue growth in the fiscal year before: +12%.",
+    "zh": "与去年同一季度相比：营收 -0.4%，净利润 +75%。营业利润率 5.8%（+2.0 个百分点）。上一财年营收增速：+12%。"
+   },
+   "risk": {
+    "en": "Revenue growth slowed to -0.4%, from +12% in the fiscal year before.",
+    "zh": "营收增速放缓至 -0.4%，上一财年为 +12%。"
+   },
+   "warnings": [
+    {
+     "id": "slower_growth",
+     "text": {
+      "en": "Revenue growth slowed to -0.4%, from +12% in the fiscal year before.",
+      "zh": "营收增速放缓至 -0.4%，上一财年为 +12%。"
+     }
+    }
+   ],
+   "checks_run": 9,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 112694000000.0,
+     "before": 113161000000.0,
+     "change": -0.4127,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "Revenues"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 5.8237,
+     "before": 3.8132,
+     "change": 2.0106,
+     "unit": "percent",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "Revenues"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 4110000000.0,
+     "before": 2348000000.0,
+     "change": 75.0426,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 4.56,
+     "before": 2.59,
+     "change": 76.0618,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 5031000000.0,
+     "before": 5545000000.0,
+     "change": -9.2696,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 6170000000.0,
+     "before": 5914000000.0,
+     "change": 4.3287,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividendsCommonStock"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 843000000.0,
+     "before": 795000000.0,
+     "change": 6.0377,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 902000000.0,
+     "before": 908000000.0,
+     "change": -0.6608,
+     "unit": "shares",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "guidance",
+     "text": "The company now expects full year 2026 adjusted net earnings of at least $20.50 per share, incorporating experience through the third quarter 2026.",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "The company repurchased $5.0 billion of its common stock and paid $6.2 billion in dividends year-to-date.",
+     "context": null
+    }
+   ],
+   "specialist_checks": [
+    {
+     "id": "claims_ratio",
+     "text": "The medical care ratio was 88.4%, reflecting improved medical cost management, benefit and pricing alignment and care delivery enhancements."
+    },
+    {
+     "id": "reserves",
+     "text": "Net medical reserve development was $610 million in the quarter related to 2026 dates of service."
+    }
+   ],
+   "risk_factors": {
+    "status": "unchanged",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T01:59:05.662946+00:00",
+    "sentences": [
+     {
+      "topic": "guidance",
+      "en": "The company now expects full year 2026 adjusted net earnings of at least $20.50 per share.",
+      "zh": "公司现在预计2026财年调整后的每股净收益至少为20.50美元。",
+      "based_on": [
+       "The company now expects full year 2026 adjusted net earnings of at least $20.50 per share, incorporating experience through the third quarter 2026."
+      ]
+     },
+     {
+      "topic": "capital",
+      "en": "The company repurchased $5.0 billion of its common stock and paid $6.2 billion in dividends year-to-date.",
+      "zh": "公司已回购50亿美元的普通股，并支付了62亿美元的股息。",
+      "based_on": [
+       "The company repurchased $5.0 billion of its common stock and paid $6.2 billion in dividends year-to-date."
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "Revenue growth slowed to -0.4%, from +12% in the fiscal year before.",
+      "zh": "营收增长放缓至-0.4%，而前一财年为+12%。",
+      "based_on": [
+       "Revenue growth slowed to -0.4%, from +12% in the fiscal year before."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue was $112.7B in the quarter, down 0.4% from $113.2B a year before; operating margin was 5.8%, up 2.0 points from 3.8% a year before; net income was $4.1B in the quarter, up 75% from $2.3B a year before.",
+      "zh": "当季营收为1127亿美元，较上年同期的1132亿美元下降0.4%；运营利润率为5.8%，较上年同期的3.8%提高2.0个百分点；当季净利润为41亿美元，较上年同期的23亿美元增长75%。",
+      "based_on": [
+       "Revenue: $112.7B in the quarter, down 0.4% from $113.2B a year before",
+       "Operating margin: 5.8% in the quarter, up 2.0 points from 3.8% a year before",
+       "Net income: $4.1B in the quarter, up 75% from $2.3B a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  },
+  {
+   "ticker": "XOM",
+   "name": "ExxonMobil Holdings Corp",
+   "business_model": "energy",
+   "report": {
+    "form": "10-Q",
+    "accession": "0002115436-26-000020",
+    "filed": "2026-11-02",
+    "period_end": "2026-09-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm"
+   },
+   "annual_report": null,
+   "release": {
+    "form": "8-K",
+    "accession": "0002115436-26-000018",
+    "filed": "2026-10-30",
+    "period_end": "2026-10-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018",
+    "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +33%, net income +104% against the same quarter a year before.",
+    "zh": "与去年同一季度相比：营收 +33%，净利润 +104%。"
+   },
+   "risk": {
+    "en": "None of the 7 checks raised a warning.",
+    "zh": "7 项检查都没有发现异常。"
+   },
+   "warnings": [],
+   "checks_run": 7,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 113164000000.0,
+     "before": 85294000000.0,
+     "change": 32.6752,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "Revenues"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 15413000000.0,
+     "before": 7548000000.0,
+     "change": 104.1998,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 3.72,
+     "before": 1.76,
+     "change": 111.3636,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 57910000000.0,
+     "before": 39291000000.0,
+     "change": 47.3874,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 20175000000.0,
+     "before": 20908000000.0,
+     "change": -3.5058,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 37735000000.0,
+     "before": 18383000000.0,
+     "change": 105.2712,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 15110000000.0,
+     "before": 14894000000.0,
+     "change": 1.4502,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 12897000000.0,
+     "before": 12865000000.0,
+     "change": 0.2487,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividendsCommonStock"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 34250000000.0,
+     "before": 43537000000.0,
+     "change": -21.3313,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-31",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 12153000000.0,
+     "before": 10681000000.0,
+     "change": 13.7815,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-31",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "capital",
+     "text": "Reached 44 consecutive years of increases in annual dividends per share, longer streak than 95% of S&P 500 companies, and announced 2027 share repurchases of $20 billion",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "Declared a fourth-quarter dividend of $1.07 per share, payable on December 10, 2026, to shareholders of record of common stock at the close of business on November 16, 2026",
+     "context": null
+    }
+   ],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "no_section",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T01:58:30.080687+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "ExxonMobil increased dividends for 44 consecutive years, declared a fourth-quarter dividend of $1.07 per share, and spent $20.2B on capital in 9 months, down 3.5% from $20.9B a year before.",
+      "zh": "埃克森美孚连续44年提高股息，宣布第四季度每股派发1.07美元股息，并在9个月内资本支出202亿美元，较去年同期209亿美元下降3.5%。",
+      "based_on": [
+       "Reached 44 consecutive years of increases in annual dividends per share, longer streak than 95% of S&P 500 companies, and announced 2027 share repurchases of $20 billion",
+       "Declared a fourth-quarter dividend of $1.07 per share, payable on December 10, 2026, to shareholders of record of common stock at the close of business on November 16, 2026",
+       "Capital spending: $20.2B in 9 months, down 3.5% from $20.9B a year before"
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 33% to $113.2B, net income rose 104% to $15.4B, and earnings per share rose 111% to $3.72.",
+      "zh": "营收增长33%，达到1132亿美元；净利润增长104%，达到154亿美元；每股收益增长111%，达到3.72美元。",
+      "based_on": [
+       "Revenue: $113.2B in the quarter, up 33% from $85.3B a year before",
+       "Net income: $15.4B in the quarter, up 104% from $7.5B a year before",
+       "Earnings per share: $3.72 in the quarter, up 111% from $1.76 a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  },
+  {
+   "ticker": "MSFT",
+   "name": "MICROSOFT CORP",
+   "business_model": "software",
+   "report": {
+    "form": "10-Q",
+    "accession": "0001193125-26-436133",
+    "filed": "2026-10-28",
+    "period_end": "2026-09-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+   },
+   "annual_report": {
+    "form": "10-K",
+    "accession": "0001193125-26-323660",
+    "filed": "2026-07-29",
+    "period_end": "2026-06-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+   },
+   "release": {
+    "form": "8-K",
+    "accession": "0001193125-26-436122",
+    "filed": "2026-10-28",
+    "period_end": "2026-10-28",
+    "folder": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +19%, net income +32% against the same quarter a year before. Operating margin 49.8% (+0.9 points). Revenue growth in the fiscal year before: +18%.",
+    "zh": "与去年同一季度相比：营收 +19%，净利润 +32%。营业利润率 49.8%（+0.9 个百分点）。上一财年营收增速：+18%。"
+   },
+   "risk": {
+    "en": "Capital spending rose 103%, to $39.4B.",
+    "zh": "资本开支同比增加 103%，达到 $39.4B。"
+   },
+   "warnings": [
+    {
+     "id": "capital_spending_up",
+     "text": {
+      "en": "Capital spending rose 103%, to $39.4B.",
+      "zh": "资本开支同比增加 103%，达到 $39.4B。"
+     }
+    }
+   ],
+   "checks_run": 15,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 92279000000.0,
+     "before": 77673000000.0,
+     "change": 18.8045,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 49.7567,
+     "before": 48.8728,
+     "change": 0.8839,
+     "unit": "percent",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 36629000000.0,
+     "before": 27747000000.0,
+     "change": 32.0107,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 4.92,
+     "before": 3.72,
+     "change": 32.2581,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 58000000000.0,
+     "before": 45057000000.0,
+     "change": 28.7258,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 39367000000.0,
+     "before": 19394000000.0,
+     "change": 102.9855,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 18633000000.0,
+     "before": 25663000000.0,
+     "change": -27.3935,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 4379000000.0,
+     "before": 5650000000.0,
+     "change": -22.4956,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 6757000000.0,
+     "before": 6169000000.0,
+     "change": 9.5315,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividendsCommonStock"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 3134000000.0,
+     "before": 2983000000.0,
+     "change": 5.062,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 7446000000.0,
+     "before": 7466000000.0,
+     "change": -0.2679,
+     "unit": "shares",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 41269000000.0,
+     "before": 46136000000.0,
+     "change": -10.5492,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-06-30",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 20281000000.0,
+     "before": 20935000000.0,
+     "change": -3.124,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-06-30",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "receivables",
+     "value": 62084000000.0,
+     "before": 80876000000.0,
+     "change": -23.2356,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-06-30",
+     "kind": "reported",
+     "tags": [
+      "AccountsReceivableNetCurrent"
+     ]
+    },
+    {
+     "id": "inventory",
+     "value": 1835000000.0,
+     "before": 1397000000.0,
+     "change": 31.3529,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2026-06-30",
+     "kind": "reported",
+     "tags": [
+      "InventoryNet"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "capital",
+     "text": "Microsoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the first quarter of fiscal year 2027.",
+     "context": null
+    }
+   ],
+   "specialist_checks": [
+    {
+     "id": "recurring_revenue",
+     "text": "Commercial remaining performance obligation increased 73% to $677 billion"
+    }
+   ],
+   "risk_factors": {
+    "status": "no_new_risks",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T01:58:05.649601+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "Microsoft returned $10.2 billion to shareholders, spent $39.4B on capital, and generated $18.6B in free cash flow in the first quarter of fiscal year 2027.",
+      "zh": "微软向股东返还了 102 亿美元，资本支出为 394 亿美元，自由现金流为 186 亿美元，均为 2027 财年第一财季的数据。",
+      "based_on": [
+       "Microsoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the first quarter of fiscal year 2027.",
+       "Capital spending: $39.4B in the quarter, up 103% from $19.4B a year before",
+       "Free cash flow: $18.6B in the quarter, down 27% from $25.7B a year before"
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "Capital spending rose 103%, to $39.4B.",
+      "zh": "资本支出增长 103%，达到 394 亿美元。",
+      "based_on": [
+       "Capital spending rose 103%, to $39.4B."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 19% to $92.3B, net income rose 32% to $36.6B, and Commercial remaining performance obligation increased 73% to $677 billion.",
+      "zh": "营收增长 19%，达到 923 亿美元；净利润增长 32%，达到 366 亿美元；商业剩余履约义务增长 73%，达到 6770 亿美元。",
+      "based_on": [
+       "Revenue: $92.3B in the quarter, up 19% from $77.7B a year before",
+       "Net income: $36.6B in the quarter, up 32% from $27.7B a year before",
+       "Commercial remaining performance obligation increased 73% to $677 billion"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  },
+  {
+   "ticker": "JNJ",
+   "name": "JOHNSON & JOHNSON",
+   "business_model": "healthcare",
+   "report": {
+    "form": "10-Q",
+    "accession": "0000200406-26-000197",
+    "filed": "2026-10-21",
+    "period_end": "2026-09-27",
+    "folder": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm"
+   },
+   "annual_report": null,
+   "release": {
+    "form": "8-K",
+    "accession": "0000200406-26-000189",
+    "filed": "2026-10-13",
+    "period_end": "2026-10-13",
+    "folder": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit991.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +5.9%, net income -96% against the same quarter a year before. Revenue growth in the fiscal year before: +6.0%.",
+    "zh": "与去年同一季度相比：营收 +5.9%，净利润 -96%。上一财年营收增速：+6.0%。"
+   },
+   "risk": {
+    "en": "Net income fell 96% although revenue rose 6%.",
+    "zh": "净利润下降 96%，而营收增长 6%。"
+   },
+   "warnings": [
+    {
+     "id": "profit_down",
+     "text": {
+      "en": "Net income fell 96% although revenue rose 6%.",
+      "zh": "净利润下降 96%，而营收增长 6%。"
+     }
+    }
+   ],
+   "checks_run": 12,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 25399000000.0,
+     "before": 23993000000.0,
+     "change": 5.86,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 210000000.0,
+     "before": 5152000000.0,
+     "change": -95.9239,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 0.09,
+     "before": 2.12,
+     "change": -95.7547,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 18850000000.0,
+     "before": 17221000000.0,
+     "change": 9.4594,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 3732000000.0,
+     "before": 2995000000.0,
+     "change": 24.6077,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 15118000000.0,
+     "before": 14226000000.0,
+     "change": 6.2702,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 5958000000.0,
+     "before": 4029000000.0,
+     "change": 47.8779,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 9585000000.0,
+     "before": 9250000000.0,
+     "change": 3.6216,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfOrdinaryDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 1115000000.0,
+     "before": 1045000000.0,
+     "change": 6.6986,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 2448600000.0,
+     "before": 2428600000.0,
+     "change": 0.8235,
+     "unit": "shares",
+     "weeks": 13,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 44651000000.0,
+     "before": 47933000000.0,
+     "change": -6.8471,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-28",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 16910000000.0,
+     "before": 19709000000.0,
+     "change": -14.2016,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-28",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "receivables",
+     "value": 18987000000.0,
+     "before": 17178000000.0,
+     "change": 10.5309,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-28",
+     "kind": "reported",
+     "tags": [
+      "AccountsReceivableNetCurrent"
+     ]
+    },
+    {
+     "id": "inventory",
+     "value": 15377000000.0,
+     "before": 14191000000.0,
+     "change": 8.3574,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-28",
+     "kind": "reported",
+     "tags": [
+      "InventoryNet"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "guidance",
+     "text": "Strong operational performance results in the Company increasing 2026 guidance with estimated reported sales of $101.2 Billion or 7.4% at the midpoint and increasing adjusted EPS* guidance by $0.06 to $11.10 or 2.9% at the midpoint",
+     "context": null
+    }
+   ],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "no_section",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T02:24:14.838547+00:00",
+    "sentences": [
+     {
+      "topic": "guidance",
+      "en": "The company increased 2026 guidance with estimated reported sales of $101.2 Billion or 7.4% at the midpoint and adjusted EPS guidance by $0.06 to $11.10 or 2.9% at the midpoint.",
+      "zh": "公司上调了2026年指导预期，预计报告销售额为1012亿美元，同比增长7.4%；调整后每股收益指导上调0.06美元至11.10美元，同比增长2.9%。",
+      "based_on": [
+       "Strong operational performance results in the Company increasing 2026 guidance with estimated reported sales of $101.2 Billion or 7.4% at the midpoint and increasing adjusted EPS* guidance by $0.06 to $11.10 or 2.9% at the midpoint"
+      ]
+     },
+     {
+      "topic": "capital",
+      "en": "The company spent $6.0B on share buybacks, $9.6B on dividends, and $3.7B on capital spending in 9 months.",
+      "zh": "公司在9个月内花费60亿美元用于股票回购，96亿美元用于分红，37亿美元用于资本支出。",
+      "based_on": [
+       "Share buybacks: $6.0B in 9 months, up 48% from $4.0B a year before",
+       "Dividends paid: $9.6B in 9 months, up 3.6% from $9.2B a year before",
+       "Capital spending: $3.7B in 9 months, up 25% from $3.0B a year before"
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "Net income fell 96% although revenue rose 6%.",
+      "zh": "尽管营收增长6%，但净利润下降96%。",
+      "based_on": [
+       "Net income fell 96% although revenue rose 6%."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 5.9% to $25.4B, while net income fell 96% to $210.0M and earnings per share fell 96% to $0.09.",
+      "zh": "营收增长5.9%，达到254亿美元；净利润下降96%，降至2.1亿美元；每股收益下降96%，降至0.09美元。",
+      "based_on": [
+       "Revenue: $25.4B in the quarter, up 5.9% from $24.0B a year before",
+       "Net income: $210.0M in the quarter, down 96% from $5.2B a year before",
+       "Earnings per share: $0.09 in the quarter, down 96% from $2.12 a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  }
+ ],
+ "problems": []
+}
