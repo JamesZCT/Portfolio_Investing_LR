@@ -1,0 +1,215 @@
+{
+ "version": 1,
+ "updated_at": "2027-01-01T02:22:33.427734+00:00",
+ "companies": [
+  {
+   "ticker": "JPM",
+   "name": "JPMORGAN CHASE & CO",
+   "business_model": "bank",
+   "report": {
+    "form": "10-Q",
+    "accession": "0001628280-26-069523",
+    "filed": "2026-11-03",
+    "period_end": "2026-09-30",
+    "folder": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm"
+   },
+   "annual_report": null,
+   "release": {
+    "form": "8-K",
+    "accession": "0001628280-26-065582",
+    "filed": "2026-10-13",
+    "period_end": "2026-10-13",
+    "folder": "https://www.sec.gov/Archives/edgar/data/19617/000162828026065582",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/a3q26erfexhibit991narrative.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +8.1%, net income +6.3%, net interest income +13% against the same quarter a year before. Revenue growth in the fiscal year before: +2.8%.",
+    "zh": "与去年同一季度相比：营收 +8.1%，净利润 +6.3%，净利息收入 +13%。上一财年营收增速：+2.8%。"
+   },
+   "risk": {
+    "en": "None of the 7 checks raised a warning.",
+    "zh": "7 项检查都没有发现异常。"
+   },
+   "warnings": [],
+   "checks_run": 7,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 50172000000.0,
+     "before": 46427000000.0,
+     "change": 8.0664,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "RevenuesNetOfInterestExpense"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 15305000000.0,
+     "before": 14393000000.0,
+     "change": 6.3364,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 5.57,
+     "before": 5.07,
+     "change": 9.8619,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "net_interest_income",
+     "value": 27036000000.0,
+     "before": 23966000000.0,
+     "change": 12.8098,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "InterestIncomeExpenseNet"
+     ]
+    },
+    {
+     "id": "credit_provision",
+     "value": 2743000000.0,
+     "before": 3403000000.0,
+     "change": -19.3947,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "ProvisionForLoanLeaseAndOtherLosses"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 16222000000.0,
+     "before": 23327000000.0,
+     "change": -30.4583,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 13038000000.0,
+     "before": 12208000000.0,
+     "change": 6.7988,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 3446000000.0,
+     "before": 2922000000.0,
+     "change": 17.9329,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 2683000000.0,
+     "before": 2767600000.0,
+     "change": -3.0568,
+     "unit": "shares",
+     "weeks": 13,
+     "before_end": "2025-09-30",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "capital",
+     "text": "Common dividend of $4.4 billion or $1.65 per share",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "$664 million of common stock net repurchases",
+     "context": null
+    }
+   ],
+   "specialist_checks": [
+    {
+     "id": "capital_ratio",
+     "text": "Basel III common equity Tier 1 capital of $304 billion, Standardized ratio of 13.9% and Advanced ratio of 14.1%"
+    },
+    {
+     "id": "interest_margin",
+     "text": "Net interest income was $27.1 billion, up 13%."
+    },
+    {
+     "id": "credit_quality",
+     "text": "Net charge-offs were $2.2 billion, down $389 million, driven by Wholesale."
+    }
+   ],
+   "risk_factors": {
+    "status": "names_none",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T02:22:33.427719+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "The company paid a common dividend of $4.4 billion or $1.65 per share and repurchased $664 million of common stock.",
+      "zh": "公司支付了 44 亿美元的普通股股息，每股 1.65 美元，并回购了 6.64 亿美元的普通股。",
+      "based_on": [
+       "Common dividend of $4.4 billion or $1.65 per share",
+       "$664 million of common stock net repurchases"
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 8.1% to $50.2B, earnings per share rose 9.9% to $5.57, and money set aside for bad loans fell 19% to $2.7B.",
+      "zh": "营收增长 8.1%，达到 502 亿美元；每股收益增长 9.9%，达到 5.57 美元；拨备坏账资金下降 19%，降至 27 亿美元。",
+      "based_on": [
+       "Revenue: $50.2B in the quarter, up 8.1% from $46.4B a year before",
+       "Earnings per share: $5.57 in the quarter, up 9.9% from $5.07 a year before",
+       "Money set aside for bad loans: $2.7B in the quarter, down 19% from $3.4B a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  }
+ ],
+ "problems": []
+}

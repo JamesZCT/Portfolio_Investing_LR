@@ -1,0 +1,316 @@
+{
+ "version": 1,
+ "updated_at": "2027-01-01T02:23:35.180560+00:00",
+ "companies": [
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "business_model": "technology",
+   "report": {
+    "form": "10-K",
+    "accession": "0000320193-26-000026",
+    "filed": "2026-11-03",
+    "period_end": "2026-09-26",
+    "folder": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+   },
+   "annual_report": {
+    "form": "10-K",
+    "accession": "0000320193-25-000079",
+    "filed": "2025-10-31",
+    "period_end": "2025-09-27",
+    "folder": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+   },
+   "release": {
+    "form": "8-K",
+    "accession": "0000320193-26-000024",
+    "filed": "2026-11-02",
+    "period_end": "2026-11-02",
+    "folder": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +15%, net income +18% against the year before. Operating margin 33.0% (+1.0 points). Revenue growth in the fiscal year before: +6.4%.",
+    "zh": "与上一年相比：营收 +15%，净利润 +18%。营业利润率 33.0%（+1.0 个百分点）。上一财年营收增速：+6.4%。"
+   },
+   "risk": {
+    "en": "Inventory rose 154% since 2025-09-27, to $14.5B.",
+    "zh": "库存自 2025-09-27 起增加 154%，达到 $14.5B。"
+   },
+   "warnings": [
+    {
+     "id": "inventory_up",
+     "text": {
+      "en": "Inventory rose 154% since 2025-09-27, to $14.5B.",
+      "zh": "库存自 2025-09-27 起增加 154%，达到 $14.5B。"
+     }
+    },
+    {
+     "id": "new_risks",
+     "text": {
+      "en": "New in the risk section (1 of 1): “Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal …”",
+      "zh": "风险部分新增 1 项，第一项：“Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal …”"
+     }
+    }
+   ],
+   "checks_run": 15,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 478834000000.0,
+     "before": 416161000000.0,
+     "change": 15.0598,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "operating_margin",
+     "value": 33.01,
+     "before": 31.9708,
+     "change": 1.0392,
+     "unit": "percent",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "calculated",
+     "tags": [
+      "OperatingIncomeLoss",
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 132175000000.0,
+     "before": 112010000000.0,
+     "change": 18.0029,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 8.98,
+     "before": 7.46,
+     "change": 20.3753,
+     "unit": "usd_per_share",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 145097000000.0,
+     "before": 111482000000.0,
+     "change": 30.1528,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 9041000000.0,
+     "before": 12715000000.0,
+     "change": -28.895,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 136056000000.0,
+     "before": 98767000000.0,
+     "change": 37.7545,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 86390000000.0,
+     "before": 90711000000.0,
+     "change": -4.7635,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 15721000000.0,
+     "before": 15421000000.0,
+     "change": 1.9454,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 13789000000.0,
+     "before": 12863000000.0,
+     "change": 7.1989,
+     "unit": "usd",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 14720306000.0,
+     "before": 15004697000.0,
+     "change": -1.8953,
+     "unit": "shares",
+     "weeks": 52,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 78678000000.0,
+     "before": 91281000000.0,
+     "change": -13.8068,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-27",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 36305000000.0,
+     "before": 35934000000.0,
+     "change": 1.0324,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "receivables",
+     "value": 43817000000.0,
+     "before": 39777000000.0,
+     "change": 10.1566,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "AccountsReceivableNetCurrent"
+     ]
+    },
+    {
+     "id": "inventory",
+     "value": 14541000000.0,
+     "before": 5718000000.0,
+     "change": 154.3022,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-09-27",
+     "kind": "reported",
+     "tags": [
+      "InventoryNet"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "capital",
+     "text": "We generated $28 billion in operating cash flow during the quarter, allowing us to return $28 billion to shareholders.",
+     "context": null
+    },
+    {
+     "topic": "capital",
+     "text": "Apple’s board of directors has declared a cash dividend of $0.27 per share of the Company’s common stock.",
+     "context": null
+    }
+   ],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "new_risks",
+    "new": [
+     "Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal liability, and other adverse effects to the Company’s business."
+    ]
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T02:23:35.180542+00:00",
+    "sentences": [
+     {
+      "topic": "capital",
+      "en": "Apple generated $28 billion in operating cash flow during the quarter, returned $28 billion to shareholders, had $136.1B free cash flow for the year, and held $78.7B in debt on the last day.",
+      "zh": "苹果在季度内产生了 280 亿美元的运营现金流，向股东返还了 280 亿美元，年度自由现金流为 1361 亿美元，最后一天的债务为 787 亿美元。",
+      "based_on": [
+       "We generated $28 billion in operating cash flow during the quarter, allowing us to return $28 billion to shareholders.",
+       "Free cash flow: $136.1B in the year, up 38% from $98.8B a year before",
+       "Debt: $78.7B on the last day, down 14% from $91.3B on 2025-09-27"
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "Inventory rose 154% since 2025-09-27, to $14.5B. Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company.",
+      "zh": "自 2025-09-27 以来，库存增长 154%，达到 145 亿美元。与人工智能相关的问题可能导致公司声誉、竞争和财务方面的损害。",
+      "based_on": [
+       "Inventory rose 154% since 2025-09-27, to $14.5B.",
+       "New in the risk section: Issues related to artificial intelligence may result in reputational, competitive and financial harm to the Company, regulatory action, legal liability, and other adverse effects to the Company’s business."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 15% to $478.8B, operating margin increased to 33.0%, and net income rose 18% to $132.2B.",
+      "zh": "营收增长 15%，达到 4788 亿美元；运营利润率升至 33.0%；净利润增长 18%，达到 1322 亿美元。",
+      "based_on": [
+       "Revenue: $478.8B in the year, up 15% from $416.2B a year before",
+       "Operating margin: 33.0% in the year, up 1.0 points from 32.0% a year before",
+       "Net income: $132.2B in the year, up 18% from $112.0B a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  }
+ ],
+ "problems": []
+}

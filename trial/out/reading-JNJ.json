@@ -1,0 +1,288 @@
+{
+ "version": 1,
+ "updated_at": "2027-01-01T02:24:14.838562+00:00",
+ "companies": [
+  {
+   "ticker": "JNJ",
+   "name": "JOHNSON & JOHNSON",
+   "business_model": "healthcare",
+   "report": {
+    "form": "10-Q",
+    "accession": "0000200406-26-000197",
+    "filed": "2026-10-21",
+    "period_end": "2026-09-27",
+    "folder": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm"
+   },
+   "annual_report": null,
+   "release": {
+    "form": "8-K",
+    "accession": "0000200406-26-000189",
+    "filed": "2026-10-13",
+    "period_end": "2026-10-13",
+    "folder": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit991.htm"
+   },
+   "release_is_newer": false,
+   "takeaway": {
+    "en": "Revenue +5.9%, net income -96% against the same quarter a year before. Revenue growth in the fiscal year before: +6.0%.",
+    "zh": "与去年同一季度相比：营收 +5.9%，净利润 -96%。上一财年营收增速：+6.0%。"
+   },
+   "risk": {
+    "en": "Net income fell 96% although revenue rose 6%.",
+    "zh": "净利润下降 96%，而营收增长 6%。"
+   },
+   "warnings": [
+    {
+     "id": "profit_down",
+     "text": {
+      "en": "Net income fell 96% although revenue rose 6%.",
+      "zh": "净利润下降 96%，而营收增长 6%。"
+     }
+    }
+   ],
+   "checks_run": 12,
+   "figures": [
+    {
+     "id": "revenue",
+     "value": 25399000000.0,
+     "before": 23993000000.0,
+     "change": 5.86,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    {
+     "id": "net_income",
+     "value": 210000000.0,
+     "before": 5152000000.0,
+     "change": -95.9239,
+     "unit": "usd",
+     "weeks": 13,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "NetIncomeLoss"
+     ]
+    },
+    {
+     "id": "diluted_eps",
+     "value": 0.09,
+     "before": 2.12,
+     "change": -95.7547,
+     "unit": "usd_per_share",
+     "weeks": 13,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "EarningsPerShareDiluted"
+     ]
+    },
+    {
+     "id": "operating_cash_flow",
+     "value": 18850000000.0,
+     "before": 17221000000.0,
+     "change": 9.4594,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities"
+     ]
+    },
+    {
+     "id": "capital_spending",
+     "value": 3732000000.0,
+     "before": 2995000000.0,
+     "change": 24.6077,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "free_cash_flow",
+     "value": 15118000000.0,
+     "before": 14226000000.0,
+     "change": 6.2702,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "calculated",
+     "tags": [
+      "NetCashProvidedByUsedInOperatingActivities",
+      "PaymentsToAcquirePropertyPlantAndEquipment"
+     ]
+    },
+    {
+     "id": "buybacks",
+     "value": 5958000000.0,
+     "before": 4029000000.0,
+     "change": 47.8779,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    {
+     "id": "dividends",
+     "value": 9585000000.0,
+     "before": 9250000000.0,
+     "change": 3.6216,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "PaymentsOfOrdinaryDividends"
+     ]
+    },
+    {
+     "id": "stock_pay",
+     "value": 1115000000.0,
+     "before": 1045000000.0,
+     "change": 6.6986,
+     "unit": "usd",
+     "weeks": 39,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "ShareBasedCompensation"
+     ]
+    },
+    {
+     "id": "diluted_shares",
+     "value": 2448600000.0,
+     "before": 2428600000.0,
+     "change": 0.8235,
+     "unit": "shares",
+     "weeks": 13,
+     "before_end": "2025-09-28",
+     "kind": "reported",
+     "tags": [
+      "WeightedAverageNumberOfDilutedSharesOutstanding"
+     ]
+    },
+    {
+     "id": "debt",
+     "value": 44651000000.0,
+     "before": 47933000000.0,
+     "change": -6.8471,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-28",
+     "kind": "calculated",
+     "tags": [
+      "LongTermDebt and related tags"
+     ]
+    },
+    {
+     "id": "cash",
+     "value": 16910000000.0,
+     "before": 19709000000.0,
+     "change": -14.2016,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-28",
+     "kind": "reported",
+     "tags": [
+      "CashAndCashEquivalentsAtCarryingValue"
+     ]
+    },
+    {
+     "id": "receivables",
+     "value": 18987000000.0,
+     "before": 17178000000.0,
+     "change": 10.5309,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-28",
+     "kind": "reported",
+     "tags": [
+      "AccountsReceivableNetCurrent"
+     ]
+    },
+    {
+     "id": "inventory",
+     "value": 15377000000.0,
+     "before": 14191000000.0,
+     "change": 8.3574,
+     "unit": "usd",
+     "weeks": 0,
+     "before_end": "2025-12-28",
+     "kind": "reported",
+     "tags": [
+      "InventoryNet"
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "topic": "guidance",
+     "text": "Strong operational performance results in the Company increasing 2026 guidance with estimated reported sales of $101.2 Billion or 7.4% at the midpoint and increasing adjusted EPS* guidance by $0.06 to $11.10 or 2.9% at the midpoint",
+     "context": null
+    }
+   ],
+   "specialist_checks": [],
+   "risk_factors": {
+    "status": "no_section",
+    "new": []
+   },
+   "reading": {
+    "model": "qwen3:14b",
+    "written_at": "2027-01-01T02:24:14.838547+00:00",
+    "sentences": [
+     {
+      "topic": "guidance",
+      "en": "The company increased 2026 guidance with estimated reported sales of $101.2 Billion or 7.4% at the midpoint and adjusted EPS guidance by $0.06 to $11.10 or 2.9% at the midpoint.",
+      "zh": "公司上调了2026年指导预期，预计报告销售额为1012亿美元，同比增长7.4%；调整后每股收益指导上调0.06美元至11.10美元，同比增长2.9%。",
+      "based_on": [
+       "Strong operational performance results in the Company increasing 2026 guidance with estimated reported sales of $101.2 Billion or 7.4% at the midpoint and increasing adjusted EPS* guidance by $0.06 to $11.10 or 2.9% at the midpoint"
+      ]
+     },
+     {
+      "topic": "capital",
+      "en": "The company spent $6.0B on share buybacks, $9.6B on dividends, and $3.7B on capital spending in 9 months.",
+      "zh": "公司在9个月内花费60亿美元用于股票回购，96亿美元用于分红，37亿美元用于资本支出。",
+      "based_on": [
+       "Share buybacks: $6.0B in 9 months, up 48% from $4.0B a year before",
+       "Dividends paid: $9.6B in 9 months, up 3.6% from $9.2B a year before",
+       "Capital spending: $3.7B in 9 months, up 25% from $3.0B a year before"
+      ]
+     },
+     {
+      "topic": "main_risk",
+      "en": "Net income fell 96% although revenue rose 6%.",
+      "zh": "尽管营收增长6%，但净利润下降96%。",
+      "based_on": [
+       "Net income fell 96% although revenue rose 6%."
+      ]
+     },
+     {
+      "topic": "what_changed",
+      "en": "Revenue rose 5.9% to $25.4B, while net income fell 96% to $210.0M and earnings per share fell 96% to $0.09.",
+      "zh": "营收增长5.9%，达到254亿美元；净利润下降96%，降至2.1亿美元；每股收益下降96%，降至0.09美元。",
+      "based_on": [
+       "Revenue: $25.4B in the quarter, up 5.9% from $24.0B a year before",
+       "Net income: $210.0M in the quarter, down 96% from $5.2B a year before",
+       "Earnings per share: $0.09 in the quarter, down 96% from $2.12 a year before"
+      ]
+     }
+    ],
+    "dropped": 0
+   }
+  }
+ ],
+ "problems": []
+}
