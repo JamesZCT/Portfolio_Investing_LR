@@ -4,6 +4,20 @@
       "category": "market commentary",
       "decision_use": "information_only",
       "portfolio_weight": 0.0,
+      "published": "2027-01-01T08:27:00+00:00",
+      "signal": "mixed",
+      "source": "Lance Roberts / RIA",
+      "source_tier": "commentary",
+      "title": "Did Boomers Ruin Everything? Data Says They Had Help.",
+      "unit": null,
+      "url": "https://realinvestmentadvice.com/resources/blog/did-boomers-ruin-everything-data-says-they-had-help/",
+      "value": null,
+      "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
+    },
+    {
+      "category": "market commentary",
+      "decision_use": "information_only",
+      "portfolio_weight": 0.0,
       "published": "2026-12-28T09:39:00+00:00",
       "signal": "mixed",
       "source": "Lance Roberts / RIA",
@@ -55,27 +69,13 @@
       "url": "https://realinvestmentadvice.com/resources/blog/do-dividend-stocks-protect-you-when-liquidity-drains/",
       "value": null,
       "why_it_matters": "Commentary supplies a research hypothesis and watch items; it is not independent evidence for changing portfolio weights."
-    },
-    {
-      "category": "market commentary",
-      "decision_use": "information_only",
-      "portfolio_weight": 0.0,
-      "published": "2026-12-19T09:44:00+00:00",
-      "signal": "cautionary",
-      "source": "Lance Roberts / RIA",
-      "source_tier": "commentary",
-      "title": "The Market Correction Is Pricing A Slowdown, Not A Recession",
-      "unit": null,
-      "url": "https://realinvestmentadvice.com/resources/blog/the-market-correction-is-pricing-a-slowdown-not-a-recession/",
-      "value": null,
-      "why_it_matters": "Macro commentary provides a scenario to compare with primary economic data and the portfolio's rate sensitivity."
     }
   ],
   "decision_policy": {
     "portfolio_weight": 0.0,
     "rule": "Information signs may explain conditions and create review questions, but they do not change target weights, trade instructions, or risk limits. Any future influence must be explicit, bounded, and recorded with a reason."
   },
-  "generated_at": "2026-12-31T22:33:25.355578+00:00",
+  "generated_at": "2027-01-01T13:37:44.908830+00:00",
   "market": "us",
   "primary_signs": [
     {
@@ -140,7 +140,7 @@
   "source_status": [
     {
       "item_count": 5,
-      "latest_published": "2026-12-28T09:39:00+00:00",
+      "latest_published": "2027-01-01T08:27:00+00:00",
       "source": "Lance Roberts / RIA",
       "status": "ok",
       "url": "https://realinvestmentadvice.com/feed/"

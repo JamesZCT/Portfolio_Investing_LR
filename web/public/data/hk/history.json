@@ -1,8 +1,36 @@
 {
-  "generated_at": "2026-12-31T22:34:47.117972+00:00",
+  "generated_at": "2027-01-01T13:39:08.515655+00:00",
   "market": "hk",
   "retention_runs": 120,
   "runs": [
+    {
+      "forecast_bias": "fragile",
+      "generated_at": "2027-01-01T13:39:08.515655+00:00",
+      "information_sign_count": 9,
+      "information_signs_status": "partial",
+      "investment_posture": "defensive",
+      "llm_status": "heuristic_default",
+      "market": "hk",
+      "news_article_count": 36,
+      "price_as_of": "2026-12-31",
+      "research_overlay_note_count": 0,
+      "research_overlay_status": "not_configured",
+      "sentiment_label": "neutral",
+      "top_themes": [
+        {
+          "count": 24,
+          "theme": "China / policy"
+        },
+        {
+          "count": 7,
+          "theme": "general market"
+        },
+        {
+          "count": 6,
+          "theme": "AI / semiconductors"
+        }
+      ]
+    },
     {
       "forecast_bias": "fragile",
       "generated_at": "2026-12-31T22:34:47.117972+00:00",

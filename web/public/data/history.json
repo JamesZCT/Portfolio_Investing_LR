@@ -1,8 +1,36 @@
 {
-  "generated_at": "2026-12-31T22:33:35.509764+00:00",
+  "generated_at": "2027-01-01T13:37:54.279129+00:00",
   "market": "us",
   "retention_runs": 120,
   "runs": [
+    {
+      "forecast_bias": "neutral",
+      "generated_at": "2027-01-01T13:37:54.279129+00:00",
+      "information_sign_count": 9,
+      "information_signs_status": "partial",
+      "investment_posture": "balanced",
+      "llm_status": "heuristic_default",
+      "market": "us",
+      "news_article_count": 36,
+      "price_as_of": "2026-12-31",
+      "research_overlay_note_count": 0,
+      "research_overlay_status": "not_configured",
+      "sentiment_label": "neutral",
+      "top_themes": [
+        {
+          "count": 29,
+          "theme": "general market"
+        },
+        {
+          "count": 6,
+          "theme": "rates / inflation"
+        },
+        {
+          "count": 2,
+          "theme": "AI / semiconductors"
+        }
+      ]
+    },
     {
       "forecast_bias": "neutral",
       "generated_at": "2026-12-31T22:33:35.509764+00:00",
