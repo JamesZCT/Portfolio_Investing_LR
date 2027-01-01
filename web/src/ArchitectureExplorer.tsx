@@ -64,7 +64,7 @@ const NODES: ArchitectureNode[] = [
     id: "fundamentals", stage: "analyze", lane: "financial", title: ["Fundamental and earnings research", "基本面与财报研究"],
     summary: ["Applies sector-aware quality, valuation, balance-sheet, cash-flow, and earnings gates to the visible shortlist.", "对可见候选名单应用行业适配的质量、估值、资产负债、现金流和财报门槛。"],
     input: ["SEC facts, filings, prices and estimates", "SEC 数据、申报、价格与预期"], output: ["Research-qualified, wait, specialist-review, or avoid labels", "研究合格、等待、专业复核或回避标签"],
-    guardrail: ["Banks, insurers, REITs, software, and energy use different lenses.", "银行、保险、REIT、软件和能源采用不同评估框架。"], files: ["src/portfolio_agent/sec_fundamentals.py"]
+    guardrail: ["Banks, insurers, REITs, software, and energy use different lenses.", "银行、保险、REIT、软件和能源采用不同评估框架。"], files: ["src/portfolio_agent/sec_fundamentals.py", "src/portfolio_agent/earnings_review.py"]
   },
   {
     id: "portfolio", stage: "decide", lane: "financial", title: ["Portfolio rules and optimizer", "组合规则与优化器"],

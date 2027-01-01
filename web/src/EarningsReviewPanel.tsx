@@ -74,6 +74,12 @@ export function EarningsReviewPanel({ payload, language }: { payload: EarningsRe
       {payload.companies.map((review) => (
         <Company key={review.ticker} review={review} language={language} tr={tr} />
       ))}
+      {payload.problems.length ? (
+        <p>
+          {tr("Could not be read in the last run, so an older review stays:", "上次运行未能读取，因此保留旧的解读：")}{" "}
+          {payload.problems.map(({ ticker }) => ticker).join(", ")}
+        </p>
+      ) : null}
     </div>
   );
 }

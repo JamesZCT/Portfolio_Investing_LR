@@ -93,6 +93,12 @@ jobs:
         continue-on-error: true
         run: python scripts/record_signals.py
 
+      # Reads only the companies that filed something new since the last run.
+      - name: Review the newest earnings reports
+        if: ${{ env.SNAPSHOT_MODE == 'real' }}
+        continue-on-error: true
+        run: python scripts/review_earnings.py
+
       - name: Copy the US files to the address older pages use
         run: cp web/public/data/us/*.json web/public/data/
 

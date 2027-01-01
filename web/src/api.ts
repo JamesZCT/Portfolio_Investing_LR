@@ -577,7 +577,11 @@ export type EarningsReview = {
   } | null;
 };
 
-export type EarningsReviewsPayload = { updated_at: string; companies: EarningsReview[] };
+export type EarningsReviewsPayload = {
+  updated_at: string;
+  companies: EarningsReview[];
+  problems: Array<{ ticker: string; problem: string }>;
+};
 
 export type HistoricalTrack = {
   id: string;

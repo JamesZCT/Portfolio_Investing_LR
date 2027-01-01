@@ -24,6 +24,11 @@ on:
         options:
           - ollama
           - openai_compatible
+      reread_earnings:
+        description: "Deep review: let the model named above read every earnings review again, such as qwen3:30b."
+        default: false
+        required: true
+        type: boolean
       deploy_to_netlify:
         description: "Publish this run to Netlify production. Leave false for compute-only refreshes."
         default: false
@@ -121,7 +126,23 @@ jobs:
           echo "LLM status: ${{ steps.local_llm.outputs.reason }}"
           .\.venv\Scripts\python.exe scripts\export_web_snapshot.py --config config.yaml --config-provenance example_config.yaml --out-dir web\public\data\us --mode "$env:SNAPSHOT_MODE" --lookback-days 900
           .\.venv\Scripts\python.exe scripts\export_web_snapshot.py --config example_hk_config.yaml --config-provenance example_hk_config.yaml --out-dir web\public\data\hk --mode "$env:SNAPSHOT_MODE" --lookback-days 900
-          Copy-Item web\public\data\us\*.json web\public\data\
+
+      # The cloud refresh has already reviewed the reports by rules. The model adds a few sentences to each new review.
+      - name: Review the newest earnings reports
+        if: ${{ env.SNAPSHOT_MODE == 'real' }}
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          MODEL_AVAILABLE: ${{ steps.local_llm.outputs.available == 'true' && env.LLM_SENTIMENT_PROVIDER == 'ollama' }}
+          REREAD: ${{ inputs.reread_earnings || false }}
+        run: |
+          $options = @()
+          if ($env:MODEL_AVAILABLE -eq "true") { $options += "--model", $env:LLM_SENTIMENT_MODEL }
+          if ($env:REREAD -eq "true") { $options += "--reread" }
+          .\.venv\Scripts\python.exe scripts\review_earnings.py @options
+
+      - name: Copy the US files to the address older pages use
+        run: Copy-Item web\public\data\us\*.json web\public\data\
 
       - name: Setup Node
         uses: actions/setup-node@v6
